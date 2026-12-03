@@ -232,6 +232,15 @@ html.gl .prof.pronta { background: transparent; }
   /* nas seções de baixo o topo volta a ter a faixa da cor da seção (o degradê acima não pode apagá-la) */
   .topo[data-fundo="solido"]::before { background: var(--fundo-topo); }
 }
+/* celular: quando o Safari encolhe a barra, a tela cresce; o palco do filme e a névoa ocupam a altura maior
+   (senão o degradê termina numa linha reta acima do fim da tela) e o texto sobe o tamanho da barra */
+@supports (height: 100lvh) {
+  @media (max-width: 760px) {
+    .palco { height: 100lvh; }
+    .nevoa { inset: 0 0 auto; height: 100lvh; }
+    .momento { bottom: calc(max(6vh, 40px) + 100lvh - 100svh); }
+  }
+}
 @media (max-width: 760px) and (max-aspect-ratio: 4/5) {
   .nevoa { background: linear-gradient(0deg, rgba(232,224,210,.66) 0%, rgba(232,224,210,.32) 20%, rgba(232,224,210,0) 38%); }
 }
