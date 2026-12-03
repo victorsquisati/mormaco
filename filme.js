@@ -85,15 +85,40 @@
   /* no celular o navegador não baixa o vídeo sozinho (o iPhone espera um toque; o Android economiza dados),
      então o filme vem inteiro como arquivo e é "acordado" com um play e pause mudos */
   const toque = !matchMedia("(pointer: fine)").matches;
+  let baixou = "não tentou";
   const acorda = () => { const p = filme.play(); if (p && p.then) p.then(() => filme.pause()).catch(() => {}); };
   if (toque && window.fetch && window.URL) {
     const fonte = $$("#filme source").find((s) => !s.media || matchMedia(s.media).matches);
-    if (fonte) fetch(fonte.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => {
+    if (fonte) { baixou = "baixando " + fonte.src.split("/").pop(); fetch(fonte.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => {
+      baixou = "ok " + (b.size / 1e6).toFixed(1) + " MB " + (b.type || "sem tipo");
       filme.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: "video/mp4" }));
       filme.load(); acorda();
-    }).catch(() => { filme.load(); acorda(); });
-    const primeiro = () => { acorda(); removeEventListener("touchstart", primeiro); removeEventListener("pointerdown", primeiro); };
-    addEventListener("touchstart", primeiro, { passive: true }); addEventListener("pointerdown", primeiro, { passive: true });
+    }).catch((e) => { baixou = "falhou " + e; filme.load(); acorda(); }); }
+    /* o iPhone só libera o play no fim de um toque (touchend/click), não no começo; tenta em todos até o filme responder */
+    const evs = ["touchstart", "touchend", "pointerdown", "click"];
+    const primeiro = () => { acorda(); if (filme.readyState >= 2) evs.forEach((ev) => removeEventListener(ev, primeiro)); };
+    evs.forEach((ev) => addEventListener(ev, primeiro, { passive: true }));
+  }
+  /* #diag no fim do link: mostra na tela o estado do filme, para depurar no celular */
+  if (modo === "diag") {
+    const caixa = document.createElement("pre");
+    caixa.style.cssText = "position:fixed;left:8px;right:8px;top:70px;z-index:99;margin:0;padding:10px;background:rgba(0,0,0,.82);color:#9f9;font:11px/1.35 monospace;white-space:pre-wrap;pointer-events:none";
+    document.body.appendChild(caixa);
+    const log = [];
+    ["loadstart", "loadedmetadata", "loadeddata", "canplay", "playing", "pause", "seeked", "stalled", "suspend", "error", "waiting"].forEach((ev) => filme.addEventListener(ev, () => { log.push(ev); if (log.length > 12) log.shift(); }));
+    setInterval(() => {
+      const e = filme.error;
+      caixa.textContent = [
+        navigator.userAgent.replace(/^Mozilla\/5\.0 /, "").slice(0, 120),
+        `src: ${(filme.currentSrc || filme.src || "-").slice(0, 60)}`,
+        `ready ${filme.readyState} · rede ${filme.networkState} · pronto ${pronto} · toque ${toque}`,
+        `t ${filme.currentTime.toFixed(2)} / ${(filme.duration || 0).toFixed(1)} · seeking ${filme.seeking} · paused ${filme.paused}`,
+        `arquivo: ${baixou}`,
+        `erro: ${e ? e.code + " " + (e.message || "") : "nenhum"}`,
+        `rolagem ${Math.round(scrollY)} · alvo ${alvo.toFixed(3)} · prog ${prog.toFixed(3)} · tela ${innerWidth}x${innerHeight} · 100vh ${vhFixo}`,
+        `eventos: ${log.join(" ")}`
+      ].join("\n");
+    }, 250);
   }
   /* tudo anda no mesmo relógio do GSAP, logo depois da rolagem suave: o filme, os textos e as fotos
      leem a mesma posição no mesmo quadro. O amortecimento usa o tempo real, então é igual em 60 e 144 Hz. */
