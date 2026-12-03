@@ -114,6 +114,7 @@
   const retratos = $$(".retrato[data-vel]");
   const legendas = $$(".casa").map((c) => ({ casa: c, leg: $(".legenda", c) }));
   const ideia = $("#ideia");
+  const filmeEl = $("#filme"); let filmeEscondido = false;
   let px = 0, py = 0, pxS = 0, pyS = 0;
   if (ponteiroFino) addEventListener("pointermove", (e) => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
   let tomAtual = "", mudou = true, ultimoEstado = "", ultimaVolta = 0;
@@ -139,6 +140,8 @@
     /* o tom do topo segue a seção que está embaixo dele */
     const fimTrilha = trilha ? trilha.getBoundingClientRect().bottom : 0;
     let fundo = "";
+    /* quando a página já cobriu o filme, ele some: no iPhone ele aparecia atrás da barra do Safari no fim da página */
+    if (filmeEl) { const esc = fimTrilha < -vh; if (esc !== filmeEscondido) { filmeEscondido = esc; filmeEl.style.visibility = esc ? "hidden" : ""; } }
     if (fimTrilha > 60) { if (palco && palco.dataset.tom) poeTom(palco.dataset.tom); }
     else {
       /* depois do dia, o relógio do topo fica parado nas 21h */
