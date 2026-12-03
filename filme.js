@@ -1,0 +1,94 @@
+/* O dia na Casa Mirante em vídeo: a rolagem anda pelo filme quadro a quadro.
+   Filme de 50 s em 5 takes encadeados (Kling 3.0 a partir das fotos da casa):
+   0–30 s descida do céu até a varanda (6h → 7h) · 30–40 s 7h → 16h · 40–50 s 16h → 21h */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const suave = (a, b, v) => { const t = lim((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const rotDe = (h) => -30 + (lim(h, 7, 21) - 7) / 14 * 60;
+  const fmt = (h) => { let hh = Math.floor(h), mm = Math.round((h - hh) * 60 / 15) * 15; if (mm === 60) { hh++; mm = 0; } return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
+  const semMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const filme = $("#filme");
+  if (!filme || !window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add("sem3d", "estatico"); return; }
+
+  /* rolagem → tempo do filme: a descida ocupa 30% da trilha, o dia o resto */
+  const DUR = 50;
+  const TRECHOS = [[0, 0], [.30, 30], [.72, 40], [1, DUR]];
+  const tempoDe = (p) => { for (let i = 1; i < TRECHOS.length; i++) { const [p0, t0] = TRECHOS[i - 1], [p1, t1] = TRECHOS[i]; if (p <= p1) return t0 + (t1 - t0) * lim((p - p0) / (p1 - p0)); } return DUR; };
+  const horaDe = (t) => t < 30 ? 6 + t / 30 : t < 40 ? 7 + (t - 30) * .9 : 16 + (t - 40) * .5;
+
+  /* textos, véus, relógio e o arco do sol */
+  const palco = $("#palco"), topo = $(".topo"), nevoa = $("#nevoa"), relogio = $("#relogio"), raioTopo = $("#raio-topo"), arco = $("#arco"), solArco = $("#sol-arco"), dica = $("#dica");
+  const momentos = $$(".momento").map((el) => ({ el, p: +el.dataset.p, tom: el.dataset.tom }));
+  let tomAtual = "";
+  const poeTextos = (p, h) => {
+    let melhor = null, dMin = 9;
+    momentos.forEach((m) => {
+      const d = p - m.p, larg = m.p === 0 ? .1 : .045;
+      const v = m.p === 0 ? 1 - suave(.06, .11, p) : 1 - suave(larg * .55, larg, Math.abs(d));
+      m.el.style.opacity = v.toFixed(3);
+      m.el.style.visibility = v > .01 ? "visible" : "hidden";
+      m.el.style.transform = `translateY(${(-d * 260).toFixed(1)}px)`;
+      if (Math.abs(d) < dMin) { dMin = Math.abs(d); melhor = m; }
+    });
+    const tom = melhor ? melhor.tom : "escuro";
+    nevoa.style.opacity = (1 - suave(.01, .12, p)).toFixed(3);
+    if (tom !== tomAtual) { tomAtual = tom; palco.dataset.tom = tom; topo.dataset.tom = tom; const cor = tom === "escuro" ? "var(--carvao)" : "var(--cal)"; palco.style.setProperty("--tinta", cor); topo.style.setProperty("--tinta", cor); palco.style.color = cor; topo.style.color = cor; }
+    relogio.textContent = fmt(h);
+    raioTopo.setAttribute("transform", `rotate(${rotDe(h).toFixed(2)} 0 100)`);
+    arco.classList.toggle("on", p > .27);
+    const a = Math.PI * (1 - lim((h - 6) / 12.6)); solArco.setAttribute("cx", (100 + 90 * Math.cos(a)).toFixed(1)); solArco.setAttribute("cy", (100 - 90 * Math.sin(a) + (h > 18.6 ? (h - 18.6) * 8 : 0)).toFixed(1)); solArco.setAttribute("opacity", h > 19.8 ? 0 : 1);
+    dica.style.opacity = (1 - suave(.01, .05, p)).toFixed(2);
+  };
+
+  /* rolagem suave */
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  /* para comparar no link: #nativa (a rolagem do navegador, sem suavizar), #leve (suaviza pouco);
+     sem nada, a suave de sempre */
+  const modo = (location.hash || "").slice(1);
+  /* a rolagem suave e o filme amortecido valem mesmo com "reduzir movimento" ligado no sistema:
+     sem eles, cada giro da rodinha salta 300 px e o filme pula 5 s de uma vez, o que incomoda mais que o movimento */
+  if (window.Lenis && modo !== "nativa") {
+    lenis = new Lenis({ lerp: modo === "leve" ? .16 : .07 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { const al = $(a.getAttribute("href")); if (!al) return; e.preventDefault(); lenis ? lenis.scrollTo(al, { duration: 2 }) : al.scrollIntoView(); }));
+  let alvo = 0, prog = 0;
+  /* a trilha nova (descida de 300vh + dia de 940px) é traduzida para o progresso da trilha antiga de 1000vh:
+     a descida fica igual e o dia é comprimido. Assim textos, relógio e filme seguem as mesmas marcas de antes. */
+  const trilhaEl = $("#trilha");
+  const velho = (p) => {
+    const vh = innerHeight, total = Math.max(1, trilhaEl.offsetHeight - vh), D = 3 * vh, dia = Math.max(1, total - D);
+    const s = p * total;
+    return s <= D ? s / (10 * vh) : .30 + .70 * lim((s - D) / dia);
+  };
+  ScrollTrigger.create({ trigger: "#trilha", start: "top top", end: "bottom bottom", onUpdate: (s) => { alvo = s.progress; } });
+
+  /* o filme segue a rolagem; só pede um quadro novo quando o anterior chegou */
+  let pronto = false, ultimoP = -1;
+  const liga = () => { if (pronto) return; pronto = true; document.documentElement.classList.add("filme-pronto"); };
+  filme.addEventListener("loadeddata", liga);
+  if (filme.readyState >= 2) liga();
+  filme.pause();
+  /* tudo anda no mesmo relógio do GSAP, logo depois da rolagem suave: o filme, os textos e as fotos
+     leem a mesma posição no mesmo quadro. O amortecimento usa o tempo real, então é igual em 60 e 144 Hz. */
+  const quadro = (tempo, dtMs) => {
+    const dt = Math.min(.1, (dtMs || 16.7) / 1000);
+    prog += (alvo - prog) * (1 - Math.exp(-dt * 7.7));
+    if (Math.abs(alvo - prog) < 1e-5) prog = alvo;
+    const pv = velho(prog);
+    const t = tempoDe(pv);
+    if (pronto && !filme.seeking && Math.abs(filme.currentTime - t) > .02) filme.currentTime = Math.min(t, (filme.duration || DUR) - .05);
+    if (Math.abs(prog - ultimoP) < 1e-5) return;
+    poeTextos(pv, horaDe(t));
+    ultimoP = prog;
+  };
+  poeTextos(0, 6);
+  gsap.ticker.add(quadro);
+  addEventListener("load", () => ScrollTrigger.refresh());
+  window.__mormaco = { prog: () => prog, filme };
+})();
