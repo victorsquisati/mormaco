@@ -53,7 +53,9 @@
   let gl = null, prog = null, quad = null, U = {};
   const canvas = document.createElement("canvas");
   canvas.id = "fotos"; canvas.setAttribute("aria-hidden", "true");
-  try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; }
+  /* no celular a rolagem anda fora do JavaScript e a camada WebGL ficaria um passo atrás do dedo
+     (as fotos escorregariam das molduras); lá a foto de verdade abre pelo canto com um recorte de CSS */
+  if (ponteiroFino) { try { gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (e) { gl = null; } }
   if (gl) {
     const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     try {
@@ -192,7 +194,28 @@
       raioFim.setAttribute("transform", `rotate(${rotDe(7 + 14 * t).toFixed(2)} 0 100)`);
     }
 
-    if (!gl) return;
+    if (!gl) {
+      /* sem WebGL: o mesmo quarto de círculo e a mesma aproximação, direto na foto */
+      fotos.forEach((ft) => {
+        const r = ft.el.getBoundingClientRect();
+        if (r.bottom < -vh * .5 || r.top > vh * 1.5 || r.width < 2) return;
+        let raio, zoom;
+        if (ft.modo === "casa") {
+          const c = ft.el.closest(".casa").getBoundingClientRect();
+          const entrada = lim(1 - c.top / vh), t = lim((vh - c.top) / (c.height + vh));
+          raio = semMov ? 2 : suave(0, .95, entrada) * 1.5; zoom = semMov ? 1 : 1 + t * .08;
+        } else {
+          const e = lim((vh - r.top) / (vh + r.height));
+          raio = semMov ? 2 : suave(.04, .42, e) * 1.5; zoom = 1.04;
+        }
+        const s = (raio >= 1 ? "none" : `circle(${(raio * Math.hypot(r.width, r.height)).toFixed(1)}px at 0% 100%)`) + "|" + zoom.toFixed(3);
+        if (ft.ultimo === s) return; ft.ultimo = s;
+        const [clip] = s.split("|");
+        ft.img.style.clipPath = clip; ft.img.style.webkitClipPath = clip;
+        ft.img.style.transform = `scale(${zoom.toFixed(3)})`; ft.img.style.transformOrigin = "50% 50%";
+      });
+      return;
+    }
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     const W = Math.round(vw * dpr), H = Math.round(vh * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }

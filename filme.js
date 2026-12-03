@@ -45,6 +45,8 @@
 
   /* rolagem suave */
   gsap.registerPlugin(ScrollTrigger);
+  /* a barra de endereço do celular aparecendo e sumindo não recalcula a página no meio da rolagem */
+  ScrollTrigger.config({ ignoreMobileResize: true });
   let lenis = null;
   /* para comparar no link: #nativa (a rolagem do navegador, sem suavizar), #leve (suaviza pouco);
      sem nada, a suave de sempre */
@@ -61,8 +63,14 @@
   /* a trilha nova (descida de 300vh + dia de 940px) é traduzida para o progresso da trilha antiga de 1000vh:
      a descida fica igual e o dia é comprimido. Assim textos, relógio e filme seguem as mesmas marcas de antes. */
   const trilhaEl = $("#trilha");
+  /* a altura de 100vh do CSS não muda quando a barra do celular some; innerHeight muda. Mede o 100vh do CSS. */
+  const sonda = document.createElement("div");
+  sonda.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100vh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(sonda);
+  let vhFixo = sonda.offsetHeight || innerHeight, larg = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== larg) { larg = innerWidth; vhFixo = sonda.offsetHeight || innerHeight; } });
   const velho = (p) => {
-    const vh = innerHeight, total = Math.max(1, trilhaEl.offsetHeight - vh), D = 3 * vh, dia = Math.max(1, total - D);
+    const vh = vhFixo, total = Math.max(1, trilhaEl.offsetHeight - vh), D = 3 * vh, dia = Math.max(1, total - D);
     const s = p * total;
     return s <= D ? s / (10 * vh) : .30 + .70 * lim((s - D) / dia);
   };
@@ -71,9 +79,22 @@
   /* o filme segue a rolagem; só pede um quadro novo quando o anterior chegou */
   let pronto = false, ultimoP = -1;
   const liga = () => { if (pronto) return; pronto = true; document.documentElement.classList.add("filme-pronto"); };
-  filme.addEventListener("loadeddata", liga);
+  ["loadeddata", "canplay", "canplaythrough"].forEach((ev) => filme.addEventListener(ev, liga));
   if (filme.readyState >= 2) liga();
   filme.pause();
+  /* no celular o navegador não baixa o vídeo sozinho (o iPhone espera um toque; o Android economiza dados),
+     então o filme vem inteiro como arquivo e é "acordado" com um play e pause mudos */
+  const toque = !matchMedia("(pointer: fine)").matches;
+  const acorda = () => { const p = filme.play(); if (p && p.then) p.then(() => filme.pause()).catch(() => {}); };
+  if (toque && window.fetch && window.URL) {
+    const fonte = $$("#filme source").find((s) => !s.media || matchMedia(s.media).matches);
+    if (fonte) fetch(fonte.src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => {
+      filme.src = URL.createObjectURL(b.type ? b : new Blob([b], { type: "video/mp4" }));
+      filme.load(); acorda();
+    }).catch(() => { filme.load(); acorda(); });
+    const primeiro = () => { acorda(); removeEventListener("touchstart", primeiro); removeEventListener("pointerdown", primeiro); };
+    addEventListener("touchstart", primeiro, { passive: true }); addEventListener("pointerdown", primeiro, { passive: true });
+  }
   /* tudo anda no mesmo relógio do GSAP, logo depois da rolagem suave: o filme, os textos e as fotos
      leem a mesma posição no mesmo quadro. O amortecimento usa o tempo real, então é igual em 60 e 144 Hz. */
   const quadro = (tempo, dtMs) => {
