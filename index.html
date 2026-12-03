@@ -219,6 +219,20 @@ legend, .campo label { padding: 0; margin-bottom: 12px; font-size: 16px; font-we
 html.estatico .manifesto .w { opacity: 1; }
 html.gl .prof.pronta { background: transparent; }
 .topo[data-fundo="solido"]::before { inset: 0; opacity: 1; background: var(--fundo-topo); }
+/* celular: os degradês só na faixa do texto, mais leves, e uma sombra suave nas letras garante a leitura */
+@media (max-width: 760px) {
+  .veu-claro { background: linear-gradient(0deg, rgba(239,230,214,.62) 0%, rgba(239,230,214,.3) 20%, rgba(239,230,214,0) 38%); }
+  .veu-escuro { background: linear-gradient(0deg, rgba(18,19,15,.6) 0%, rgba(18,19,15,.28) 20%, rgba(18,19,15,0) 38%); }
+  .palco[data-tom="claro"] .momento { text-shadow: 0 1px 14px rgba(18,19,15,.55), 0 0 2px rgba(18,19,15,.35); }
+  .palco[data-tom="escuro"] .momento { text-shadow: 0 1px 14px rgba(239,230,214,.7), 0 0 2px rgba(239,230,214,.5); }
+  .casa .fixo::after { background: linear-gradient(0deg, rgba(12,12,10,.62) 0%, rgba(12,12,10,.28) 20%, rgba(12,12,10,0) 38%); }
+  .legenda { text-shadow: 0 1px 14px rgba(12,12,10,.6); }
+  .topo[data-tom="claro"]::before { background: linear-gradient(180deg, rgba(18,19,15,.32), rgba(18,19,15,0)); }
+  .topo[data-tom="escuro"]::before { background: linear-gradient(180deg, rgba(239,230,214,.4), rgba(239,230,214,0)); }
+}
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+  .nevoa { background: linear-gradient(0deg, rgba(232,224,210,.66) 0%, rgba(232,224,210,.32) 20%, rgba(232,224,210,0) 38%); }
+}
 </style>
 </head>
 <body>
