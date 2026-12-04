@@ -18,13 +18,13 @@
   /* ---------- formulário: a planta do lote se desenha com as respostas ---------- */
   const f = $("#briefing");
   if (f) {
-    const lote = $("#lote"), plTexto = $("#pl-texto"), plLeg = $("#planta-leg");
+    const lote = $("#lote"), plTexto = $("#pl-texto"), plLeg = $("#planta-leg"), guia = $("#pl-guia");
     const etapa = (id, on) => $("#" + id).classList.toggle("on", on);
     const atualiza = () => {
       const d = new FormData(f);
       const terreno = d.get("terreno"), prazo = d.get("prazo"), valor = d.get("valor");
       const cidade = (d.get("cidade") || "").trim(), nome = (d.get("nome") || "").trim();
-      etapa("pl-lote", !!terreno); lote.classList.toggle("tracejado", !!terreno && terreno.startsWith("Ainda"));
+      etapa("pl-lote", !!terreno); lote.classList.toggle("tracejado", !!terreno && terreno.startsWith("Ainda")); if (guia) guia.classList.toggle("off", !!terreno);
       etapa("pl-casa", !!prazo); etapa("pl-jardim", !!valor);
       plTexto.textContent = [nome, cidade].filter(Boolean).join(", ").slice(0, 48); etapa("pl-nome", !!(nome || cidade));
       const n = [terreno, prazo, valor, cidade || nome].filter(Boolean).length;
@@ -44,8 +44,22 @@
       ].join("\n");
       $("#msg").textContent = t;
       $("#wa").href = "https://wa.me/?text=" + encodeURIComponent(t);
-      $("#resultado").hidden = false;
+      const res = $("#resultado"); res.hidden = false; res.focus();
     });
+  }
+
+  /* ---------- rodapé: que horas são em Itajaí e o que a casa está fazendo ---------- */
+  const agora = $("#agora");
+  if (agora && window.Intl) {
+    try {
+      const fmtH = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Sao_Paulo" });
+      const poeAgora = () => {
+        const hm = fmtH.format(new Date()), h = parseInt(hm, 10);
+        const casa = h >= 5 && h < 9 ? "o sol entra pelo cobogó" : h >= 9 && h < 15 ? "a laje faz sombra na varanda" : h >= 15 && h < 18 ? "as brises peneiram o sol" : h >= 18 && h < 20 ? "o sol se põe no mar" : "a casa está acesa";
+        agora.innerHTML = `Agora são <b>${hm}</b> em Itajaí:<br>${casa}.`;
+      };
+      poeAgora(); setInterval(poeAgora, 30000);
+    } catch (e) {}
   }
 
   /* ---------- fotos com profundidade ---------- */
@@ -143,6 +157,8 @@
     let fundo = "";
     /* quando a página já cobriu o filme, ele some: no iPhone ele aparecia atrás da barra do Safari no fim da página */
     if (filmeEl) { const esc = fimTrilha < -vh; if (esc !== filmeEscondido) { filmeEscondido = esc; filmeEl.style.visibility = esc ? "hidden" : ""; } }
+    /* no celular, quando o dia termina, o relógio do topo dá lugar ao botão Conversar */
+    const diaTopo = fimTrilha > 60 ? "andando" : "fim"; if (topo.dataset.dia !== diaTopo) topo.dataset.dia = diaTopo;
     if (fimTrilha > 60) { if (palco && palco.dataset.tom) poeTom(palco.dataset.tom); }
     else {
       /* depois do dia, o relógio do topo fica parado nas 21h */
@@ -191,12 +207,7 @@
       const txt = `Passo ${ativo + 1} de ${passos.length}`; if (passoN.textContent !== txt) passoN.textContent = txt;
     }
 
-    /* fecho: o ponteiro anda da manhã até a noite */
-    if (fecho && raioFim) {
-      const r = fecho.getBoundingClientRect();
-      const t = semMov ? 1 : lim((vh - r.top) / (r.height + vh * .2));
-      raioFim.setAttribute("transform", `rotate(${rotDe(7 + 14 * t).toFixed(2)} 0 100)`);
-    }
+    /* fecho: o logo fica parado, no desenho da marca; quem anda é a hora */
 
     /* cobogó: a mancha de sol atravessa cada seção escura, da esquerda alta à direita baixa, e puxa um pouco para o ponteiro */
     if (!semMov) cobogos.forEach((el) => {
