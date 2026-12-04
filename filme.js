@@ -1,6 +1,7 @@
 /* O dia na Casa Mirante em vídeo: a rolagem anda pelo filme quadro a quadro.
-   Filme de 50 s em 5 takes encadeados (Kling 3.0 a partir das fotos da casa):
-   0–30 s descida do céu até a varanda (6h → 7h) · 30–40 s 7h → 16h · 40–50 s 16h → 21h */
+   Filme de 32,5 s montado com 5 takes encadeados (Kling 3.0 a partir das fotos da casa), com a entrada acelerada:
+   0–12,5 s a câmera chega do alto até a varanda (6h → 7h) · 12,5–22,5 s 7h → 16h · 22,5–32,5 s 16h → 21h.
+   Na capa o bloco da marca cobre a tela e o sol abre com a rolagem (o desenho do bloco fica no index.html). */
 (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
@@ -11,30 +12,34 @@
   const semMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const filme = $("#filme");
-  if (!filme || !window.gsap || !window.ScrollTrigger) { document.documentElement.classList.add("sem3d", "estatico"); return; }
+  if (!filme || !window.gsap || !window.ScrollTrigger) { if (window.__semFilme) window.__semFilme(); else document.documentElement.classList.add("sem3d", "estatico"); return; }
 
-  /* rolagem → tempo do filme: a descida ocupa 30% da trilha, o dia o resto */
-  const DUR = 50;
-  const TRECHOS = [[0, 0], [.30, 30], [.72, 40], [1, DUR]];
+  /* rolagem → tempo do filme: a entrada ocupa 30% do progresso, o dia o resto */
+  const DUR = 32.5;
+  const TRECHOS = [[0, 0], [.30, 12.5], [.72, 22.5], [1, DUR]];
   const tempoDe = (p) => { for (let i = 1; i < TRECHOS.length; i++) { const [p0, t0] = TRECHOS[i - 1], [p1, t1] = TRECHOS[i]; if (p <= p1) return t0 + (t1 - t0) * lim((p - p0) / (p1 - p0)); } return DUR; };
-  const horaDe = (t) => t < 30 ? 6 + t / 30 : t < 40 ? 7 + (t - 30) * .9 : 16 + (t - 40) * .5;
+  const horaDe = (t) => t < 12.5 ? 6 + t / 12.5 : t < 22.5 ? 7 + (t - 12.5) * .9 : 16 + (t - 22.5) * .5;
 
   /* textos, véus, relógio e o arco do sol */
-  const palco = $("#palco"), topo = $(".topo"), nevoa = $("#nevoa"), relogio = $("#relogio"), raioTopo = $("#raio-topo"), arco = $("#arco"), solArco = $("#sol-arco"), dica = $("#dica");
+  /* a capa: o sol do bloco abre até ABRE do progresso; o título some no primeiro quarto dessa abertura */
+  const bloco = window.__bloco || (() => false), ABRE = .24;
+  const palco = $("#palco"), topo = $(".topo"), relogio = $("#relogio"), raioTopo = $("#raio-topo"), arco = $("#arco"), solArco = $("#sol-arco"), dica = $("#dica");
   const momentos = $$(".momento").map((el) => ({ el, p: +el.dataset.p, tom: el.dataset.tom }));
   let tomAtual = "";
   const poeTextos = (p, h) => {
     let melhor = null, dMin = 9;
     momentos.forEach((m) => {
-      const d = p - m.p, larg = m.p === 0 ? .1 : .045;
-      const v = m.p === 0 ? 1 - suave(.06, .11, p) : 1 - suave(larg * .55, larg, Math.abs(d));
+      const d = p - m.p, larg = .045;
+      const v = m.p === 0 ? 1 - lim(p / (ABRE * .26)) : 1 - suave(larg * .55, larg, Math.abs(d));
       m.el.style.opacity = v.toFixed(3);
       m.el.style.visibility = v > .01 ? "visible" : "hidden";
       m.el.style.transform = `translateY(${(-d * 260).toFixed(1)}px)`;
       if (Math.abs(d) < dMin) { dMin = Math.abs(d); melhor = m; }
     });
-    const tom = melhor ? melhor.tom : "escuro";
-    nevoa.style.opacity = (1 - suave(.01, .12, p)).toFixed(3);
+    /* enquanto o bloco cobre o topo vale o tom da capa; depois, o do momento mais próximo */
+    const coberto = bloco(suave(0, ABRE, p));
+    const tom = coberto ? "capa" : melhor && melhor.p > 0 ? melhor.tom : "claro";
+    palco.style.setProperty("--veu", suave(.2, .29, p).toFixed(3));
     if (tom !== tomAtual) { tomAtual = tom; palco.dataset.tom = tom; topo.dataset.tom = tom; const cor = tom === "escuro" ? "var(--carvao)" : "var(--cal)"; palco.style.setProperty("--tinta", cor); topo.style.setProperty("--tinta", cor); palco.style.color = cor; topo.style.color = cor; }
     relogio.textContent = fmt(h);
     /* a logo do topo fica parada, no desenho da marca; só o relógio acompanha a hora */
@@ -60,8 +65,8 @@
   }
   $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { const al = $(a.getAttribute("href")); if (!al) return; e.preventDefault(); lenis ? lenis.scrollTo(al, { duration: 2 }) : al.scrollIntoView(); }));
   let alvo = 0, prog = 0;
-  /* a trilha nova (descida de 300vh + dia de 940px) é traduzida para o progresso da trilha antiga de 1000vh:
-     a descida fica igual e o dia é comprimido. Assim textos, relógio e filme seguem as mesmas marcas de antes. */
+  /* a trilha (entrada de 150vh + dia de 940px) é traduzida para o progresso de sempre: a entrada vale de 0 a 0,30
+     e o dia de 0,30 a 1. Assim textos, relógio e filme seguem as mesmas marcas de antes. */
   const trilhaEl = $("#trilha");
   /* a altura de 100vh do CSS não muda quando a barra do celular some; innerHeight muda. Mede o 100vh do CSS. */
   const sonda = document.createElement("div");
@@ -70,9 +75,9 @@
   let vhFixo = sonda.offsetHeight || innerHeight, larg = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== larg) { larg = innerWidth; vhFixo = sonda.offsetHeight || innerHeight; } });
   const velho = (p) => {
-    const vh = vhFixo, total = Math.max(1, trilhaEl.offsetHeight - vh), D = 3 * vh, dia = Math.max(1, total - D);
+    const vh = vhFixo, total = Math.max(1, trilhaEl.offsetHeight - vh), D = 1.5 * vh, dia = Math.max(1, total - D);
     const s = p * total;
-    return s <= D ? s / (10 * vh) : .30 + .70 * lim((s - D) / dia);
+    return s <= D ? .30 * s / D : .30 + .70 * lim((s - D) / dia);
   };
   ScrollTrigger.create({ trigger: "#trilha", start: "top top", end: "bottom bottom", onUpdate: (s) => { alvo = s.progress; } });
 

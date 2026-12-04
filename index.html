@@ -21,7 +21,7 @@
    e conduz um dia inteiro de sol de verdade: a sombra do beiral anda, o cobogó projeta a marca no piso,
    as brises giram, o sol se põe no mar e a casa acende. Nenhuma seção de fundo liso. */
 :root {
-  --cal: #EFE6D6; --areia: #DDCDB4; --carvao: #1D1B17; --noite: #12130F; --sol: #E07A3A; --sol-claro: #EB8B4E; --mata-clara: #4E5E44; --tinta-apoio: #3D3830; --tinta-suave: #5A5247;
+  --cal: #EFE6D6; --areia: #DDCDB4; --carvao: #1D1B17; --noite: #12130F; --sol: #E07A3A; --sol-claro: #EB8B4E; --mata-clara: #4E5E44; --tinta-apoio: #3D3830; --tinta-suave: #5A5247; --cal-suave: #B9B0A2;
   --display: "Funnel Display", "Arial Narrow", Arial, sans-serif;
   --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --gut: max(5vw, 20px, env(safe-area-inset-left, 0px));
@@ -47,10 +47,8 @@ html.sem3d .reserva { display: block; }
 .topo::before { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; pointer-events: none; transition: opacity .6s ease; opacity: 0; }
 .topo[data-tom="claro"]::before { opacity: 1; background: linear-gradient(180deg, rgba(18,19,15,.55), rgba(18,19,15,.22) 55%, rgba(18,19,15,0)); }
 .topo[data-tom="escuro"]::before { opacity: 1; background: linear-gradient(180deg, rgba(239,230,214,.6), rgba(239,230,214,.25) 55%, rgba(239,230,214,0)); }
-/* o mormaço da abertura: um véu quente que a descida vai rasgando */
-.nevoa { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(239,230,214,.82) 0%, rgba(239,230,214,.6) 34%, rgba(239,230,214,0) 66%); }
-@media (max-aspect-ratio: 4/5) { .nevoa { background: linear-gradient(0deg, rgba(239,230,214,.86) 0%, rgba(239,230,214,.6) 26%, rgba(239,230,214,0) 52%); } }
-html.sem3d .nevoa { display: none; }
+/* na capa o topo fica sobre o bloco da marca: letra cal, sem degradê */
+.topo[data-tom="capa"], .palco[data-tom="capa"] { --tinta: var(--cal); }
 .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px var(--gut-d) 22px var(--gut); }
 .marca { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; pointer-events: auto; }
 .marca svg { width: 38px; height: 38px; }
@@ -67,30 +65,36 @@ html.sem3d .nevoa { display: none; }
 }
 
 /* a rolagem que move a cena */
-/* a descida continua com 300vh; o dia (7h às 21h) tem 940px, cerca de 1h30 por giro da rodinha */
-.trilha { position: relative; z-index: 1; height: calc(400vh + 940px); }
+/* a entrada (o sol abre e a câmera chega à varanda) tem 150vh; o dia (7h às 21h) tem 940px, cerca de 1h30 por giro da rodinha */
+.trilha { position: relative; z-index: 1; height: calc(250vh + 940px); }
 .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--tinta); transition: color .6s ease; }
 /* véu de leitura: segue o tom do momento, sempre do lado do texto */
 .veu { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
 .veu-claro { background: radial-gradient(120% 90% at 0% 100%, rgba(239,230,214,.82), rgba(239,230,214,.5) 34%, rgba(239,230,214,0) 62%); }
 .veu-escuro { background: radial-gradient(130% 100% at 0% 100%, rgba(18,19,15,.86), rgba(18,19,15,.6) 32%, rgba(18,19,15,.22) 54%, rgba(18,19,15,0) 72%); }
 .palco[data-tom="escuro"] .veu-claro { opacity: 1; }
-.palco[data-tom="claro"] .veu-escuro { opacity: 1; }
+/* o véu escuro entra junto com o texto das 7h (--veu vem da rolagem), não quando o tom muda */
+.palco[data-tom="claro"] .veu-escuro { opacity: var(--veu, 1); }
 
 .momento { position: absolute; left: var(--gut); right: var(--gut-d); bottom: max(8vh, 56px); max-width: 760px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
 .momento .hora { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(72px, 10vw, 168px); line-height: .82; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .momento p { margin-top: 22px; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.12; letter-spacing: -.02em; max-width: 21ch; text-wrap: balance; }
 .momento .nota { margin-top: 14px; font-family: var(--texto); font-weight: 500; font-size: 16px; letter-spacing: 0; max-width: 40ch; }
-.abertura h1 { font-family: var(--display); font-weight: 300; font-size: clamp(64px, 12.5vw, 220px); line-height: .84; letter-spacing: -.045em; }
+.abertura h1 { font-family: var(--display); font-weight: 300; font-size: clamp(64px, 10vw, 168px); line-height: .84; letter-spacing: -.045em; }
 .abertura h1 span { display: inline-block; }
 .abertura h1 span, .abertura .sub { animation: surge 1.4s cubic-bezier(.22,1,.36,1) both; }
 .abertura h1 span:nth-of-type(1) { animation-delay: .25s; } .abertura h1 span:nth-of-type(2) { animation-delay: .39s; } .abertura h1 span:nth-of-type(3) { animation-delay: .53s; } .abertura .sub { animation-delay: .75s; }
 @keyframes surge { from { opacity: 0; transform: translateY(40%); filter: blur(12px); } }
 @media (prefers-reduced-motion: reduce) { .abertura h1 span, .abertura .sub { animation: none; } }
 .abertura .sub { margin-top: 26px; font-size: 19px; font-weight: 500; max-width: 30ch; }
-.dica { position: absolute; right: var(--gut-d); bottom: max(8vh, 56px); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
-.dica i { width: 1px; height: 44px; background: currentColor; transform-origin: 50% 0; animation: dica 2.4s cubic-bezier(.16,1,.3,1) infinite; }
-@keyframes dica { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); opacity: 0; } }
+/* a capa: o bloco da marca cobre a tela, o título fica sobre ele e o sol abre com a rolagem, como no manual */
+#bloco { position: absolute; inset: 0; width: 100%; height: 100%; display: block; fill: var(--carvao); pointer-events: none; }
+.momento.abertura { left: auto; right: var(--gut-d); top: calc(96px + env(safe-area-inset-top, 0px)); bottom: max(5vh, 32px); max-width: none; display: flex; flex-direction: column; align-items: flex-start; opacity: 1; visibility: visible; }
+.dica { display: flex; align-items: center; gap: 12px; margin-top: auto; align-self: flex-end; color: var(--cal-suave); font-size: 15px; font-weight: 500; }
+.dica i { display: block; width: 38px; height: 1px; background: currentColor; transform-origin: 0 50%; animation: dica 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+@keyframes dica { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); opacity: 0; } }
+/* tela em pé: o sol ocupa quase toda a largura embaixo, então a dica sobe para junto do texto */
+@media (max-aspect-ratio: 1/1) { .dica { margin-top: 30px; align-self: flex-start; } }
 
 /* o sol do dia: um arco fino com a hora andando */
 .arco { position: absolute; right: var(--gut-d); top: calc(96px + env(safe-area-inset-top, 0px)); width: clamp(110px, 12vw, 190px); opacity: 0; transition: opacity .6s ease; }
@@ -106,11 +110,15 @@ html.sem3d .nevoa { display: none; }
   .veu-claro { background: linear-gradient(0deg, rgba(239,230,214,.86), rgba(239,230,214,.55) 38%, rgba(239,230,214,0) 66%); }
   .veu-escuro { background: linear-gradient(0deg, rgba(18,19,15,.82), rgba(18,19,15,.5) 38%, rgba(18,19,15,0) 66%); }
   .ideia { --espelho: linear-gradient(180deg, rgba(18,19,15,.82), rgba(18,19,15,.5) 38vh, rgba(18,19,15,0) 66vh); }
-  .dica { display: none; }
+  .momento.abertura { left: var(--gut); right: var(--gut-d); top: calc(84px + env(safe-area-inset-top, 0px)); bottom: auto; display: block; }
+  .dica { margin-top: 30px; }
 }
 html.estatico .momento { position: relative; opacity: 1; visibility: visible; bottom: auto; margin: 0 0 18vh; }
 html.estatico .palco { height: auto; position: relative; padding: 30vh 0 10vh; }
 html.estatico .trilha { height: auto; }
+/* sem o filme não há capa: some o bloco e o título volta a ser um texto parado sobre a foto */
+html.estatico #bloco, html.estatico .dica { display: none; }
+html.estatico .momento.abertura { left: var(--gut); right: auto; top: auto; max-width: 760px; display: block; }
 @media (prefers-reduced-motion: reduce) { .dica i { animation: none; } }
 /* ---------- depois do dia: as seções continuam no mesmo mundo ---------- */
 #fotos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
@@ -282,17 +290,13 @@ html.gl .prof.pronta { background: transparent; }
   /* nas seções de baixo o topo volta a ter a faixa da cor da seção (o degradê acima não pode apagá-la) */
   .topo[data-fundo="solido"]::before { background: var(--fundo-topo); }
 }
-/* celular: quando o Safari encolhe a barra, a tela cresce; o palco do filme e a névoa ocupam a altura maior
+/* celular: quando o Safari encolhe a barra, a tela cresce; o palco do filme ocupa a altura maior
    (senão o degradê termina numa linha reta acima do fim da tela) e o texto sobe o tamanho da barra */
 @supports (height: 100lvh) {
   @media (max-width: 760px) {
     .palco { height: 100lvh; }
-    .nevoa { inset: 0 0 auto; height: 100lvh; }
     .momento { bottom: calc(max(6vh, 40px) + 100lvh - 100svh); }
   }
-}
-@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
-  .nevoa { background: linear-gradient(0deg, rgba(239,230,214,.66) 0%, rgba(239,230,214,.32) 20%, rgba(239,230,214,0) 38%); }
 }
 </style>
 </head>
@@ -301,10 +305,9 @@ html.gl .prof.pronta { background: transparent; }
   <source src="filme/mirante-celular.mp4" type="video/mp4" media="(max-width: 760px)">
   <source src="filme/mirante.mp4" type="video/mp4">
 </video>
-<div class="nevoa" id="nevoa" aria-hidden="true"></div>
 <div class="reserva" aria-hidden="true"><img src="img/mirante-07h.webp" srcset="img/mirante-07h-1200.webp 1200w, img/mirante-07h.webp 2400w" sizes="100vw" alt=""></div>
 
-<header class="topo">
+<header class="topo" data-tom="capa">
   <div class="topo-in">
     <a class="marca" href="#inicio" aria-label="Mormaço, voltar ao início">
       <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-topo" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#mk)"/></svg>
@@ -318,14 +321,47 @@ html.gl .prof.pronta { background: transparent; }
 
 <main id="inicio">
   <section class="trilha" id="trilha" aria-label="Um dia na Casa Mirante">
-    <div class="palco" id="palco" data-tom="escuro">
+    <div class="palco" id="palco" data-tom="capa">
       <div class="veu veu-claro"></div>
       <div class="veu veu-escuro"></div>
+      <svg id="bloco" viewBox="0 0 100 100" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><path id="bloco-forma" fill-rule="evenodd" d="M0 0H100V100H0Z M78 100A78 78 0 1 0 -78 100A78 78 0 1 0 78 100Z"/><polygon id="bloco-raio" points="0,100 0,95 76,47 78,51"/></svg>
+      <script>
+      /* a capa: o bloco da marca cobre a tela e o sol (um quarto de círculo no canto de baixo) abre de e = 0 a e = 1.
+         Fica aqui, logo depois do desenho, para a primeira imagem da página já sair na proporção certa.
+         Devolve true enquanto o bloco ainda cobre a faixa do topo. */
+      (() => {
+        const svg = document.getElementById("bloco"), forma = document.getElementById("bloco-forma"), raio = document.getElementById("bloco-raio");
+        let W = 0, H = 0, ultimo = 0;
+        const n = (v) => v.toFixed(1);
+        const desenha = (e) => {
+          ultimo = e;
+          const aberto = e >= 1, mostra = aberto ? "none" : "";
+          if (svg.style.display !== mostra) svg.style.display = mostra;
+          if (aberto || !W || !H) return false;
+          const S = W > H ? Math.min(W * .62, H * .94) : Math.min(W * 1.02, H * .62);
+          const r = .78 * S + (Math.hypot(W, H) * 1.04 - .78 * S) * e;
+          forma.setAttribute("d", "M0 0H" + W + "V" + H + "H0Z M" + n(r) + " " + H + "A" + n(r) + " " + n(r) + " 0 1 0 " + n(-r) + " " + H + "A" + n(r) + " " + n(r) + " 0 1 0 " + n(r) + " " + H + "Z");
+          const th = (32.2 - 22 * e) * Math.PI / 180, t = .05 * S, L = r * 1.02;
+          const dx = Math.cos(th), dy = -Math.sin(th), nx = Math.sin(th), ny = Math.cos(th);
+          raio.setAttribute("points", [[-nx * t / 2, H - ny * t / 2], [nx * t / 2, H + ny * t / 2], [nx * t / 2 + dx * L, H + ny * t / 2 + dy * L], [-nx * t / 2 + dx * L, H - ny * t / 2 + dy * L]].map((p) => n(p[0]) + "," + n(p[1])).join(" "));
+          raio.setAttribute("fill-opacity", Math.max(0, 1 - e * 1.6).toFixed(3));
+          return r < H - 110;
+        };
+        const mede = () => {
+          const w = svg.parentNode.clientWidth, h = svg.parentNode.clientHeight;
+          if (!w || !h || (w === W && h === H)) return;
+          W = w; H = h; svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("preserveAspectRatio", "none"); desenha(ultimo);
+        };
+        mede(); addEventListener("resize", mede); addEventListener("load", mede);
+        window.__bloco = desenha;
+      })();
+      </script>
       <div class="arco" id="arco" aria-hidden="true"><svg viewBox="0 0 200 110"><path d="M10,100 A90,90 0 0 1 190,100"/><line x1="0" y1="100" x2="200" y2="100"/><circle id="sol-arco" cx="10" cy="100" r="7"/></svg></div>
 
-      <div class="momento abertura" data-p="0" data-tom="escuro">
+      <div class="momento abertura" data-p="0" data-tom="capa">
         <h1><span>A casa</span><br><span>que</span> <span>respira.</span></h1>
         <p class="sub">Arquitetura e paisagismo no litoral norte de Santa Catarina.</p>
+        <div class="dica" id="dica" aria-hidden="true"><i></i>Role e o sol abre</div>
       </div>
       <div class="momento" data-p="0.31" data-tom="claro"><span class="hora">07h</span><p>A varanda fica a leste. O café é no sol fraco, antes do calor.</p></div>
       <div class="momento" data-p="0.39" data-tom="claro"><span class="hora">09h</span><p>O sol atravessa o cobogó e desenha a marca no piso da sala.</p><p class="nota">Cada bloco tem o vazado do sol e o ponteiro da sombra. O desenho no chão muda de lugar com a hora.</p></div>
@@ -333,7 +369,6 @@ html.gl .prof.pronta { background: transparent; }
       <div class="momento" data-p="0.72" data-tom="claro"><span class="hora">16h</span><p>As brises de cumaru giram e peneiram o sol de oeste.</p></div>
       <div class="momento" data-p="0.83" data-tom="claro"><span class="hora">18h</span><p>O vento do mar sobe a encosta e atravessa a sala de ponta a ponta.</p></div>
       <div class="momento" data-p="0.96" data-tom="claro"><span class="hora">21h</span><p>A casa acende por dentro. O jardim devolve o frescor do chão.</p></div>
-      <div class="dica" id="dica" aria-hidden="true"><span>Role</span><i></i></div>
     </div>
   </section>
 
@@ -470,8 +505,9 @@ html.gl .prof.pronta { background: transparent; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-/* se o filme não subir (script bloqueado), a página mostra a foto e os textos parados */
-addEventListener("load", () => setTimeout(() => { if (!window.__mormaco) document.documentElement.classList.add("sem3d", "estatico"); }, 3500));
+/* se o filme não subir (script bloqueado), a página mostra a foto e os textos parados, sem a capa */
+window.__semFilme = () => { document.documentElement.classList.add("sem3d", "estatico"); document.querySelectorAll('[data-tom="capa"]').forEach((el) => { el.dataset.tom = "escuro"; }); };
+addEventListener("load", () => setTimeout(() => { if (!window.__mormaco) window.__semFilme(); }, 3500));
 </script>
 <script src="filme.js"></script>
 <script src="pagina.js"></script>
