@@ -219,6 +219,26 @@ legend, .campo label { padding: 0; margin-bottom: 12px; font-size: 16px; font-we
 html.estatico .manifesto .w { opacity: 1; }
 html.gl .prof.pronta { background: transparent; }
 .topo[data-fundo="solido"]::before { inset: 0; opacity: 1; background: var(--fundo-topo); }
+/* cobogó: nas seções escuras, a parede de blocos com o símbolo aparece só onde o sol passa.
+   Uma trama quase invisível e uma mancha de luz quente que atravessa a seção com a rolagem (--lx, --ly). */
+.cobogo { --lx: 20%; --ly: 30%; --bloco: clamp(96px, 9vw, 150px); }
+.cobogo::before, .cobogo::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-size: var(--bloco) var(--bloco); background-position: var(--gut) 0; }
+.cobogo::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23EFE6D6' stroke-width='.8'%3E%3Crect x='10' y='10' width='100' height='100'/%3E%3Cpath d='M10,32 A78,78 0 0 1 88,110'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: .045;
+}
+.cobogo::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23F2B37A' fill-rule='evenodd' d='M10,110 L10,32 A78,78 0 0 1 88,110 Z M10,110 L10,104.5 L72,64 L74,67.5 Z'/%3E%3C/svg%3E");
+  opacity: .15;
+  -webkit-mask-image: radial-gradient(ellipse 38% 46% at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 38% 46% at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%);
+}
+/* no manifesto a trama só começa depois que o filme some */
+.ideia.cobogo::before { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 70vh, #000 100vh); mask-image: linear-gradient(180deg, transparent 0, transparent 70vh, #000 100vh); }
+.ideia.cobogo::after { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 70vh, #000 100vh), radial-gradient(ellipse 38% 46% at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, transparent 70vh, #000 100vh), radial-gradient(ellipse 38% 46% at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.45) 45%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.casas-intro.cobogo { position: relative; }
+.casas-intro.cobogo .in { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .cobogo { --lx: 70%; --ly: 40%; } }
 /* celular: os degradês só na faixa do texto, mais leves, e uma sombra suave nas letras garante a leitura */
 @media (max-width: 760px) {
   .veu-claro { background: linear-gradient(0deg, rgba(239,230,214,.62) 0%, rgba(239,230,214,.3) 20%, rgba(239,230,214,0) 38%); }
@@ -286,7 +306,7 @@ html.gl .prof.pronta { background: transparent; }
     </div>
   </section>
 
-    <section class="pg ideia" id="ideia" data-tom="claro" aria-labelledby="t-ideia">
+    <section class="pg ideia cobogo" id="ideia" data-tom="claro" aria-labelledby="t-ideia">
     <div class="in">
       <p class="verbete" aria-hidden="true">mor<i>·</i>ma<i>·</i>ço</p>
       <p class="def">O ar parado e úmido das tardes de verão, com o sol encoberto e o calor que não vai embora.</p>
@@ -300,7 +320,7 @@ html.gl .prof.pronta { background: transparent; }
   </section>
 
   <section class="pg" id="casas" data-tom="claro" aria-labelledby="t-casas">
-    <div class="casas-intro"><div class="in">
+    <div class="casas-intro cobogo"><div class="in">
       <h2 class="titulo" id="t-casas">Do costão ao condomínio.</h2>
       <p>Cada casa responde a um terreno, a um vento e a uma família. Nenhuma se repete.</p>
     </div></div>
@@ -337,7 +357,7 @@ html.gl .prof.pronta { background: transparent; }
     </div>
   </section>
 
-  <section class="pg processo" id="processo" data-tom="claro" aria-labelledby="t-proc">
+  <section class="pg processo cobogo" id="processo" data-tom="claro" aria-labelledby="t-proc">
     <div class="in">
       <div class="processo-fixo">
         <h2 class="titulo" id="t-proc">Do terreno à chave, em quatro passos.</h2>
@@ -353,7 +373,7 @@ html.gl .prof.pronta { background: transparent; }
     </div>
   </section>
 
-  <section class="pg conversa" id="conversa" data-tom="claro" aria-labelledby="t-conversa">
+  <section class="pg conversa cobogo" id="conversa" data-tom="claro" aria-labelledby="t-conversa">
     <div class="in">
       <div>
         <h2 class="titulo" id="t-conversa">Conte do seu terreno.</h2>
@@ -396,7 +416,7 @@ html.gl .prof.pronta { background: transparent; }
     </div>
   </section>
 
-  <footer class="pg fecho" data-tom="claro">
+  <footer class="pg fecho cobogo" data-tom="claro">
     <div class="in">
       <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk-fim"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-fim" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#mk-fim)"/></svg>
       <div>

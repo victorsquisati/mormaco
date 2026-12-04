@@ -37,7 +37,7 @@
     nevoa.style.opacity = (1 - suave(.01, .12, p)).toFixed(3);
     if (tom !== tomAtual) { tomAtual = tom; palco.dataset.tom = tom; topo.dataset.tom = tom; const cor = tom === "escuro" ? "var(--carvao)" : "var(--cal)"; palco.style.setProperty("--tinta", cor); topo.style.setProperty("--tinta", cor); palco.style.color = cor; topo.style.color = cor; }
     relogio.textContent = fmt(h);
-    raioTopo.setAttribute("transform", `rotate(${rotDe(h).toFixed(2)} 0 100)`);
+    /* a logo do topo fica parada, no desenho da marca; só o relógio acompanha a hora */
     arco.classList.toggle("on", p > .27);
     const a = Math.PI * (1 - lim((h - 6) / 12.6)); solArco.setAttribute("cx", (100 + 90 * Math.cos(a)).toFixed(1)); solArco.setAttribute("cy", (100 - 90 * Math.sin(a) + (h > 18.6 ? (h - 18.6) * 8 : 0)).toFixed(1)); solArco.setAttribute("opacity", h > 19.8 ? 0 : 1);
     dica.style.opacity = (1 - suave(.01, .05, p)).toFixed(2);

@@ -114,6 +114,7 @@
   const retratos = $$(".retrato[data-vel]");
   const legendas = $$(".casa").map((c) => ({ casa: c, leg: $(".legenda", c) }));
   const ideia = $("#ideia");
+  const cobogos = $$(".cobogo");
   const filmeEl = $("#filme"); let filmeEscondido = false;
   let px = 0, py = 0, pxS = 0, pyS = 0;
   if (ponteiroFino) addEventListener("pointermove", (e) => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
@@ -145,7 +146,7 @@
     if (fimTrilha > 60) { if (palco && palco.dataset.tom) poeTom(palco.dataset.tom); }
     else {
       /* depois do dia, o relógio do topo fica parado nas 21h */
-      if (relogio.textContent !== "21:00") { relogio.textContent = "21:00"; raioTopo.setAttribute("transform", `rotate(${rotDe(21).toFixed(2)} 0 100)`); }
+      if (relogio.textContent !== "21:00") relogio.textContent = "21:00";
       const s = secoes.find((x) => { const r = x.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60; });
       if (s) poeTom(s.dataset.tom);
       /* sobre as fotos das casas, só o degradê; nas outras seções, uma faixa da cor da seção */
@@ -196,6 +197,15 @@
       const t = semMov ? 1 : lim((vh - r.top) / (r.height + vh * .2));
       raioFim.setAttribute("transform", `rotate(${rotDe(7 + 14 * t).toFixed(2)} 0 100)`);
     }
+
+    /* cobogó: a mancha de sol atravessa cada seção escura, da esquerda alta à direita baixa, e puxa um pouco para o ponteiro */
+    if (!semMov) cobogos.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const t = lim((vh - r.top) / (r.height + vh));
+      const x = 8 + t * 84 + pxS * 10, y = (vh * (.25 + t * .35) - r.top) / r.height * 100 + pyS * 8;
+      el.style.setProperty("--lx", x.toFixed(1) + "%"); el.style.setProperty("--ly", y.toFixed(1) + "%");
+    });
 
     if (!gl) {
       /* sem WebGL: o mesmo quarto de círculo e a mesma aproximação, direto na foto */
