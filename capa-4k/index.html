@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Mormaço 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mormaço Arquitetura: protótipo da abertura em 3D. Projeto conceito da Squisati Design.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='white'/%3E%3Cpath d='M0,100 L0,22 A78,78 0 0 1 78,100 Z' fill='black'/%3E%3Cpolygon points='0,100 0,95 76,47 78,51' fill='white'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='100' height='100' fill='%231D1B17' mask='url(%23m)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Instrument+Sans:wght@400..600&display=swap">
+<style>
+/* Mormaço, protótipo 3D: a Casa Mirante modelada no navegador. A rolagem desce do céu até a varanda
+   e conduz um dia inteiro de sol de verdade: a sombra do beiral anda, o cobogó projeta a marca no piso,
+   as brises giram, o sol se põe no mar e a casa acende. Nenhuma seção de fundo liso. */
+:root {
+  --cal: #EFE6D6; --areia: #DDCDB4; --carvao: #1D1B17; --noite: #12130F; --sol: #E07A3A;
+  --display: "Funnel Display", "Arial Narrow", Arial, sans-serif;
+  --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --gut: max(5vw, 20px, env(safe-area-inset-left, 0px));
+  --gut-d: max(5vw, 20px, env(safe-area-inset-right, 0px));
+  --tinta: var(--carvao);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--noite); color: var(--cal); font-family: var(--texto); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--sol); color: var(--noite); }
+:focus-visible { outline: 2px solid var(--sol); outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+
+#filme { position: fixed; inset: 0; z-index: 0; background: #CFC8BC url(filme/poster.webp) 62% 50% / cover no-repeat; }
+#filme video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; opacity: 0; }
+#filme video.on { opacity: 1; }
+#capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: 1; }
+.reserva { position: fixed; inset: 0; z-index: 0; display: none; }
+.reserva img { width: 100%; height: 100%; object-fit: cover; }
+html.sem3d #filme { display: none; }
+html.sem3d .reserva { display: block; }
+
+.topo { position: fixed; inset: 0 0 auto; z-index: 20; padding-top: env(safe-area-inset-top, 0px); color: var(--tinta); transition: color .6s ease; pointer-events: none; }
+.topo::before { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; pointer-events: none; transition: opacity .6s ease; opacity: 0; }
+.topo[data-tom="claro"]::before { opacity: 1; background: linear-gradient(180deg, rgba(18,19,15,.55), rgba(18,19,15,.22) 55%, rgba(18,19,15,0)); }
+.topo[data-tom="escuro"]::before { opacity: 1; background: linear-gradient(180deg, rgba(239,230,214,.6), rgba(239,230,214,.25) 55%, rgba(239,230,214,0)); }
+/* o mormaço da abertura: um véu quente que a descida vai rasgando */
+.nevoa { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(232,224,210,.82) 0%, rgba(232,224,210,.6) 34%, rgba(232,224,210,0) 66%); }
+@media (max-aspect-ratio: 4/5) { .nevoa { background: linear-gradient(0deg, rgba(232,224,210,.86) 0%, rgba(232,224,210,.6) 26%, rgba(232,224,210,0) 52%); } }
+html.sem3d .nevoa { display: none; }
+.topo-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px var(--gut-d) 22px var(--gut); }
+.marca { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; pointer-events: auto; }
+.marca svg { width: 38px; height: 38px; }
+.marca span { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: .24em; }
+.topo nav { display: flex; gap: 30px; align-items: center; font-size: 15px; pointer-events: auto; }
+.topo nav a { color: inherit; text-decoration: none; }
+.topo nav a.cta { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
+#relogio { font-family: var(--display); font-weight: 400; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: .02em; min-width: 5ch; text-align: right; }
+@media (max-width: 760px) { .topo nav { display: none; } .marca span { font-size: 18px; } }
+
+/* a rolagem que move a cena */
+.trilha { position: relative; z-index: 1; height: 1300vh; }
+.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--tinta); transition: color .6s ease; }
+/* véu de leitura: segue o tom do momento, sempre do lado do texto */
+.veu { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.veu-claro { background: radial-gradient(120% 90% at 0% 100%, rgba(239,230,214,.82), rgba(239,230,214,.5) 34%, rgba(239,230,214,0) 62%); }
+.veu-escuro { background: radial-gradient(130% 100% at 0% 100%, rgba(18,19,15,.86), rgba(18,19,15,.6) 32%, rgba(18,19,15,.22) 54%, rgba(18,19,15,0) 72%); }
+.palco[data-tom="escuro"] .veu-claro { opacity: 1; }
+.palco[data-tom="claro"] .veu-escuro { opacity: 1; }
+
+.momento { position: absolute; left: var(--gut); right: var(--gut-d); bottom: max(8vh, 56px); max-width: 760px; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.momento .hora { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(72px, 10vw, 168px); line-height: .82; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.momento p { margin-top: 22px; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.12; letter-spacing: -.02em; max-width: 21ch; text-wrap: balance; }
+.momento .nota { margin-top: 14px; font-family: var(--texto); font-weight: 500; font-size: 16px; letter-spacing: 0; max-width: 40ch; }
+.abertura h1 { font-family: var(--display); font-weight: 300; font-size: clamp(64px, 12.5vw, 220px); line-height: .84; letter-spacing: -.045em; }
+.abertura h1 span { display: inline-block; }
+.abertura h1 span, .abertura .sub { animation: surge 1.4s cubic-bezier(.22,1,.36,1) both; }
+.abertura h1 span:nth-of-type(1) { animation-delay: .25s; } .abertura h1 span:nth-of-type(2) { animation-delay: .39s; } .abertura h1 span:nth-of-type(3) { animation-delay: .53s; } .abertura .sub { animation-delay: .75s; }
+@keyframes surge { from { opacity: 0; transform: translateY(40%); filter: blur(12px); } }
+@media (prefers-reduced-motion: reduce) { .abertura h1 span, .abertura .sub { animation: none; } }
+.abertura .sub { margin-top: 26px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; max-width: 30ch; }
+.dica { position: absolute; right: var(--gut-d); bottom: max(8vh, 56px); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+.dica i { width: 1px; height: 44px; background: currentColor; transform-origin: 50% 0; animation: dica 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+@keyframes dica { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); opacity: 0; } }
+
+/* o sol do dia: um arco fino com a hora andando */
+.arco { position: absolute; right: var(--gut-d); top: calc(96px + env(safe-area-inset-top, 0px)); width: clamp(110px, 12vw, 190px); opacity: 0; transition: opacity .6s ease; }
+.arco.on { opacity: 1; }
+.arco svg { width: 100%; height: auto; overflow: visible; }
+.arco path, .arco line { fill: none; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.arco path { stroke-dasharray: 2 5; }
+.arco circle { fill: var(--sol); }
+
+
+@media (max-width: 760px) {
+  .momento { bottom: max(6vh, 40px); }
+  .veu-claro { background: linear-gradient(0deg, rgba(239,230,214,.86), rgba(239,230,214,.55) 38%, rgba(239,230,214,0) 66%); }
+  .veu-escuro { background: linear-gradient(0deg, rgba(18,19,15,.82), rgba(18,19,15,.5) 38%, rgba(18,19,15,0) 66%); }
+  .dica { display: none; }
+}
+html.estatico .momento { position: relative; opacity: 1; visibility: visible; bottom: auto; margin: 0 0 18vh; }
+html.estatico .palco { height: auto; position: relative; padding: 30vh 0 10vh; }
+html.estatico .trilha { height: auto; }
+@media (prefers-reduced-motion: reduce) { .dica i { animation: none; } }
+/* ---------- depois do dia: as seções continuam no mesmo mundo ---------- */
+#fotos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.pg { position: relative; }
+.pg .in { position: relative; z-index: 4; padding-left: var(--gut); padding-right: var(--gut-d); }
+.titulo { font-family: var(--display); font-weight: 300; font-size: clamp(46px, 6.6vw, 112px); line-height: .92; letter-spacing: -.035em; max-width: 13ch; text-wrap: balance; }
+.prof { position: relative; overflow: hidden; background: #2A2722; }
+.prof img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.gl .prof.pronta img { opacity: 0; }
+
+/* mormaço: o verbete e o manifesto se acendem com a rolagem, sobre a casa acesa */
+.ideia { color: var(--cal); padding-block: 55vh 20vh; background: linear-gradient(180deg, rgba(18,19,15,0) 0, rgba(18,19,15,.82) 38vh, var(--noite) 85vh); }
+.verbete { font-family: var(--display); font-weight: 300; font-size: clamp(84px, 17vw, 300px); line-height: .8; letter-spacing: -.055em; }
+.verbete i { font-style: normal; opacity: .38; }
+.def { margin-top: 18px; font-size: 17px; color: rgba(239,230,214,.78); max-width: 46ch; }
+.manifesto { margin-top: 12vh; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 66px); line-height: 1.06; letter-spacing: -.025em; max-width: 21ch; }
+.manifesto .w { opacity: .16; transition: opacity .25s linear; }
+.gestos { list-style: none; margin: 16vh 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); border-top: 1px solid rgba(239,230,214,.22); padding-top: 34px; }
+.gestos b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.04; letter-spacing: -.02em; }
+.gestos p { margin-top: 14px; color: rgba(239,230,214,.78); max-width: 34ch; }
+
+/* casas: cada foto toma a tela, abre do canto como o sol e o primeiro plano se descola do fundo */
+.casas-intro { background: var(--noite); color: var(--cal); padding-block: 8vh 14vh; }
+.casas-intro .in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.casas-intro p { font-size: 19px; color: rgba(239,230,214,.8); max-width: 38ch; }
+.casa { height: 240vh; background: var(--noite); }
+.casa .fixo { position: sticky; top: 0; z-index: 4; height: 100vh; height: 100svh; overflow: hidden; }
+.casa .prof { position: absolute; inset: 0; background: var(--noite); }
+.casa .fixo::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(20deg, rgba(12,12,10,.78) 0%, rgba(12,12,10,.42) 32%, rgba(12,12,10,0) 58%); }
+.legenda { position: absolute; z-index: 5; left: var(--gut); right: var(--gut-d); bottom: max(8vh, 48px); color: var(--cal); will-change: opacity, transform; }
+.legenda h3 { font-family: var(--display); font-weight: 300; font-size: clamp(72px, 11vw, 196px); line-height: .8; letter-spacing: -.05em; }
+.legenda p { margin-top: 20px; font-family: var(--display); font-size: clamp(22px, 2vw, 32px); line-height: 1.14; letter-spacing: -.015em; max-width: 26ch; }
+.legenda .onde { margin-top: 12px; font-family: var(--texto); font-size: 16px; letter-spacing: 0; color: rgba(239,230,214,.8); }
+
+/* sócios: a única seção clara, os retratos sobem em velocidades diferentes */
+.socios { background: var(--cal); color: var(--carvao); padding-block: clamp(110px, 16vh, 200px); }
+.socios-topo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.socios-topo p { font-size: 19px; max-width: 40ch; color: #3D3830; }
+.retratos { margin-top: clamp(70px, 10vh, 130px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: start; }
+.retrato:nth-child(2) { margin-top: 22vh; }
+.retrato .prof { aspect-ratio: 4 / 5; }
+.retrato h3 { margin-top: 26px; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3vw, 48px); letter-spacing: -.02em; line-height: 1; }
+.retrato .papel { margin-top: 8px; font-weight: 500; color: #5A5247; }
+.retrato p:last-child { margin-top: 16px; max-width: 40ch; color: #3D3830; }
+
+/* processo: o sol atravessa o arco enquanto os passos sobem */
+.processo { background: var(--carvao); color: var(--cal); padding-block: clamp(110px, 16vh, 200px); }
+.processo .in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 110px); align-items: start; }
+.processo-fixo { position: sticky; top: calc(14vh + env(safe-area-inset-top, 0px)); }
+.processo-fixo p { margin-top: 24px; font-size: 19px; color: rgba(239,230,214,.8); max-width: 36ch; }
+.ceu-p { margin-top: 7vh; width: min(100%, 460px); }
+.ceu-p svg { width: 100%; height: auto; overflow: visible; }
+.ceu-p path, .ceu-p line { fill: none; stroke: rgba(239,230,214,.45); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.ceu-p path { stroke-dasharray: 2 6; }
+.ceu-p circle { fill: var(--sol); }
+.ceu-p .marca-p { fill: var(--cal); font-family: var(--texto); font-size: 13px; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(90px, 16vh, 170px); counter-reset: p; }
+.passo .prof { aspect-ratio: 4 / 3; }
+.passo .quando { display: block; margin-top: 24px; font-size: 15px; color: rgba(239,230,214,.7); }
+.passo h3 { margin-top: 6px; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 2.8vw, 44px); line-height: 1.04; letter-spacing: -.02em; }
+.passo p { margin-top: 14px; max-width: 44ch; color: rgba(239,230,214,.82); }
+
+/* conversa: o formulário desenha a planta do lote */
+.conversa { background: var(--noite); color: var(--cal); padding-block: clamp(110px, 16vh, 200px); }
+.conversa .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.conversa .lead { margin-top: 22px; color: rgba(239,230,214,.8); max-width: 40ch; font-size: 19px; }
+.planta { margin: clamp(40px, 5vw, 70px) 0 0; width: min(420px, 100%); }
+.planta svg { width: 100%; height: auto; overflow: visible; }
+.planta .lote { fill: none; stroke: var(--cal); stroke-width: 1.2; }
+.planta .lote.tracejado { stroke-dasharray: 6 6; }
+.planta .casa-p { fill: var(--cal); }
+.planta .arv { fill: #4E5E44; stroke: #6E7F62; stroke-width: 1; }
+.planta .norte, .planta .sol-p { stroke: rgba(239,230,214,.6); stroke-width: 1; fill: none; }
+.planta text { font-family: var(--texto); font-size: 13px; fill: rgba(239,230,214,.8); }
+.planta .etapa { opacity: 0; transition: opacity .8s ease; }
+.planta .etapa.on { opacity: 1; }
+.planta figcaption { margin-top: 12px; font-size: 15px; color: rgba(239,230,214,.75); }
+form { display: grid; gap: 34px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; min-width: 0; }
+legend, .campo label { padding: 0; margin-bottom: 12px; font-size: 16px; font-weight: 500; color: var(--cal); }
+.opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcoes label { position: relative; }
+.opcoes input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.opcoes span { position: relative; display: inline-block; padding: 11px 18px; border: 1px solid rgba(239,230,214,.36); border-radius: 999px; font-size: 15px; cursor: pointer; overflow: hidden; isolation: isolate; transition: color .5s ease, border-color .3s ease; }
+.opcoes span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cal); clip-path: circle(0% at 0% 100%); transition: clip-path .7s cubic-bezier(.22,1,.36,1); }
+.opcoes input:checked + span { color: var(--noite); border-color: var(--cal); }
+.opcoes input:checked + span::before { clip-path: circle(150% at 0% 100%); }
+.opcoes label:hover span { border-color: var(--cal); }
+.opcoes input:focus-visible + span { outline: 2px solid var(--sol); outline-offset: 2px; }
+.campo input { width: 100%; font: inherit; font-size: 18px; color: var(--cal); background: transparent; border: 0; border-bottom: 1px solid rgba(239,230,214,.4); padding: 10px 0; border-radius: 0; }
+.campo input::placeholder { color: rgba(239,230,214,.58); }
+.campo input:focus { outline: none; border-bottom-color: var(--sol); }
+.enviar { justify-self: start; font: inherit; font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--noite); background: var(--sol); border: 0; padding: 16px 26px; border-radius: 999px; cursor: pointer; transition: background-color .3s ease; }
+.enviar:hover { background: #EB8B4E; }
+.enviar:focus-visible { outline: 2px solid var(--cal); outline-offset: 3px; }
+.resultado { border-top: 1px solid rgba(239,230,214,.22); padding-top: 22px; }
+.resultado h3 { font-size: 16px; font-weight: 500; }
+.resultado pre { white-space: pre-wrap; font-family: var(--texto); font-size: 15px; line-height: 1.65; color: var(--cal); margin: 12px 0 18px; }
+.resultado a { color: var(--sol); }
+.aviso { color: rgba(239,230,214,.72); font-size: 14px; margin-top: 8px; }
+
+/* fecho: o ponteiro do símbolo anda até a última hora */
+.fecho { background: var(--noite); color: var(--cal); padding-block: clamp(90px, 14vh, 170px) clamp(60px, 8vh, 100px); border-top: 1px solid rgba(239,230,214,.12); }
+.fecho .in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: end; }
+.fecho svg { width: clamp(150px, 20vw, 300px); height: auto; display: block; }
+.fecho p { font-family: var(--display); font-size: clamp(26px, 2.6vw, 42px); line-height: 1.1; letter-spacing: -.02em; max-width: 20ch; }
+.fecho a { display: inline-block; margin-top: 22px; color: var(--sol); font-size: 18px; font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.fecho small { display: block; margin-top: 60px; font-size: 14px; color: rgba(239,230,214,.62); max-width: 70ch; }
+
+@media (max-width: 860px) {
+  .casas-intro .in, .socios-topo, .processo .in, .conversa .in, .fecho .in { grid-template-columns: minmax(0, 1fr); }
+  .gestos { grid-template-columns: minmax(0, 1fr); }
+  .retratos { grid-template-columns: minmax(0, 1fr); gap: 70px; }
+  .retrato:nth-child(2) { margin-top: 0; }
+  .processo-fixo { position: static; }
+  .casa { height: 200vh; }
+  .casa .fixo::after { background: linear-gradient(0deg, rgba(12,12,10,.82) 0%, rgba(12,12,10,.45) 34%, rgba(12,12,10,0) 60%); }
+}
+html.estatico .manifesto .w { opacity: 1; }
+html.gl .prof.pronta { background: transparent; }
+.topo[data-fundo="solido"]::before { inset: 0; opacity: 1; background: var(--fundo-topo); }
+</style>
+</head>
+<body>
+<div id="filme" aria-hidden="true"><img id="capa" src="filme/capa-4k.webp" alt="" width="3840" height="2144" fetchpriority="high" decoding="async"></div>
+<div class="nevoa" id="nevoa" aria-hidden="true"></div>
+<div class="reserva" aria-hidden="true"><img src="img/mirante-07h.webp" srcset="img/mirante-07h-1200.webp 1200w, img/mirante-07h.webp 2400w" sizes="100vw" alt=""></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio" aria-label="Mormaço, voltar ao início">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-topo" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#mk)"/></svg>
+      <span>MORMAÇO</span>
+    </a>
+    <nav aria-label="Seções"><a href="#casas">Casas</a><a href="#socios">Quem desenha</a><a class="cta" href="#conversa">Conversar</a></nav>
+    <span id="relogio" aria-hidden="true">06:00</span>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="trilha" id="trilha" aria-label="Um dia na Casa Mirante">
+    <div class="palco" id="palco" data-tom="escuro">
+      <div class="veu veu-claro"></div>
+      <div class="veu veu-escuro"></div>
+      <div class="arco" id="arco" aria-hidden="true"><svg viewBox="0 0 200 110"><path d="M10,100 A90,90 0 0 1 190,100"/><line x1="0" y1="100" x2="200" y2="100"/><circle id="sol-arco" cx="10" cy="100" r="7"/></svg></div>
+
+      <div class="momento abertura" data-p="0" data-tom="escuro">
+        <h1><span>A casa</span><br><span>que</span> <span>respira.</span></h1>
+        <p class="sub">Arquitetura e paisagismo no litoral norte de Santa Catarina.</p>
+      </div>
+      <div class="momento" data-p="0.31" data-tom="claro"><span class="hora">07h</span><p>A varanda fica a leste. O café é no sol fraco, antes do calor.</p></div>
+      <div class="momento" data-p="0.39" data-tom="claro"><span class="hora">09h</span><p>O sol atravessa o cobogó e desenha a marca no piso da sala.</p><p class="nota">Cada bloco tem o vazado do sol e o ponteiro da sombra. O desenho no chão muda de lugar com a hora.</p></div>
+      <div class="momento" data-p="0.535" data-tom="claro"><span class="hora">12h</span><p>Ao meio-dia, a laje de 2,4 m deixa a sala inteira na sombra.</p></div>
+      <div class="momento" data-p="0.72" data-tom="claro"><span class="hora">16h</span><p>As brises de cumaru giram e peneiram o sol de oeste.</p></div>
+      <div class="momento" data-p="0.83" data-tom="claro"><span class="hora">18h</span><p>O vento do mar sobe a encosta e atravessa a sala de ponta a ponta.</p></div>
+      <div class="momento" data-p="0.96" data-tom="claro"><span class="hora">21h</span><p>A casa acende por dentro. O jardim devolve o frescor do chão.</p></div>
+      <div class="dica" id="dica" aria-hidden="true"><span>Role</span><i></i></div>
+    </div>
+  </section>
+
+    <section class="pg ideia" id="ideia" data-tom="claro" aria-labelledby="t-ideia">
+    <div class="in">
+      <p class="verbete" aria-hidden="true">mor<i>·</i>ma<i>·</i>ço</p>
+      <p class="def">O ar parado e úmido das tardes de verão, com o sol encoberto e o calor que não vai embora.</p>
+      <p class="manifesto" id="t-ideia">Toda casa de praia briga com o mormaço. As nossas ganham sem ligar o ar: com sombra medida, vento cruzado e jardim desenhado junto.</p>
+      <ul class="gestos">
+        <li><b>Sombra de 2,4 m.</b><p>Beirais medidos para cada face do terreno. Na face oeste chegam a 2,4 m, que é o que o sol das 16h pede.</p></li>
+        <li><b>Vento de duas faces.</b><p>Todo ambiente de estar abre para duas faces opostas. Quando abre, o vento cruza a casa inteira.</p></li>
+        <li><b>Verde no primeiro traço.</b><p>O jardim entra na primeira planta, junto com a casa. Árvore no lugar certo faz mais que um ar-condicionado.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pg" id="casas" data-tom="claro" aria-labelledby="t-casas">
+    <div class="casas-intro"><div class="in">
+      <h2 class="titulo" id="t-casas">Do costão ao condomínio.</h2>
+      <p>Cada casa responde a um terreno, a um vento e a uma família. Nenhuma se repete.</p>
+    </div></div>
+    <article class="casa" aria-labelledby="t-mirante">
+      <div class="fixo">
+        <div class="prof" data-modo="casa" data-prof="img/mirante-16h-prof.webp"><img src="img/mirante-16h-1200.webp" srcset="img/mirante-16h-1200.webp 1200w, img/mirante-16h.webp 2400w" sizes="100vw" alt="Casa Mirante às 16h, com as brises de cumaru fechadas para o sol de oeste e a laje de concreto sobre a encosta" loading="lazy"></div>
+        <div class="legenda"><h3 id="t-mirante">Mirante</h3><p>Uma laje única abriga a casa inteira e se abre para a baía.</p><p class="onde">Porto Belo, 420 m², 2024</p></div>
+      </div>
+    </article>
+    <article class="casa" aria-labelledby="t-brava">
+      <div class="fixo">
+        <div class="prof" data-modo="casa" data-prof="img/brava-prof.webp"><img src="img/brava-1200.webp" srcset="img/brava-1200.webp 1200w, img/brava.webp 2400w" sizes="100vw" alt="Casa Brava, pátio com piscina de raia, pergolado de madeira e jasmim-manga" loading="lazy"></div>
+        <div class="legenda"><h3 id="t-brava">Brava</h3><p>A casa térrea abraça um pátio com um jasmim-manga e uma raia de água.</p><p class="onde">Praia Brava, Itajaí, 360 m², 2025</p></div>
+      </div>
+    </article>
+    <article class="casa" aria-labelledby="t-costao">
+      <div class="fixo">
+        <div class="prof" data-modo="casa" data-prof="img/costao-prof.webp"><img src="img/costao-1200.webp" srcset="img/costao-1200.webp 1200w, img/costao.webp 2400w" sizes="100vw" alt="Casa Costão, volume de concreto com venezianas de madeira sobre as pedras, ao pôr do sol" loading="lazy"></div>
+        <div class="legenda"><h3 id="t-costao">Costão</h3><p>Sobre as pedras, o volume de concreto flutua e as venezianas dosam o vento do mar.</p><p class="onde">Bombinhas, 310 m², 2026</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="pg socios" id="socios" data-tom="escuro" aria-labelledby="t-socios">
+    <div class="in">
+      <div class="socios-topo">
+        <h2 class="titulo" id="t-socios">Uma arquiteta. Um paisagista.</h2>
+        <p>A casa e o jardim saem da mesma mesa, no mesmo dia. É a única regra da Mormaço desde 2016, quando os dois se conheceram numa obra em Bombinhas e viram o jardim tentando consertar o que a casa não resolvia.</p>
+      </div>
+      <div class="retratos">
+        <article class="retrato" data-vel="-.06"><div class="prof" data-modo="foto" data-prof="img/livia-prof.webp"><img src="img/livia-700.webp" srcset="img/livia-700.webp 700w, img/livia.webp 1300w" sizes="(max-width: 860px) 100vw, 45vw" alt="Lívia Sartori desenhando na mesa do escritório, ao lado da maquete de uma casa" loading="lazy"></div><h3>Lívia Sartori</h3><p class="papel">Arquiteta e sócia</p><p>Nasceu em Chapecó e se formou na UFSC. Passou oito anos em São Paulo desenhando casas que só funcionavam com o ar ligado. Voltou para o litoral querendo o contrário.</p></article>
+        <article class="retrato" data-vel=".08"><div class="prof" data-modo="foto" data-prof="img/caetano-prof.webp"><img src="img/caetano-700.webp" srcset="img/caetano-700.webp 700w, img/caetano.webp 1300w" sizes="(max-width: 860px) 100vw, 45vw" alt="Caetano Prates plantando uma palmeira no jardim de uma casa em obra" loading="lazy"></div><h3>Caetano Prates</h3><p class="papel">Paisagista e sócio</p><p>Cresceu entre os viveiros da família, em Florianópolis. Escolhe planta pelo que ela aguenta: sal, vento e sol de tarde.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg processo" id="processo" data-tom="claro" aria-labelledby="t-proc">
+    <div class="in">
+      <div class="processo-fixo">
+        <h2 class="titulo" id="t-proc">Do terreno à chave, em quatro passos.</h2>
+        <p>Vocês moram longe da obra. Por isso cada passo deixa alguma coisa na sua mão: uma medida, um desenho, uma foto.</p>
+        <div class="ceu-p" aria-hidden="true"><svg viewBox="0 0 400 150"><path id="arco-p" d="M10,130 C100,-20 300,-20 390,130"/><line x1="0" y1="130" x2="400" y2="130"/><circle id="sol-p" cx="10" cy="130" r="8"/><text class="marca-p" id="passo-n" x="0" y="150">Passo 1 de 4</text></svg></div>
+      </div>
+      <ol class="passos">
+        <li class="passo"><div class="prof" data-modo="foto" data-prof="img/obra-terreno-prof.webp"><img src="img/obra-terreno-900.webp" srcset="img/obra-terreno-900.webp 900w, img/obra-terreno.webp 1800w" sizes="(max-width: 860px) 100vw, 50vw" alt="Terreno vazio na encosta, com estacas e linhas marcando a casa e a planta presa por pedras sobre uma mesa" loading="lazy"></div><span class="quando">De manhã cedo</span><h3>Uma tarde no terreno</h3><p>Antes do primeiro traço, a gente passa uma tarde inteira no lote: de onde vem o vento, onde bate o sol das 16h, que árvore fica.</p></li>
+        <li class="passo"><div class="prof" data-modo="foto" data-prof="img/obra-estudo-prof.webp"><img src="img/obra-estudo-900.webp" srcset="img/obra-estudo-900.webp 900w, img/obra-estudo.webp 1800w" sizes="(max-width: 860px) 100vw, 50vw" alt="Maquete branca da casa iluminada por uma luminária que faz o papel do sol, com o diagrama do sol ao lado" loading="lazy"></div><span class="quando">Com o sol de cada mês</span><h3>O sol e o vento na maquete</h3><p>Uma luz no ângulo de cada mês mostra onde cai a sombra da laje. É assim que o beiral ganha a medida certa.</p></li>
+        <li class="passo"><div class="prof" data-modo="foto" data-prof="img/obra-projeto-prof.webp"><img src="img/obra-projeto-900.webp" srcset="img/obra-projeto-900.webp 900w, img/obra-projeto.webp 1800w" sizes="(max-width: 860px) 100vw, 50vw" alt="Planta da casa desenhada junto com o jardim, com amostras de cobogó, cumaru, pedra e linho sobre a mesa" loading="lazy"></div><span class="quando">Na mesma mesa</span><h3>Casa e jardim no mesmo papel</h3><p>A planta já nasce com o jardim desenhado. Os materiais ficam na mesa desde o começo: cumaru, barro, pedra e linho.</p></li>
+        <li class="passo"><div class="prof" data-modo="foto" data-prof="img/obra-registro-prof.webp"><img src="img/obra-registro-900.webp" srcset="img/obra-registro-900.webp 900w, img/obra-registro.webp 1800w" sizes="(max-width: 860px) 100vw, 50vw" alt="Obra da casa com a laje recém-concretada e uma mão fotografando com o celular" loading="lazy"></div><span class="quando">Toda sexta</span><h3>A obra no seu celular</h3><p>A gente vai à obra toda semana. Vocês recebem fotos e um resumo toda sexta, mesmo morando a 600 km.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pg conversa" id="conversa" data-tom="claro" aria-labelledby="t-conversa">
+    <div class="in">
+      <div>
+        <h2 class="titulo" id="t-conversa">Conte do seu terreno.</h2>
+        <p class="lead">Quatro respostas e a gente já chega sabendo de onde vem o vento. A conversa continua pelo WhatsApp.</p>
+        <figure class="planta" aria-hidden="true">
+          <svg viewBox="0 0 400 300">
+            <g class="etapa" id="pl-lote"><polygon class="lote" id="lote" points="40,250 70,40 360,60 340,270"/><g class="norte"><line x1="370" y1="40" x2="370" y2="10"/><path d="M364,20 L370,10 L376,20"/></g><text x="364" y="56">N</text></g>
+            <g class="etapa" id="pl-casa"><rect class="casa-p" x="120" y="120" width="150" height="56"/><rect class="casa-p" x="230" y="176" width="40" height="44" opacity=".8"/></g>
+            <g class="etapa" id="pl-jardim"><circle class="arv" cx="300" cy="110" r="22"/><circle class="arv" cx="96" cy="200" r="16"/><circle class="arv" cx="110" cy="90" r="12"/><path class="sol-p" d="M40,286 A170,170 0 0 1 360,286" stroke-dasharray="3 6"/></g>
+            <g class="etapa" id="pl-nome"><text id="pl-texto" x="40" y="24"></text></g>
+          </svg>
+          <figcaption id="planta-leg">A planta do seu lote vai se desenhando com as respostas.</figcaption>
+        </figure>
+      </div>
+      <form id="briefing" novalidate>
+        <fieldset><legend>Já tem o terreno?</legend><div class="opcoes">
+          <label><input type="radio" name="terreno" value="Já tenho o terreno"><span>Sim</span></label>
+          <label><input type="radio" name="terreno" value="Ainda estou escolhendo o terreno"><span>Estou escolhendo</span></label>
+        </div></fieldset>
+        <div class="campo"><label for="cidade">Cidade ou condomínio</label><input id="cidade" name="cidade" type="text" placeholder="Ex.: Porto Belo, condomínio na encosta" autocomplete="off"></div>
+        <fieldset><legend>Quando quer começar a obra?</legend><div class="opcoes">
+          <label><input type="radio" name="prazo" value="ainda este ano"><span>Este ano</span></label>
+          <label><input type="radio" name="prazo" value="no próximo ano"><span>Próximo ano</span></label>
+          <label><input type="radio" name="prazo" value="sem pressa, estou pesquisando"><span>Só pesquisando</span></label>
+        </div></fieldset>
+        <fieldset><legend>Investimento previsto na obra</legend><div class="opcoes">
+          <label><input type="radio" name="valor" value="até R$ 2 milhões"><span>Até R$ 2 mi</span></label>
+          <label><input type="radio" name="valor" value="entre R$ 2 e 4 milhões"><span>R$ 2 a 4 mi</span></label>
+          <label><input type="radio" name="valor" value="acima de R$ 4 milhões"><span>Acima de R$ 4 mi</span></label>
+        </div></fieldset>
+        <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Como podemos te chamar" autocomplete="off"></div>
+        <button class="enviar" type="submit">Montar a mensagem</button>
+        <div class="resultado" id="resultado" hidden>
+          <h3>Sua mensagem</h3>
+          <pre id="msg"></pre>
+          <a id="wa" href="#" rel="noopener">Abrir no WhatsApp</a>
+          <p class="aviso">Projeto conceito: a Mormaço não existe, então a mensagem não vai para ninguém.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="pg fecho" data-tom="claro">
+    <div class="in">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk-fim"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-fim" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#mk-fim)"/></svg>
+      <div>
+        <p>Casas que respiram no litoral norte de Santa Catarina.</p>
+        <a href="#conversa">Começar a conversa</a>
+        <small>Projeto conceito da Squisati Design. A Mormaço, os sócios e as casas são fictícios; as fotos foram geradas por IA e a Casa Mirante foi modelada em 3D no navegador.</small>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* se o filme não subir (script bloqueado), a página mostra a foto e os textos parados */
+addEventListener("load", () => setTimeout(() => { if (!window.__mormaco) document.documentElement.classList.add("sem3d", "estatico"); }, 3500));
+</script>
+<script src="filme.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
