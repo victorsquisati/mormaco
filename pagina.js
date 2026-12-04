@@ -4,6 +4,11 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* texto dos desenhos em tamanho de leitura: --u diz quantas unidades do desenho valem 1 px na tela */
+  const medeU = (d) => { const vb = d.viewBox.baseVal, r = d.getBoundingClientRect(); if (r.width && r.height && vb.width) d.style.setProperty("--u", Math.max(vb.width / r.width, vb.height / r.height).toFixed(4)); };
+  const desenhos = $$(".ceu-p svg, .planta svg");
+  desenhos.forEach(medeU);
+  if (window.ResizeObserver) { const olho = new ResizeObserver((es) => es.forEach((e) => medeU(e.target))); desenhos.forEach((d) => olho.observe(d)); }
   const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const suave = (a, b, v) => { const t = lim((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const rotDe = (h) => -30 + (lim(h, 7, 21) - 7) / 14 * 60;
