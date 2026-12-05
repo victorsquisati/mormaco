@@ -1,0 +1,50 @@
+/* Mormaço Arquitetura: cores, letras, medidas e movimento da marca.
+   Projeto conceito da Squisati Design. Copie para o começo do CSS de qualquer peça digital. */
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Instrument+Sans:wght@400..600&display=swap");
+
+:root {
+  /* cores: as horas da casa */
+  --mormaco-cal: #EFE6D6;          /* a parede caiada ao meio-dia · fundo principal · CMYK 0 4 10 6 */
+  --mormaco-areia: #DDCDB4;        /* o piso da varanda às 16h · fundo de apoio · CMYK 0 7 19 13 */
+  --mormaco-carvao: #1D1B17;       /* a sombra da laje · texto, logo, fundo escuro · CMYK 0 7 21 89 */
+  --mormaco-noite: #12130F;        /* a casa acesa às 21h · foto noturna, vídeo, rodapé · CMYK 5 0 21 93 */
+  --mormaco-mata: #33402D;         /* a sombra do jardim · placa de obra, tapume · CMYK 20 0 30 75 */
+  --mormaco-sol: #E07A3A;          /* o sol das 18h · só um botão, uma hora, um traço · CMYK 0 46 74 12 */
+  --mormaco-sol-claro: #EB8B4E;    /* o sol quando o cursor passa */
+  --mormaco-tinta-apoio: #3D3830;  /* texto de apoio sobre cal e sobre areia */
+  --mormaco-tinta-suave: #5A5247;  /* legendas e rótulos, só sobre cal */
+  --mormaco-cal-suave: #B9B0A2;    /* texto de apoio sobre carvão, noite e mata */
+
+  /* letras: só duas */
+  --mormaco-display: "Funnel Display", "Arial Narrow", Arial, sans-serif;   /* títulos e logotipo */
+  --mormaco-texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;    /* leitura, números e medidas */
+
+  /* escala */
+  --mormaco-frase: 300 clamp(64px, 12.5vw, 220px)/.84 var(--mormaco-display);     /* entrelinha .84, espaço -0.045em */
+  --mormaco-titulo: 300 clamp(46px, 6.6vw, 112px)/.92 var(--mormaco-display);     /* espaço -0.035em */
+  --mormaco-manifesto: 400 clamp(32px, 4vw, 66px)/1.06 var(--mormaco-display);    /* espaço -0.025em */
+  --mormaco-subtitulo: 400 clamp(28px, 2.8vw, 44px)/1.04 var(--mormaco-display);  /* espaço -0.02em */
+  --mormaco-apoio: 400 19px/1.5 var(--mormaco-texto);
+  --mormaco-leitura: 400 17px/1.5 var(--mormaco-texto);
+  --mormaco-medida: 500 13px/1.4 var(--mormaco-texto);                            /* com font-variant-numeric: tabular-nums */
+  --mormaco-logotipo-peso: 500;
+  --mormaco-logotipo-espaco: .24em;
+
+  /* espaço: o bloco é a régua */
+  --mormaco-margem: max(5vw, 20px);
+  --mormaco-bloco: clamp(96px, 9vw, 150px);
+  --mormaco-secao: clamp(110px, 16vh, 200px);
+  --mormaco-coluna: clamp(28px, 5vw, 80px);
+
+  /* cantos */
+  --mormaco-canto: 0;              /* foto, bloco e campo */
+  --mormaco-pilula: 999px;         /* só no que se aperta */
+
+  /* movimento: sai rápido e pousa devagar */
+  --mormaco-curva: cubic-bezier(.16, 1, .3, 1);
+  --mormaco-tempo-cor: .3s;        /* cor e opacidade */
+  --mormaco-tempo-veu: .6s;        /* faixa do topo e véus */
+  --mormaco-tempo-opcao: .7s;      /* opção que enche do canto */
+  --mormaco-tempo-titulo: 1.1s;    /* títulos, palavra a palavra */
+  --mormaco-tempo-foto: 1.2s;      /* foto que abre do canto */
+}

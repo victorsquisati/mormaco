@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Manual da marca Mormaço</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Manual da marca Mormaço Arquitetura: ideia, símbolo, assinatura, cores, letras, voz, fotografia e aplicações. Projeto conceito da Squisati Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Instrument+Sans:wght@400..600&display=swap">
+<style>
+/* IDEIA   o manual é um dia na casa. Um sol só anda com a página, das 7h às 21h:
+           a sombra das horas gira, o beiral corta a luz, as brises fecham, a casa acende no fim.
+   REGRA   cada capítulo tem a sua composição e o seu movimento; nada de rótulo mono em caixa-alta
+           decorando; hora, medida e código saem em Instrument Sans Medium com algarismos tabulares. */
+:root {
+  --cal: #EFE6D6; --areia: #DDCDB4; --carvao: #1D1B17; --noite: #12130F; --sol: #E07A3A; --mata: #33402D;
+  --tinta-suave: #5A5247; --cal-suave: #B9B0A2; --linha: rgba(29,27,23,.16); --linha-clara: rgba(239,230,214,.16);
+  --display: "Funnel Display", "Arial Narrow", Arial, sans-serif;
+  --texto: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --gut: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  --gut-d: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  --sai: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--tinta-suave) var(--cal); overflow-x: clip; }
+body { margin: 0; background: var(--cal); color: var(--carvao); font-family: var(--texto); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; caret-color: var(--sol); }
+::selection { background: var(--sol); color: var(--noite); }
+:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, figure, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.medida { font-family: var(--texto); font-weight: 500; font-size: 13px; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.miolo { max-width: 1360px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-d); }
+.escuro, .noite { color: var(--cal); }
+.escuro { background: var(--carvao); }
+.noite { background: var(--noite); }
+.areia { background: var(--areia); --tinta-suave: #3D3830; }
+
+/* ---------- topo fixo ---------- */
+.topo { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); color: var(--cal); transition: color .35s ease, background-color .35s ease; }
+.topo::before { content: ""; position: absolute; inset: 0 0 -60px; z-index: -1; background: linear-gradient(180deg, rgba(18,19,15,.5), rgba(18,19,15,0)); transition: opacity .35s ease; pointer-events: none; }
+.topo[data-tom=claro] { color: var(--carvao); background: var(--cal); }
+.topo[data-tom=areia] { color: var(--carvao); background: var(--areia); }
+.topo[data-tom=escuro] { background: var(--carvao); }
+.topo[data-tom=noite] { background: var(--noite); }
+.topo:not([data-tom=capa])::before { opacity: 0; }
+.topo-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px var(--gut-d) 16px var(--gut); }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca svg { width: 30px; height: 30px; }
+.marca span { font-family: var(--display); font-weight: 500; font-size: 18px; letter-spacing: .24em; margin-right: -.24em; }
+.topo nav { display: flex; gap: 20px; font-size: 14px; }
+.topo nav a { position: relative; text-decoration: none; padding-block: 6px; white-space: nowrap; opacity: .74; transition: opacity .3s ease; }
+.topo nav a:hover, .topo nav a.ativo { opacity: 1; }
+.topo nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--sol); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--sai); }
+.topo nav a.ativo::after { transform: scaleX(1); }
+#relogio { white-space: nowrap; text-align: right; min-width: 5ch; font-size: 13px; }
+.topo-fim { display: flex; align-items: center; gap: 18px; }
+.mov { font: inherit; font-size: 13px; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; opacity: .74; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: opacity .3s ease; }
+.mov:hover { opacity: 1; }
+@media (max-width: 760px) { .mov { display: none; } }
+/* a linha do dia: quanto do dia já passou */
+.dia-linha { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .12; }
+.dia-sol { position: absolute; left: 0; bottom: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--sol); transform: translateX(calc(var(--dia, 0) * (100vw - 7px))); }
+@media (max-width: 1340px) { .topo nav { display: none; } }
+
+/* ---------- a hora de cada capítulo: o número faz sombra no chão, no ângulo do sol ---------- */
+.hora { position: relative; display: inline-block; font-family: var(--display); font-weight: 300; font-size: clamp(120px, 19vw, 300px); line-height: .74; letter-spacing: -.06em; --sk: -20deg; --sy: -.4; }
+.hora::after { content: attr(data-n); position: absolute; left: 0; top: 0; transform-origin: 0 100%; transform: translateY(-1px) skewX(var(--sk)) scaleY(var(--sy)); opacity: .1; filter: blur(1.5px); pointer-events: none; }
+.hora small { font-size: .2em; letter-spacing: 0; margin-left: .1em; vertical-align: top; position: relative; top: .25em; }
+.escuro .hora::after, .noite .hora::after { opacity: .16; }
+.titulo { font-family: var(--display); font-weight: 300; font-size: clamp(40px, 5.4vw, 88px); line-height: .94; letter-spacing: -.035em; text-wrap: balance; }
+.titulo .p { display: inline-block; }
+.lead { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.5; max-width: 40ch; }
+.nome-cap { display: block; font-size: 15px; margin-top: 22px; color: var(--tinta-suave); }
+.escuro .nome-cap, .noite .nome-cap { color: var(--cal-suave); }
+.cap { position: relative; scroll-margin-top: 30px; }
+
+/* ---------- capa ---------- */
+.capa { position: relative; height: 280vh; background: var(--carvao); }
+.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.capa-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 60%; transform-origin: 20% 80%; }
+.capa-veu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,19,15,.62) 0%, rgba(18,19,15,.25) 42%, rgba(18,19,15,0) 70%); opacity: 0; }
+#bloco { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capa-texto { position: absolute; color: var(--cal); right: var(--gut-d); top: calc(96px + env(safe-area-inset-top, 0px)); width: min(46vw, 640px); }
+.capa-texto h1 { font-family: var(--display); font-weight: 300; font-size: clamp(56px, 8vw, 140px); line-height: .86; letter-spacing: -.04em; }
+.capa-texto .lead { margin-top: 28px; max-width: 32ch; color: var(--cal); }
+.capa-dica { position: absolute; right: var(--gut-d); bottom: 5vh; color: var(--cal-suave); display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.capa-dica i { display: block; width: 38px; height: 1px; background: currentColor; transform-origin: 0 50%; animation: dica 2.4s var(--sai) infinite; }
+@keyframes dica { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); opacity: 0; } }
+.capa-fim { position: absolute; left: var(--gut); top: 22vh; max-width: 13ch; color: var(--cal); opacity: 0; font-family: var(--display); font-weight: 300; font-size: clamp(44px, 6vw, 104px); line-height: .9; letter-spacing: -.035em; }
+.capa-fim span { display: block; margin-top: 22px; font-family: var(--texto); font-size: clamp(16px, 1.2vw, 19px); letter-spacing: 0; line-height: 1.5; max-width: 30ch; color: var(--cal); }
+@media (max-width: 760px) {
+  .capa-texto { left: var(--gut); right: auto; width: auto; top: calc(84px + env(safe-area-inset-top, 0px)); }
+  .capa-dica { right: auto; left: var(--gut); }
+  .capa-fim { top: 14vh; }
+}
+
+/* ---------- o mostrador: o sumário é um relógio de sol ---------- */
+.tabua { position: relative; height: 240vh; background: var(--cal); }
+.tabua-palco { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: calc(96px + env(safe-area-inset-top, 0px)) var(--gut-d) 6vh var(--gut); overflow: hidden; }
+.tabua-t { font-family: var(--display); font-weight: 300; font-size: clamp(30px, 3.4vw, 54px); line-height: 1; letter-spacing: -.03em; max-width: 16ch; }
+.mostrador { position: relative; align-self: end; justify-self: center; width: min(1100px, 100%, 150svh); aspect-ratio: 2 / 1; margin-top: 3vh; }
+.mostrador svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mostrador .arco { fill: none; stroke: var(--carvao); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mostrador .tique { stroke: var(--carvao); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .35; }
+.gnomon { position: absolute; left: 50%; bottom: 0; width: 46%; height: clamp(5px, .7vw, 9px); margin-bottom: calc(clamp(5px, .7vw, 9px) / -2); background: var(--carvao); transform-origin: 0 50%; transform: rotate(-90deg); }
+.gnomon::after { content: ""; position: absolute; inset: 0; background: var(--carvao); opacity: .14; transform: translateY(70%) skewX(-30deg); filter: blur(4px); }
+.horas li { position: absolute; left: calc(50% + var(--x) * 50%); top: calc(100% - var(--y) * 100%); transform: translate(-50%, -50%); }
+.horas a { display: block; padding: 8px; text-decoration: none; font-family: var(--display); font-weight: 300; font-size: clamp(22px, 2.6vw, 42px); letter-spacing: -.03em; line-height: 1; transition: color .3s ease; }
+.horas a small { font-size: .45em; }
+.horas li.aqui a { color: var(--sol); }
+.horas a:hover { color: var(--sol); }
+.tabua-nome { justify-self: center; text-align: center; margin-top: 3vh; min-height: 2.2em; }
+.tabua-nome b { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(34px, 4.2vw, 68px); letter-spacing: -.035em; line-height: 1; }
+.tabua-nome span { display: block; margin-top: 8px; color: var(--tinta-suave); font-size: 15px; }
+@media (max-width: 700px) { .horas a { font-size: 19px; padding: 6px 2px; } .mostrador { margin-top: 10vh; } }
+
+/* ---------- 07h ---------- */
+.ideia { padding-top: clamp(110px, 12vw, 180px); }
+.cab-ideia { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 90px); align-items: end; }
+.cab-ideia .titulo { max-width: 13ch; }
+.cab-ideia .lead { margin-top: 30px; }
+.verbete { margin-top: clamp(90px, 10vw, 150px); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 90px); border-top: 1px solid var(--carvao); padding-top: 28px; }
+.verbete-p { font-family: var(--display); font-weight: 300; font-size: clamp(56px, 7.4vw, 124px); line-height: .86; letter-spacing: -.045em; }
+.verbete-p i { font-style: normal; color: var(--sol); }
+.verbete-g { margin-top: 18px; color: var(--tinta-suave); }
+.verbete-d { font-family: var(--display); font-weight: 300; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.14; letter-spacing: -.02em; max-width: 26ch; }
+.verbete-d em { font-style: normal; background: linear-gradient(var(--sol), var(--sol)) no-repeat 0 92% / var(--risco, 100%) 3px; }
+.ideia-texto { margin-top: 28px; display: grid; gap: 14px; max-width: 52ch; color: var(--tinta-suave); }
+
+/* o corte da casa */
+.corte { position: relative; height: 420vh; margin-top: clamp(60px, 8vw, 120px); }
+.corte-palco { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 7fr 4fr; gap: clamp(24px, 4vw, 70px); align-items: center; padding: calc(80px + env(safe-area-inset-top, 0px)) var(--gut-d) 5vh var(--gut); overflow: hidden; }
+.corte svg { width: 100%; height: auto; max-height: 76svh; overflow: visible; }
+.corte .terra { fill: var(--carvao); opacity: .06; }
+.corte .chao { stroke: var(--carvao); stroke-width: 1.4; fill: none; }
+.corte .laje { fill: var(--carvao); }
+.corte .vidro { stroke: var(--carvao); stroke-width: 1; opacity: .5; }
+.corte .raio { stroke: var(--sol); stroke-width: 1.3; }
+.corte .cunha { fill: var(--sol); opacity: .1; }
+.corte .luz-chao { fill: var(--sol); }
+.corte .cota { stroke: var(--carvao); stroke-width: 1; fill: none; }
+.corte text { font-family: var(--texto); font-weight: 500; font-size: max(20px, calc(13px * var(--u, 1))); fill: var(--carvao); }
+.corte .vento path { fill: none; stroke: var(--mata); stroke-width: 1.6; stroke-dasharray: 16 12; animation: vento 1.6s linear infinite; animation-play-state: paused; }
+.corte.ventando .vento path { animation-play-state: running; }
+@keyframes vento { to { stroke-dashoffset: -56; } }
+.corte .arvore-copa { fill: var(--mata); }
+.corte .arvore-tronco { stroke: var(--mata); stroke-width: 5; }
+.corte .sombra-arv { fill: var(--carvao); opacity: .16; }
+.corte-hora { font-size: max(24px, calc(15px * var(--u, 1))) !important; }
+.passos { position: relative; display: grid; }
+.passo { grid-area: 1 / 1; align-self: center; }
+.passo b { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(64px, 7vw, 120px); line-height: .9; letter-spacing: -.05em; }
+.passo h3 { margin-top: 14px; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); letter-spacing: -.02em; }
+.passo p { margin-top: 12px; max-width: 32ch; color: var(--tinta-suave); }
+.e-nao { margin-top: clamp(40px, 6vw, 90px); padding-bottom: clamp(100px, 12vw, 180px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 90px); }
+.e-nao p { font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3vw, 48px); line-height: 1.04; letter-spacing: -.03em; }
+.e-nao p + p { color: var(--tinta-suave); }
+
+/* ---------- 09h ---------- */
+.quem { padding-block: clamp(100px, 12vw, 170px); }
+.cab-quem { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; }
+.cab-quem .titulo { font-size: clamp(46px, 7vw, 120px); max-width: 12ch; }
+.cab-quem .lead { margin-top: 30px; }
+.cab-quem .hora { margin-top: .1em; }
+.rota { position: relative; margin-top: clamp(70px, 9vw, 130px); }
+.rota svg { width: 100%; height: auto; overflow: visible; }
+.rota .caminho { fill: none; stroke: var(--carvao); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.rota .caminho-base { fill: none; stroke: var(--carvao); stroke-width: 1; stroke-dasharray: 2 6; opacity: .3; vector-effect: non-scaling-stroke; }
+.rota .ponto { fill: var(--carvao); }
+.rota .carro { fill: var(--sol); }
+.rota-mapa { position: relative; padding-bottom: 36px; }
+.rota-km { text-align: center; margin-bottom: clamp(10px, 2vw, 30px); font-family: var(--display); font-weight: 300; font-size: clamp(64px, 10vw, 170px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rota-km small { font-size: .3em; letter-spacing: 0; margin-left: .15em; }
+.rota-a, .rota-b { position: absolute; font-size: 15px; }
+.rota-a { left: 0; bottom: 0; } .rota-b { right: 0; top: 0; transform: translateY(-140%); text-align: right; }
+.persona { margin-top: clamp(90px, 10vw, 150px); display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.foto-sol { position: relative; overflow: hidden; }
+.foto-sol img { width: 100%; height: 100%; object-fit: cover; }
+.persona .foto-sol { aspect-ratio: 4 / 3.3; }
+.persona figcaption { margin-top: 12px; font-size: 14px; color: var(--tinta-suave); }
+.persona-nome { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 4.6vw, 76px); line-height: .92; letter-spacing: -.04em; }
+.persona-ficha { margin-top: 12px; color: var(--tinta-suave); font-size: 15px; }
+.persona-texto { margin-top: 24px; max-width: 42ch; }
+.desejos { margin-top: 34px; border-top: 1px solid var(--carvao); }
+.desejos li { padding: 18px 0; border-bottom: 1px solid var(--linha); font-family: var(--display); font-weight: 300; font-size: clamp(21px, 1.7vw, 27px); line-height: 1.2; letter-spacing: -.015em; }
+.desejos li b { font-weight: 400; }
+
+/* ---------- 12h ---------- */
+.simbolo { padding-block: clamp(100px, 12vw, 170px); }
+.cab-simb { text-align: center; display: grid; justify-items: center; }
+.cab-simb .titulo { margin-top: 28px; max-width: 16ch; }
+.cab-simb .lead { margin-top: 26px; max-width: 46ch; }
+.simbolo-grade { margin-top: clamp(70px, 9vw, 130px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.relogio-sol { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--carvao); }
+.relogio-sol img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.relogio-sol svg { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
+.controle { margin-top: 18px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.controle label { font-size: 14px; color: var(--tinta-suave); grid-column: 1 / -1; }
+.controle output { font-family: var(--texto); font-weight: 500; font-size: 15px; min-width: 6ch; text-align: right; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--carvao); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--carvao); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--sol); border: 0; }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--sol); border: 0; }
+/* texto de desenho nunca fica abaixo de 13 px na tela: o desenho escala, a letra não. --u = quantas unidades do desenho valem 1 px */
+.construcao { container-type: inline-size; }
+.construcao svg { display: block; width: 100%; height: auto; overflow: visible; }
+.construcao text { font-family: var(--texto); font-weight: 500; font-size: max(3.2px, calc(13px * var(--u, .3))); fill: var(--carvao); font-variant-numeric: tabular-nums; }
+.c-notas { margin-top: clamp(18px, 4cqw, 30px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(14px, 4cqw, 28px); }
+.c-notas li { border-top: 1px solid var(--carvao); padding-top: 12px; font-size: 15px; line-height: 1.4; color: var(--tinta-suave); text-wrap: balance; }
+.c-notas b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--carvao); }
+@container (max-width: 440px) {
+  .c-notas { grid-template-columns: 1fr; }
+  .c-notas li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 14px; padding-block: 10px; }
+  .c-notas b { margin: 0; }
+}
+.modulo { margin-top: clamp(90px, 10vw, 150px); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+.modulo-2x2 { display: grid; grid-template-columns: 1fr 1fr; width: min(440px, 100%); aspect-ratio: 1; color: var(--carvao); }
+.modulo-2x2 .t { will-change: transform; }
+.modulo-2x2 svg { display: block; width: 100%; height: 100%; }
+.modulo h3 { font-family: var(--display); font-weight: 300; font-size: clamp(34px, 3.6vw, 60px); line-height: .96; letter-spacing: -.035em; max-width: 14ch; }
+.modulo p { margin-top: 20px; max-width: 44ch; }
+.faixa-cobogo { margin-top: clamp(60px, 8vw, 110px); height: clamp(220px, 30vw, 380px); background-color: var(--carvao); background-repeat: repeat; background-position: 0 50%; }
+
+/* ---------- 13h ---------- */
+.assinatura { padding-top: clamp(100px, 12vw, 170px); }
+.cab-ass { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.cab-ass .titulo { max-width: 14ch; }
+.cab-ass .lead { margin-top: 28px; max-width: 48ch; }
+.ass { position: relative; height: 460vh; margin-top: clamp(70px, 9vw, 130px); }
+.ass-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--areia); }
+.ass-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; opacity: 0; }
+.ass-lay { position: absolute; inset: 0; display: grid; place-items: center; visibility: hidden; }
+.ass-lay[data-l=h] { visibility: visible; }
+.ass-lay[data-l=f] { place-items: start; padding: calc(110px + env(safe-area-inset-top, 0px)) var(--gut-d) 0 var(--gut); }
+.logo { --tam: clamp(26px, 3.4vw, 52px); display: flex; align-items: center; gap: calc(var(--tam) * .9); color: var(--carvao); }
+.logo .s { width: calc(var(--tam) * 2.5); height: calc(var(--tam) * 2.5); flex: none; }
+.logo .p { font-family: var(--display); font-weight: 500; font-size: calc(var(--tam) * 1.38); line-height: 1; letter-spacing: .24em; margin-right: -.24em; }
+.logo .sub { position: absolute; opacity: 0; font-size: calc(var(--tam) * .44); white-space: nowrap; }
+.logo-v { flex-direction: column; gap: calc(var(--tam) * .7); }
+.logo-v .sub { position: static; opacity: 1; margin-top: calc(var(--tam) * -.25); }
+.logo-s .p, .logo-s .sub { display: none; }
+.logo-s .s { width: calc(var(--tam) * 5.2); height: calc(var(--tam) * 5.2); }
+.logo-f { --tam: clamp(18px, 2vw, 30px); color: var(--cal); }
+.ass-lay[data-l=v] .logo, .ass-lay[data-l=s] .logo { color: var(--cal); }
+.ass-leg { position: absolute; left: var(--gut); bottom: 6vh; visibility: visible; max-width: 34ch; opacity: 0; color: var(--carvao); }
+.ass-leg b { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(28px, 2.6vw, 42px); letter-spacing: -.03em; line-height: 1; }
+.ass-leg span { display: block; margin-top: 10px; font-size: 16px; }
+.ass-lay[data-l=h] .ass-leg { opacity: 1; }
+.ass-lay[data-l=v] .ass-leg, .ass-lay[data-l=s] .ass-leg, .ass-lay[data-l=f] .ass-leg { color: var(--cal); }
+.ass-lay[data-l=f] .ass-leg { left: auto; right: var(--gut-d); text-align: right; }
+.regras { padding-block: clamp(90px, 10vw, 150px) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 50px); }
+.regras h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 30px); letter-spacing: -.02em; }
+.regras p { margin-top: 10px; color: var(--tinta-suave); max-width: 36ch; }
+.palco-regra { margin-top: 26px; height: 230px; display: grid; place-items: center; position: relative; border-top: 1px solid var(--carvao); }
+.protecao { position: relative; --pr: 11px; }
+.protecao .logo { --tam: 18px; }
+.protecao-caixa { position: absolute; inset: calc(var(--pr) * -1); border: 1px dashed var(--sol); }
+.protecao-x { position: absolute; top: calc(var(--pr) * -1); left: 50%; height: var(--pr); width: 1px; background: var(--sol); }
+.minimo { display: grid; justify-items: center; gap: 14px; }
+.minimo .logo { --tam: 9.4px; transform-origin: 50% 50%; }
+.minimo .medida { color: var(--tinta-suave); }
+.gira svg { width: 96px; height: 96px; }
+.erros { margin-top: clamp(80px, 9vw, 130px); padding-bottom: clamp(100px, 12vw, 170px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--carvao); }
+.erro { padding: 26px clamp(16px, 2vw, 30px) 26px 0; border-bottom: 1px solid var(--linha); }
+.erro:not(:nth-child(3n)) { border-right: 1px solid var(--linha); }
+.erro:not(:nth-child(3n+1)) { padding-left: clamp(16px, 2vw, 30px); }
+.palco-erro { position: relative; height: 150px; display: grid; place-items: center; overflow: hidden; background: var(--areia); }
+.palco-erro .logo { --tam: 12px; transition: transform .9s var(--sai), color .9s var(--sai), filter .9s var(--sai), text-shadow .9s var(--sai); }
+.palco-erro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.palco-erro.p-foto .logo { position: relative; color: var(--cal); }
+.palco-erro .risco { position: absolute; left: -5%; right: -5%; top: 50%; height: 2px; background: var(--sol); transform: rotate(-14deg) scaleX(0); transform-origin: 0 50%; transition: transform .7s var(--sai) .5s; }
+.erro figcaption { margin-top: 14px; font-size: 16px; }
+.errado .e-estica { transform: scale(1.7, .55); }
+.errado .e-gira { transform: rotate(-18deg); }
+.errado .e-cor { color: #D8C7AC; }
+.errado .e-efeito { filter: drop-shadow(0 0 6px var(--sol)) drop-shadow(3px 3px 0 #8A6) ; }
+.errado .e-fonte .p { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .02em; text-transform: none; }
+.errado .p-foto .logo { transform: translate(30%, 28%); }
+.errado .risco { transform: rotate(-14deg) scaleX(1); }
+.e-fonte .p { transition: letter-spacing .9s var(--sai); }
+
+/* ---------- 16h ---------- */
+.cor { padding-block: clamp(100px, 12vw, 170px); }
+.cab-cor { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 90px); align-items: end; }
+.cab-cor .titulo { max-width: 12ch; }
+.cab-cor .lead { margin-top: 28px; max-width: 46ch; }
+.brises-palco { position: relative; margin-top: clamp(70px, 9vw, 120px); height: clamp(360px, 52vw, 640px); overflow: hidden; perspective: 1400px; background: var(--carvao); }
+.brises-palco > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.brises { position: absolute; inset: 0; display: flex; transform-style: preserve-3d; }
+.brise { position: relative; transform-style: preserve-3d; }
+.brise-face { position: absolute; inset: 0; transform-origin: 50% 50%; transform: rotateY(0deg); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 1.4vw, 22px); backface-visibility: hidden; }
+.brise-face::after { content: ""; position: absolute; inset: 0; background: var(--noite); opacity: var(--sh, 0); pointer-events: none; }
+.brise-face b { font-family: var(--display); font-weight: 400; font-size: clamp(16px, 1.6vw, 26px); letter-spacing: -.02em; line-height: 1; }
+.brise-face .medida { margin-top: 6px; }
+.cores { margin-top: clamp(70px, 9vw, 120px); border-top: 1px solid var(--carvao); }
+.cores li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2.4fr) minmax(0, 4fr); gap: 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linha); }
+.amostra { height: 72px; transform-origin: 0 50%; }
+.cores h3 { font-family: var(--display); font-weight: 300; font-size: clamp(30px, 2.8vw, 46px); line-height: 1; letter-spacing: -.03em; }
+.cores h3 span { display: block; margin-top: 8px; font-family: var(--texto); font-size: 15px; letter-spacing: 0; color: var(--tinta-suave); }
+.cores .medida { line-height: 1.7; }
+.cores p { color: var(--tinta-suave); max-width: 40ch; }
+.cmyk-nota { margin-top: 14px; font-size: 14px; color: var(--tinta-suave); }
+.contrastes { margin-top: clamp(70px, 9vw, 120px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.par { padding: 26px 20px 22px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
+.par strong { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 4.4vw, 76px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.par span { font-size: 15px; line-height: 1.35; }
+
+/* ---------- 17h ---------- */
+.letra { padding-block: clamp(100px, 12vw, 170px) 0; }
+.cab-letra { display: flex; justify-content: space-between; align-items: start; gap: 40px; }
+.cab-letra .titulo { max-width: 17ch; }
+.respira { margin-top: clamp(70px, 9vw, 130px); font-family: var(--display); font-weight: 300; font-size: clamp(64px, 13vw, 240px); line-height: .84; letter-spacing: -.05em; font-variation-settings: "wght" var(--w, 300); }
+.familias { margin-top: clamp(80px, 9vw, 130px); border-top: 1px solid var(--carvao); }
+.familia { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 4vw, 70px); padding: clamp(34px, 4vw, 56px) 0; border-bottom: 1px solid var(--linha); align-items: end; }
+.familia h3 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.2vw, 34px); letter-spacing: -.02em; }
+.familia p.uso { margin-top: 12px; color: var(--tinta-suave); max-width: 36ch; }
+.amostra-f { font-family: var(--display); font-size: clamp(90px, 14vw, 230px); line-height: .8; letter-spacing: -.04em; font-variation-settings: "wght" var(--fw, 300); }
+.amostra-i { font-size: clamp(22px, 2vw, 30px); line-height: 1.4; max-width: 34ch; }
+.amostra-m { font-family: var(--texto); font-weight: 500; font-size: clamp(18px, 2vw, 30px); line-height: 1.55; font-variant-numeric: tabular-nums; }
+.escala { padding-block: clamp(80px, 9vw, 130px); }
+.escala h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 30px); letter-spacing: -.02em; }
+.degraus { margin-top: 30px; }
+.degraus li { display: grid; grid-template-columns: 14px minmax(0, 1fr) minmax(0, 18rem); gap: clamp(16px, 2.4vw, 40px); align-items: center; padding: 16px 0; border-top: 1px solid var(--linha); }
+.degraus .cota-v { align-self: stretch; width: 2px; background: var(--sol); transform-origin: 50% 100%; justify-self: center; }
+.degraus .det { font-size: 15px; color: var(--tinta-suave); }
+.regra-enfase { margin-top: 24px; font-size: 16px; color: var(--tinta-suave); }
+
+/* o pôr do sol entre a letra e a voz */
+.crepusculo { position: relative; height: 150vh; background: linear-gradient(180deg, var(--areia) 0%, #C99A72 38%, #6E4A33 66%, var(--carvao) 100%); overflow: hidden; }
+.crep-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.crep-sol { position: absolute; left: 50%; top: 30%; width: clamp(160px, 24vw, 380px); aspect-ratio: 1; border-radius: 50%; background: var(--sol); transform: translate(-50%, 0); }
+.crep-horizonte { position: absolute; left: 0; right: 0; top: 62%; bottom: 0; background: var(--carvao); }
+.crep-horizonte::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(239,230,214,.3); }
+.crep-texto { position: absolute; left: var(--gut); bottom: 12vh; color: var(--cal); font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3vw, 48px); line-height: 1.02; letter-spacing: -.03em; max-width: 17ch; }
+
+/* ---------- 18h ---------- */
+.voz { padding-block: clamp(60px, 8vw, 120px) clamp(100px, 12vw, 170px); }
+.cab-voz { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.cab-voz .titulo { max-width: 15ch; }
+.cab-voz .lead { margin-top: 28px; max-width: 46ch; color: var(--cal-suave); }
+.principios { margin-top: clamp(70px, 9vw, 130px); }
+.principios li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 70px); align-items: baseline; padding: 24px 0; border-top: 1px solid var(--linha-clara); }
+.principios b { font-family: var(--display); font-weight: 300; font-size: clamp(32px, 3.6vw, 60px); letter-spacing: -.035em; line-height: 1; }
+.principios span { color: var(--cal-suave); max-width: 40ch; }
+.pares { margin-top: clamp(80px, 9vw, 130px); display: grid; gap: clamp(46px, 5vw, 80px); }
+.par-voz { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 70px); align-items: start; }
+.par-voz .nao { position: relative; font-family: var(--display); font-weight: 300; font-size: clamp(22px, 2vw, 32px); line-height: 1.22; letter-spacing: -.02em; color: var(--cal-suave); }
+.par-voz .nao span { background: linear-gradient(var(--sol), var(--sol)) no-repeat 0 58% / var(--r, 100%) 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.par-voz .sim { font-family: var(--display); font-weight: 300; font-size: clamp(28px, 2.8vw, 46px); line-height: 1.06; letter-spacing: -.03em; }
+.palavras { margin-top: clamp(80px, 9vw, 130px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); border-top: 1px solid var(--linha-clara); padding-top: 28px; }
+.palavras h3 { font-size: 16px; font-weight: 400; color: var(--cal-suave); }
+.palavras ul { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--display); font-weight: 300; font-size: clamp(26px, 2.4vw, 40px); letter-spacing: -.025em; line-height: 1.15; }
+.proibidas li { color: var(--cal-suave); }
+.proibidas li span { background: linear-gradient(var(--sol), var(--sol)) no-repeat 0 58% / var(--r, 100%) 2px; }
+
+/* ---------- 19h ---------- */
+.luz { padding-block: clamp(100px, 12vw, 170px); }
+.cab-luz { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 90px); align-items: end; }
+.cab-luz .titulo { max-width: 12ch; }
+.cab-luz .lead { margin-top: 28px; max-width: 44ch; color: var(--cal-suave); }
+.passa-hora { position: relative; margin-top: clamp(70px, 9vw, 120px); aspect-ratio: 16 / 9; max-height: 82svh; width: 100%; overflow: hidden; background: #000; cursor: ew-resize; touch-action: pan-y; }
+.passa-hora img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.passa-hora .regua { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(0deg, rgba(18,19,15,.6), rgba(18,19,15,0)); }
+.passa-hora .marca-h { position: absolute; bottom: 14px; transform: translateX(-50%); font-family: var(--texto); font-weight: 500; font-size: 13px; color: var(--cal); opacity: .6; }
+.passa-hora .cursor-h { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--cal); opacity: .5; left: 0; }
+.passa-leg { margin-top: 14px; display: flex; justify-content: space-between; gap: 20px; color: var(--cal-suave); font-size: 15px; }
+.passa-leg output { font-family: var(--texto); font-weight: 500; color: var(--cal); }
+.luz-regras { margin-top: clamp(80px, 9vw, 130px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 5vw, 80px); }
+.luz-regras p { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.2; letter-spacing: -.015em; padding-top: 20px; border-top: 1px solid var(--linha-clara); }
+.materia { margin-top: clamp(80px, 9vw, 130px); display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: clamp(14px, 1.6vw, 22px); }
+.materia figure:first-child { grid-row: span 2; }
+.materia figure:first-child .foto-sol { aspect-ratio: 4 / 5; }
+.materia figure:not(:first-child) .foto-sol { aspect-ratio: 16 / 10; }
+.materia figcaption, .retratos figcaption { margin-top: 10px; font-size: 14px; color: var(--cal-suave); }
+.retratos { margin-top: clamp(60px, 8vw, 110px); display: grid; grid-template-columns: 3fr 3fr 5fr; gap: clamp(14px, 1.6vw, 22px); align-items: end; }
+.retratos .foto-sol { aspect-ratio: 4 / 5; }
+.retratos figure:last-child .foto-sol { aspect-ratio: 4 / 3; }
+
+/* ---------- 21h ---------- */
+.uso { padding-block: clamp(100px, 12vw, 170px) 0; }
+.cab-uso { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.cab-uso .titulo { max-width: 12ch; }
+.cab-uso .lead { margin-top: 28px; max-width: 44ch; color: var(--cal-suave); }
+.peca { margin-top: clamp(80px, 9vw, 130px); }
+.peca-t { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--linha-clara); }
+.peca-t h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); letter-spacing: -.02em; }
+.peca-t .medida { color: var(--cal-suave); }
+.placa-palco { margin-top: 28px; perspective: 1600px; }
+.placa { position: relative; aspect-ratio: 2 / 1; background: var(--mata); color: var(--cal); padding: clamp(20px, 3vw, 48px); display: grid; grid-template-rows: auto 1fr auto; transform-origin: 50% 100%; }
+.placa svg { width: clamp(40px, 5vw, 76px); height: clamp(40px, 5vw, 76px); color: var(--cal); }
+.placa .frase { align-self: center; font-family: var(--display); font-weight: 300; font-size: clamp(36px, 6vw, 104px); line-height: .9; letter-spacing: -.04em; max-width: 12ch; }
+.placa .rodape { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: clamp(11px, 1vw, 15px); }
+.dupla { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cartao-palco { margin-top: 28px; perspective: 1200px; }
+.cartao { position: relative; aspect-ratio: 90 / 50; transform-style: preserve-3d; }
+.cartao > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 8%; display: flex; }
+.cartao .frente { background: var(--carvao); color: var(--cal); align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px var(--linha-clara); }
+.cartao .frente .logo { --tam: clamp(10px, 1.1vw, 15px); color: var(--cal); }
+.cartao .verso { background: var(--cal); color: var(--carvao); transform: rotateY(180deg); flex-direction: column; justify-content: space-between; font-size: clamp(11px, 1vw, 14px); line-height: 1.5; }
+.cartao .verso b { font-family: var(--display); font-weight: 400; font-size: 1.6em; letter-spacing: -.02em; display: block; }
+.cartao-nota { margin-top: 16px; font-size: 15px; color: var(--cal-suave); }
+.perfil { margin-top: 28px; display: flex; gap: 16px; align-items: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--cal); display: grid; place-items: center; flex: none; }
+.avatar svg { width: 34px; height: 34px; color: var(--carvao); }
+.perfil b { font-weight: 600; }
+.perfil p { font-size: 15px; color: var(--cal-suave); }
+.grade-ig { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.grade-ig > * { aspect-ratio: 4 / 5; overflow: hidden; }
+.grade-ig img { width: 100%; height: 100%; object-fit: cover; }
+.post-frase { background: var(--cal); color: var(--carvao); padding: 10%; display: flex; align-items: flex-end; font-family: var(--display); font-weight: 300; font-size: clamp(13px, 1.4vw, 20px); line-height: 1.15; letter-spacing: -.02em; }
+.padrao { margin-top: 28px; height: clamp(260px, 30vw, 420px); background-color: var(--mata); background-repeat: repeat; }
+.escultura { margin-top: clamp(80px, 9vw, 130px); display: grid; grid-template-columns: 8fr 4fr; gap: clamp(20px, 4vw, 60px); align-items: end; }
+.escultura .foto-sol { aspect-ratio: 16 / 10; }
+.escultura p { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 2vw, 32px); line-height: 1.15; letter-spacing: -.02em; }
+.acesa { position: relative; height: 200vh; margin-top: clamp(100px, 12vw, 170px); }
+.acesa-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--noite); }
+.acesa-palco img { will-change: filter; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.acesa-palco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18,19,15,.82) 0%, rgba(18,19,15,0) 46%); pointer-events: none; }
+.acesa-texto { position: absolute; z-index: 1; left: var(--gut); right: var(--gut-d); bottom: 7vh; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.acesa-texto p { font-family: var(--display); font-weight: 300; font-size: clamp(34px, 4.6vw, 80px); line-height: .94; letter-spacing: -.035em; max-width: 14ch; }
+.acesa-texto a { color: var(--sol); font-family: var(--display); font-size: clamp(18px, 1.6vw, 24px); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; white-space: nowrap; }
+.acesa-texto a:hover { color: var(--cal); }
+.cobogo { height: 200px; background-color: var(--noite); background-repeat: repeat; }
+.rodape-fim { background: var(--noite); color: var(--cal-suave); padding-block: 34px calc(34px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
+.rodape-fim .miolo { display: flex; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; }
+.rodape-fim p:last-child { max-width: 62ch; }
+
+/* ---------- celular ---------- */
+@media (max-width: 860px) {
+  .cab-ideia, .cab-cor, .cab-luz { grid-template-columns: 1fr; gap: 26px; }
+  .cab-quem, .cab-ass, .cab-voz, .cab-uso { grid-template-columns: 1fr; gap: 26px; }
+  .cab-quem .hora, .cab-ass .hora, .cab-voz .hora, .cab-uso .hora { order: -1; }
+  .cab-letra { flex-direction: column-reverse; }
+  .hora { font-size: clamp(110px, 34vw, 170px); }
+  .verbete, .persona, .simbolo-grade, .modulo, .e-nao, .dupla, .escultura, .luz-regras { grid-template-columns: 1fr; }
+  .corte-palco { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 18px; }
+  .corte svg { max-height: 40svh; }
+  .passos { align-self: start; }
+  .passo b { font-size: 56px; }
+  .regras, .erros { grid-template-columns: 1fr; }
+  .erro { border-right: 0 !important; padding-left: 0 !important; padding-right: 0; }
+  .cores li { grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .cores li p { grid-column: 1 / -1; }
+  .amostra { height: 56px; }
+  .contrastes { grid-template-columns: 1fr 1fr; }
+  .contrastes .par:last-child { grid-column: 1 / -1; }
+  .par { min-height: 170px; }
+  .familia { grid-template-columns: 1fr; }
+  .degraus li { grid-template-columns: 10px minmax(0, 1fr); }
+  .degraus .det { grid-column: 2; }
+  .principios li, .par-voz, .palavras { grid-template-columns: 1fr; }
+  .passa-hora { aspect-ratio: 4 / 5; }
+  .materia { grid-template-columns: 1fr; }
+  .materia figure:first-child { grid-row: auto; }
+  .retratos { grid-template-columns: 1fr 1fr; }
+  .retratos figure:last-child { grid-column: 1 / -1; }
+  .ass-leg { right: var(--gut-d); }
+  .peca-t { flex-direction: column; gap: 4px; }
+  .horas a { font-size: 17px; }
+  .horas a small { display: none; }
+}
+
+/* ---------- sem movimento: tudo no estado final, sem palcos presos ---------- */
+html.estatico .tabua, html.estatico .corte, html.estatico .ass, html.estatico .acesa, html.estatico .crepusculo { height: auto; }
+html.estatico .tabua-palco, html.estatico .corte-palco, html.estatico .acesa-palco, html.estatico .crep-palco { position: relative; height: auto; min-height: 0; }
+html.estatico .tabua-palco { padding-bottom: 80px; }
+html.estatico .corte-palco { padding-block: 40px; }
+html.estatico .passos { gap: 28px; }
+html.estatico .passo { grid-area: auto; }
+html.estatico .acesa-palco { aspect-ratio: 16 / 9; }
+html.estatico .crepusculo { height: 50vh; }
+html.estatico .crep-palco { height: 50vh; }
+html.estatico .crep-sol { top: 48%; }
+html.estatico .ass-palco { position: relative; height: auto; display: grid; grid-template-columns: 1fr 1fr; background: none; }
+html.estatico .ass-lay { position: relative; visibility: visible; min-height: 60vh; }
+html.estatico .ass-lay[data-l=h] { background: var(--areia); }
+html.estatico .ass-lay[data-l=v] { background: var(--carvao); }
+html.estatico .ass-lay[data-l=s] { background: var(--mata); }
+html.estatico .ass-lay[data-l=f] { background: url(img/mirante-07h-1200.webp) 50% 70% / cover; }
+html.estatico .ass-foto { display: none; }
+html.estatico .ass-leg { opacity: 1; }
+html.estatico .ass-vivo .sub, html.estatico .ass-ref { display: none; }
+html.estatico .cartao { aspect-ratio: auto; display: grid; gap: 12px; }
+html.estatico .cartao > div { position: relative; aspect-ratio: 90 / 50; transform: none; }
+@media (max-width: 860px) { html.estatico .ass-palco { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .capa-dica i { animation: none; } .corte .vento path { animation: none; } }
+
+/* ---------- acréscimos: fundos, malha (15h), movimento (20h) e peças novas ---------- */
+.fundos { margin-top: clamp(80px, 9vw, 130px); }
+.fundos-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--carvao); }
+.fundos-t h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 30px); letter-spacing: -.02em; }
+.fundos-t p { color: var(--tinta-suave); max-width: 44ch; }
+.fundos-l { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fundos-l li { background: var(--f); color: var(--t); aspect-ratio: 3 / 4; padding: clamp(12px, 1.4vw, 22px); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.fundos-l .logo { --tam: clamp(7px, .74vw, 11.5px); color: inherit; }
+.fundos-l .medida { line-height: 1.35; }
+.fundos-l .f-foto { background: url(img/mirante-21h-1200.webp) 0% 0% / 420% auto; }
+
+.malha { padding-block: clamp(100px, 12vw, 170px); }
+.cab-malha { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 90px); align-items: end; }
+.cab-malha .titulo { max-width: 11ch; }
+.cab-malha .lead { margin-top: 28px; max-width: 46ch; }
+.telas { margin-top: clamp(60px, 7vw, 110px); display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
+.tela { margin: 0; container-type: inline-size; }
+.tela-q { position: relative; overflow: hidden; background: var(--carvao); color: var(--cal); --b: 8.3333cqw; aspect-ratio: 16 / 10; }
+.tela-c .tela-q { --b: 25cqw; aspect-ratio: 9 / 17; }
+.tela-q img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.tela-veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,19,15,.62) 0%, rgba(18,19,15,0) 26%), linear-gradient(20deg, rgba(18,19,15,.78) 0%, rgba(18,19,15,.36) 34%, rgba(18,19,15,0) 60%); }
+.tela-malha { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(239,230,214,.28) 1px, transparent 1px), linear-gradient(0deg, rgba(239,230,214,.28) 1px, transparent 1px); background-size: var(--b) var(--b); }
+.tela-marg { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--sol); }
+.tela-marg.e { left: 5cqw; } .tela-marg.d { right: 5cqw; }
+.tela-topo { position: absolute; inset: 0 0 auto; padding: 2.2cqw 6.2cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1.5cqw; }
+.tela-topo .tm { display: flex; align-items: center; gap: 1cqw; font-family: var(--display); font-weight: 500; letter-spacing: .24em; }
+.tela-topo svg { width: 2.4cqw; height: 2.4cqw; }
+.tela-nome { position: absolute; left: 6.2cqw; bottom: 9.5cqw; font-family: var(--display); font-weight: 300; font-size: 12cqw; line-height: .8; letter-spacing: -.05em; }
+.tela-sub { position: absolute; left: 6.2cqw; bottom: 4.6cqw; font-size: 1.7cqw; max-width: 46cqw; line-height: 1.25; }
+.tela-cota { position: absolute; left: calc(5cqw + 10px); top: 40%; color: var(--carvao); }
+.tela-c .tela-topo { padding: 6cqw 8cqw; font-size: 4.6cqw; } .tela-c .tela-topo svg { width: 8cqw; height: 8cqw; } .tela-c .tela-topo .tm { gap: 3cqw; }
+.tela-c .tela-nome { left: 8cqw; bottom: 30cqw; font-size: 22cqw; } .tela-c .tela-sub { left: 8cqw; bottom: 13cqw; font-size: 5.4cqw; max-width: 80cqw; }
+.tela-c .tela-cota { display: none; }
+.tela figcaption { margin-top: 12px; font-size: 15px; color: var(--tinta-suave); max-width: 60ch; }
+.malha-regras { margin-top: clamp(70px, 8vw, 120px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); border-top: 1px solid var(--carvao); padding-top: 30px; }
+.malha-regras h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.02em; line-height: 1.1; }
+.malha-regras p { margin-top: 10px; color: var(--tinta-suave); max-width: 32ch; }
+.forma { height: 70px; margin-bottom: 24px; display: flex; align-items: end; gap: 12px; }
+.forma svg { height: 70px; width: auto; }
+.f-cantos svg { height: 48px; width: 48px; }
+.f-cantos i { width: 76px; height: 30px; border: 1.2px solid currentColor; border-radius: 999px; }
+
+.movimento { padding-block: clamp(100px, 12vw, 170px); }
+.cab-mov { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.cab-mov .titulo { max-width: 13ch; }
+.cab-mov .lead { margin-top: 28px; max-width: 46ch; color: var(--cal-suave); }
+.gestos-mov { position: relative; z-index: 1; margin-top: clamp(60px, 7vw, 110px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); }
+.gesto { margin: 0; }
+.gesto-palco { position: relative; aspect-ratio: 4 / 3; background: var(--carvao); overflow: hidden; }
+.gesto-palco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gesto figcaption { margin-top: 16px; color: var(--cal-suave); max-width: 38ch; }
+.gesto figcaption b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.02em; line-height: 1.1; color: var(--cal); margin-bottom: 8px; }
+.g-hora svg { position: absolute; left: 11%; top: 11%; width: 78%; height: auto; overflow: visible; }
+.g-hora .arco-g { fill: none; stroke: rgba(239,230,214,.55); stroke-width: 1; stroke-dasharray: 2 5; }
+.g-hora .chao-g { stroke: rgba(239,230,214,.55); stroke-width: 1; }
+.g-relogio { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font-family: var(--display); font-weight: 300; font-size: clamp(34px, 3.6vw, 60px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.g-enche { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 16px; }
+.g-enche label { position: relative; }
+.g-enche input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.g-enche span { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid rgba(239,230,214,.4); border-radius: 999px; font-size: 16px; overflow: hidden; isolation: isolate; transition: color .5s ease, border-color .3s ease; }
+.g-enche span::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cal); clip-path: circle(0% at 0% 100%); transition: clip-path .7s cubic-bezier(.22,1,.36,1); }
+.g-enche input:checked + span { color: var(--noite); border-color: var(--cal); }
+.g-enche input:checked + span::before { clip-path: circle(150% at 0% 100%); }
+.g-enche input:focus-visible + span { outline: 2px solid var(--sol); outline-offset: 2px; }
+.regua { margin-top: clamp(70px, 8vw, 120px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; border-top: 1px solid var(--linha-clara); padding-top: 30px; }
+.regua h3 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2vw, 32px); letter-spacing: -.02em; line-height: 1.1; }
+.regua > div > p { margin-top: 12px; color: var(--cal-suave); max-width: 40ch; }
+.regua .curva-nome { color: var(--cal); font-size: 15px; }
+.regua .mov { margin-top: 10px; font-size: 15px; }
+.regua-t { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.regua-t li { display: grid; gap: 8px; }
+.regua-t .rt { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.regua-t .tr { display: block; height: 6px; background: rgba(239,230,214,.14); }
+.regua-t .tr i { display: block; height: 100%; width: var(--w); background: var(--cal); transform-origin: 0 50%; }
+.regua-t li:last-child .tr i { background: var(--sol); }
+.regua-eixo { display: flex; justify-content: space-between; margin-top: 10px; color: var(--cal-suave); }
+.par-mov { margin-top: clamp(70px, 8vw, 120px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); border-top: 1px solid var(--linha-clara); padding-top: 30px; }
+.par-mov h3 { font-size: 15px; font-weight: 400; color: var(--cal-suave); }
+.par-mov ul { list-style: none; margin: 14px 0 0; padding: 0; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2vw, 32px); line-height: 1.28; letter-spacing: -.02em; }
+.par-mov .nunca li { color: var(--cal-suave); text-decoration: line-through; text-decoration-color: var(--sol); text-decoration-thickness: 2px; }
+.nota-mov { margin-top: 44px; color: var(--cal-suave); max-width: 56ch; }
+html.estatico #regua-de-novo { display: none; }
+
+.mesa { margin-top: 28px; display: grid; gap: clamp(14px, 2vw, 30px); align-items: end; }
+.mesa-3 { grid-template-columns: 21fr 21fr 22fr; }
+.folha { container-type: inline-size; min-width: 0; }
+.folha > div { position: relative; display: flex; flex-direction: column; }
+.folha svg { flex: none; }
+.a4 > div { aspect-ratio: 210 / 297; padding: 9cqw; }
+.timbrado > div { background: var(--cal); color: var(--carvao); font-size: 2.9cqw; line-height: 1.5; }
+.timbrado svg, .proposta svg { width: 9cqw; height: 9cqw; }
+.timbrado .corpo { margin-top: 18cqw; display: grid; gap: 2.6cqw; max-width: 58cqw; }
+.timbrado .pe { margin-top: auto; display: flex; justify-content: space-between; font-size: 2.3cqw; color: var(--tinta-suave); }
+.proposta > div { background: var(--areia); color: var(--carvao); justify-content: space-between; }
+.proposta b { display: block; font-family: var(--display); font-weight: 300; font-size: 19cqw; line-height: .84; letter-spacing: -.045em; }
+.proposta span { display: block; margin-top: 5cqw; font-size: 3cqw; }
+.envelope > div { aspect-ratio: 220 / 110; background: var(--carvao); color: var(--cal); padding: 5cqw; justify-content: space-between; box-shadow: inset 0 0 0 1px var(--linha-clara); font-size: 2.6cqw; }
+.envelope svg { width: 7cqw; height: 7cqw; }
+.prancha { margin-top: 28px; container-type: inline-size; }
+.prancha > div { position: relative; aspect-ratio: 841 / 594; background: var(--cal); color: var(--carvao); }
+.prancha > div::before { content: ""; position: absolute; inset: 1.2cqw; border: 1px solid var(--carvao); pointer-events: none; }
+.prancha .desenho { position: absolute; left: 5cqw; top: 4cqw; width: 60cqw; height: auto; overflow: visible; }
+.prancha .desenho * { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.prancha .desenho .cheio { fill: currentColor; stroke: none; }
+.prancha .desenho .verde { fill: rgba(51,64,45,.22); }
+.prancha .desenho text { fill: currentColor; stroke: none; font-family: var(--texto); font-weight: 500; font-size: 8px; }
+.carimbo { position: absolute; right: 1.2cqw; bottom: 1.2cqw; width: 30cqw; border: 1px solid var(--carvao); background: var(--cal); font-size: 1.15cqw; line-height: 1.3; }
+.carimbo > div { display: grid; grid-template-columns: 9cqw 1fr; gap: 1cqw; padding: .8cqw 1.1cqw; border-top: 1px solid var(--carvao); }
+.carimbo > div span { color: var(--tinta-suave); }
+.carimbo b { font-weight: 500; }
+.carimbo > .c-logo { display: flex; align-items: center; gap: 1cqw; border-top: 0; padding-block: 1.3cqw; }
+.carimbo .c-logo svg { width: 3.2cqw; height: 3.2cqw; }
+.carimbo .c-logo span { font-family: var(--display); font-weight: 500; letter-spacing: .24em; font-size: 1.45cqw; color: var(--carvao); }
+.tapume { margin-top: 28px; container-type: inline-size; }
+.tapume > div { display: grid; grid-template-columns: 2fr 1fr 2fr 1fr; aspect-ratio: 6 / 1; background: var(--mata); color: var(--cal); }
+.tapume .tp { background-repeat: repeat; background-size: 8.3333cqw 8.3333cqw !important; }
+.tapume .tf { padding: 1.5cqw; display: flex; flex-direction: column; justify-content: space-between; border-inline: 1px solid rgba(239,230,214,.22); min-width: 0; }
+.tapume .tf b { font-family: var(--display); font-weight: 300; font-size: 2.3cqw; line-height: .98; letter-spacing: -.03em; }
+.tapume .tf svg { width: 3cqw; height: 3cqw; }
+.tapume .tf span { font-size: 1cqw; }
+.redes { margin-top: 28px; display: grid; grid-template-columns: 5fr 4fr 4fr; gap: clamp(14px, 2vw, 30px); align-items: end; }
+.quadro { margin: 0; container-type: inline-size; min-width: 0; }
+.quadro > div { position: relative; overflow: hidden; color: var(--cal); }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.q-post > div { aspect-ratio: 4 / 5; }
+.q-story > div, .q-reels > div { aspect-ratio: 9 / 16; }
+.veu-q { position: absolute; inset: 0; background: linear-gradient(20deg, rgba(18,19,15,.74) 0%, rgba(18,19,15,.3) 36%, rgba(18,19,15,0) 60%); }
+.quadro .q-frase { position: absolute; left: 7cqw; right: 12cqw; bottom: 8cqw; font-family: var(--display); font-weight: 300; font-size: 9.4cqw; line-height: .96; letter-spacing: -.035em; }
+.quadro .q-simb { position: absolute; left: 7cqw; top: 7cqw; width: 9cqw; height: 9cqw; }
+.q-story > div { background: var(--areia); color: var(--carvao); }
+.q-story .q-hora { position: absolute; left: 7cqw; top: 34cqw; font-family: var(--display); font-weight: 300; font-size: 50cqw; line-height: .74; letter-spacing: -.06em; }
+.q-story .q-hora small { font-size: .2em; letter-spacing: 0; margin-left: .1em; vertical-align: top; position: relative; top: .25em; }
+.q-story .q-frase { bottom: 42cqw; font-size: 9cqw; }
+.q-story .q-simb { top: auto; bottom: 30cqw; width: 8cqw; height: 8cqw; }
+.q-reels .q-frase { bottom: 34cqw; font-size: 11cqw; }
+.q-seg { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--sol); }
+.q-seg.a { top: 14.8%; } .q-seg.b { bottom: 14.8%; }
+.quadro figcaption { margin-top: 12px; font-size: 15px; color: var(--cal-suave); max-width: 34ch; }
+.email { margin-top: 28px; background: var(--cal); color: var(--carvao); padding: clamp(22px, 3vw, 40px); display: grid; gap: 4px; font-size: 15px; line-height: 1.5; }
+.email b { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: -.02em; }
+.email .e-marca { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--linha); display: flex; align-items: center; gap: 10px; }
+.email .e-marca svg { width: 24px; height: 24px; }
+.email .e-marca span { font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: .24em; }
+.icones { margin-top: 28px; display: flex; align-items: end; gap: clamp(18px, 2.6vw, 40px); flex-wrap: wrap; color: var(--cal); }
+.icones figure { margin: 0; display: grid; gap: 10px; justify-items: start; }
+.icones .ic { display: grid; place-items: center; }
+.icones .ic svg { width: 100%; height: 100%; }
+.icones .perfil { border-radius: 50%; background: var(--mata); }
+.icones .perfil svg { width: 46%; height: 46%; }
+.icones .medida { color: var(--cal-suave); }
+@media (max-width: 860px) {
+  .fundos-t, .cab-malha, .cab-mov, .regua, .par-mov { grid-template-columns: 1fr; gap: 26px; }
+  .cab-mov .hora { order: -1; }
+  .fundos-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fundos-l li { aspect-ratio: 4 / 3; }
+  .fundos-l .logo { --tam: 9px; }
+  .telas { grid-template-columns: 1fr; }
+  .tela-c { max-width: 240px; }
+  .tela-cota { display: none; }
+  .malha-regras { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .gestos-mov { grid-template-columns: 1fr; gap: 44px; }
+  .mesa-3 { grid-template-columns: 1fr 1fr; }
+  .mesa-3 .envelope { grid-column: 1 / -1; }
+  .carimbo { width: 58cqw; font-size: 2.3cqw; }
+  .carimbo > div { grid-template-columns: 17cqw 1fr; }
+  .carimbo .c-logo svg { width: 6cqw; height: 6cqw; } .carimbo .c-logo span { font-size: 2.8cqw; }
+  .prancha .desenho { width: 48cqw; }
+  .tapume > div { grid-template-columns: 2fr 1fr; aspect-ratio: 3 / 1; }
+  .tapume > div > :nth-child(n+3) { display: none; }
+  .tapume .tp { background-size: 16.667cqw 16.667cqw !important; }
+  .tapume .tf { padding: 3cqw; } .tapume .tf b { font-size: 4.6cqw; } .tapume .tf svg { width: 6cqw; height: 6cqw; } .tapume .tf span { font-size: 2.4cqw; }
+  .redes { grid-template-columns: 1fr 1fr; }
+  .q-post { grid-column: 1 / -1; }
+}
+.pacote { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); }
+.pacote li { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.pacote .pc-v { background: var(--f); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 9%; margin-bottom: 10px; }
+.pacote .pc-v img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.pacote li:nth-child(n+3) .pc-v img { width: 46%; }
+.pacote b { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 1.6vw, 24px); letter-spacing: -.02em; }
+.pacote .medida { color: var(--cal-suave); line-height: 1.4; }
+@media (max-width: 860px) { .pacote { grid-template-columns: 1fr 1fr; row-gap: 30px; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="mm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon points="0,100 0,95 76,47 78,51" fill="#fff"/></mask>
+    <symbol id="sb" viewBox="0 0 100 100"><rect width="100" height="100" fill="currentColor" mask="url(#mm)"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo" id="topo" data-tom="capa">
+  <div class="topo-in">
+    <a class="marca" href="#capa" aria-label="Mormaço, voltar ao início">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk-topo" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-topo" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#mk-topo)"/></svg>
+      <span>MORMAÇO</span>
+    </a>
+    <nav aria-label="Capítulos">
+      <a href="#ideia">Ideia</a><a href="#quem">Público</a><a href="#simbolo">Símbolo</a><a href="#assinatura">Assinatura</a><a href="#malha">Malha</a><a href="#cor">Cor</a><a href="#letra">Letra</a><a href="#voz">Voz</a><a href="#luz">Luz</a><a href="#movimento">Movimento</a><a href="#uso">Uso</a>
+    </nav>
+    <span class="topo-fim"><button type="button" class="mov" id="mov">Parar movimento</button><span class="medida" id="relogio" aria-hidden="true">06:00</span></span>
+  </div>
+  <div class="dia-linha" aria-hidden="true"></div><i class="dia-sol" aria-hidden="true"></i>
+</header>
+
+<main>
+<section class="capa" id="capa" data-hora="6" data-tom="capa" aria-label="Capa">
+  <div class="palco">
+    <img class="capa-foto" src="img/mirante-18h-1200.webp" srcset="img/mirante-18h-1200.webp 1200w, img/mirante-18h.webp 2400w" sizes="100vw" alt="Fim de tarde visto da varanda da Casa Mirante, em Porto Belo, com a baía encoberta pelo mormaço">
+    <div class="capa-veu"></div>
+    <svg id="bloco" viewBox="0 0 100 100" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><defs><mask id="mc" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><circle id="mc-sol" cx="0" cy="100" r="78" fill="#000"/><polygon id="mc-raio" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect x="-2000" y="-2000" width="6000" height="6000" fill="#1D1B17" mask="url(#mc)"/></svg>
+    <div class="capa-texto">
+      <h1>Manual da marca</h1>
+      <p class="lead">O símbolo, as cores, as letras, a voz e a luz da Mormaço Arquitetura. Tudo o que o escritório põe na rua sai daqui.</p>
+    </div>
+    <p class="capa-dica"><i></i>Role e o sol abre</p>
+    <p class="capa-fim" aria-hidden="true">Um dia inteiro na casa.<span>Cada capítulo acontece numa hora, das 7h às 21h, e o sol anda com a página.</span></p>
+  </div>
+</section>
+
+<section class="tabua" id="tabua" data-hora="6.5" data-tom="claro" aria-labelledby="tabua-t">
+  <div class="tabua-palco">
+    <h2 class="tabua-t" id="tabua-t">Este manual é um relógio de sol.</h2>
+    <div class="mostrador">
+      <svg viewBox="-100 -100 200 100" aria-hidden="true" preserveAspectRatio="none" id="mostrador-svg"><path class="arco" d="M-92,0 A92,92 0 0 1 92,0"/><line class="arco" x1="-100" y1="0" x2="100" y2="0"/><g id="tiques"></g></svg>
+      <div class="gnomon" id="gnomon" aria-hidden="true"></div>
+      <ol class="horas" id="horas">
+        <li data-h="7"><a href="#ideia" aria-label="7h, a ideia">07<small>h</small></a></li>
+        <li data-h="9"><a href="#quem" aria-label="9h, para quem">09<small>h</small></a></li>
+        <li data-h="12"><a href="#simbolo" aria-label="12h, o símbolo">12<small>h</small></a></li>
+        <li data-h="13"><a href="#assinatura" aria-label="13h, a assinatura">13<small>h</small></a></li>
+        <li data-h="15"><a href="#malha" aria-label="15h, a malha">15<small>h</small></a></li>
+        <li data-h="16"><a href="#cor" aria-label="16h, a cor">16<small>h</small></a></li>
+        <li data-h="17"><a href="#letra" aria-label="17h, a letra">17<small>h</small></a></li>
+        <li data-h="18"><a href="#voz" aria-label="18h, a voz">18<small>h</small></a></li>
+        <li data-h="19"><a href="#luz" aria-label="19h, a luz">19<small>h</small></a></li>
+        <li data-h="20"><a href="#movimento" aria-label="20h, o movimento">20<small>h</small></a></li>
+        <li data-h="21"><a href="#uso" aria-label="21h, em uso">21<small>h</small></a></li>
+      </ol>
+    </div>
+    <p class="tabua-nome" id="tabua-nome" aria-live="off"><b>Das 7h às 21h</b><span>A ideia, o público, o símbolo, a assinatura, a cor, a letra, a voz, a luz e o uso.</span></p>
+  </div>
+</section>
+
+<!-- 07h -->
+<section class="cap ideia" id="ideia" data-hora="7" data-tom="claro" aria-labelledby="t-ideia">
+  <div class="miolo">
+    <header class="cab-ideia">
+      <p class="hora" data-n="07" aria-hidden="true">07<small>h</small></p>
+      <div>
+        <h2 class="titulo" id="t-ideia">Uma casa fresca antes de ligar o ar.</h2>
+        <p class="lead">A Mormaço desenha casas de praia de alto padrão no litoral norte de Santa Catarina. A arquiteta desenha a casa e o paisagista desenha o jardim, na mesma mesa e no mesmo dia.</p>
+        <span class="nome-cap">A ideia</span>
+      </div>
+    </header>
+    <div class="verbete">
+      <div>
+        <p class="verbete-p">mor<i>·</i>ma<i>·</i>ço</p>
+        <p class="verbete-g">substantivo masculino</p>
+      </div>
+      <div>
+        <p class="verbete-d">O ar parado e úmido das tardes de verão, com o sol encoberto e o calor que não vai embora. Toda casa de praia briga com ele. O escritório leva o nome do problema que <em>resolve</em>.</p>
+        <div class="ideia-texto">
+          <p>A promessa é simples: cada decisão tem uma medida por trás. A casa fica fresca com sombra, vento e jardim, e não só com máquina.</p>
+          <p>É por isso que o projeto é bioclimático desde o primeiro traço. Três gestos fazem isso, e cabem num corte só.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corte" id="corte">
+    <div class="corte-palco">
+      <svg viewBox="0 0 1000 560" role="img" aria-label="Corte da Casa Mirante: o beiral oeste de 2,4 metros segura o sol das 16h, o vento cruza a sala de uma face à outra e uma árvore a oeste sombreia o vidro">
+        <path class="terra" d="M0,402 L150,382 L1000,382 L1000,560 L0,560 Z"/>
+        <path class="chao" d="M0,402 L150,382 L1000,382"/>
+        <polygon class="cunha" id="cunha" points="844,192 704,380 1000,380 1000,0"/>
+        <g id="raios"></g>
+        <rect class="luz-chao" id="luz-chao" x="704" y="376" width="296" height="6"/>
+        <ellipse class="sombra-arv" id="sombra-arv" cx="760" cy="381" rx="110" ry="5" opacity="0"/>
+        <rect class="laje" x="200" y="372" width="520" height="10"/>
+        <rect class="laje" x="150" y="192" width="694" height="14"/>
+        <rect class="laje" x="232" y="206" width="7" height="166"/>
+        <rect class="laje" x="680" y="206" width="7" height="166"/>
+        <line class="vidro" x1="212" y1="206" x2="212" y2="372"/><line class="vidro" x1="216" y1="206" x2="216" y2="372"/>
+        <line class="vidro" x1="712" y1="206" x2="712" y2="372"/><line class="vidro" x1="716" y1="206" x2="716" y2="372"/>
+        <g class="cota" id="cota"><path d="M720,160 H844 M720,152 V168 M844,152 V168"/></g>
+        <text id="cota-t" x="782" y="146" text-anchor="middle">2,4 m</text>
+        <g class="vento" id="vento" opacity="0">
+          <path d="M20,300 C200,280 320,250 500,270 S800,300 990,250"/>
+          <path d="M20,330 C220,320 360,300 520,312 S820,330 990,292"/>
+          <path d="M20,268 C180,250 330,220 480,236 S780,262 990,214"/>
+        </g>
+        <g id="arvore" opacity="0">
+          <line class="arvore-tronco" x1="935" y1="382" x2="935" y2="288"/>
+          <circle class="arvore-copa" id="copa" cx="935" cy="240" r="62"/>
+        </g>
+        <text x="20" y="438">leste</text><text x="980" y="428" text-anchor="end">oeste</text>
+        <text class="corte-hora" id="corte-hora" x="20" y="60">12:00</text>
+      </svg>
+      <div class="passos" id="passos">
+        <div class="passo"><b>2,4 m</b><h3>Sombra</h3><p>O beiral oeste tem 2,4 m. É o que o sol das 16h pede: a luz para na porta da sala e o piso fica na sombra.</p></div>
+        <div class="passo"><b>2 faces</b><h3>Vento</h3><p>Todo ambiente de estar abre para duas faces opostas. Quando abre, o vento do mar cruza a casa inteira.</p></div>
+        <div class="passo"><b>1º traço</b><h3>Verde</h3><p>O jardim entra na primeira planta. Árvore no lugar certo faz mais que um ar-condicionado.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="miolo">
+    <div class="e-nao">
+      <p>A Mormaço é calma, precisa, solar e de poucas palavras.</p>
+      <p>Não é luxo de vitrine, casa de revista que só funciona com o ar ligado, nem obra com pressa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09h -->
+<section class="cap quem" id="quem" data-hora="9" data-tom="claro" aria-labelledby="t-quem">
+  <div class="miolo">
+    <header class="cab-quem">
+      <div>
+        <h2 class="titulo" id="t-quem">Para quem constrói longe da obra.</h2>
+        <p class="lead">Famílias do interior do Paraná e de Santa Catarina, do agro e da indústria, que constroem a casa de praia para juntar filhos e netos no verão. Decidem a dois, com calma.</p>
+        <span class="nome-cap">Para quem</span>
+      </div>
+      <p class="hora" data-n="09" aria-hidden="true">09<small>h</small></p>
+    </header>
+    <div class="rota" id="rota" aria-label="Cerca de 600 km entre Cascavel, no Paraná, e Porto Belo, em Santa Catarina" role="img">
+      <p class="rota-km" aria-hidden="true"><span id="km">600</span><small>km</small></p>
+      <div class="rota-mapa">
+      <svg viewBox="0 0 1000 240" aria-hidden="true">
+        <path class="caminho-base" d="M14,200 C240,150 330,40 520,96 S820,170 986,60"/>
+        <path class="caminho" id="caminho" d="M14,200 C240,150 330,40 520,96 S820,170 986,60"/>
+        <circle class="ponto" cx="14" cy="200" r="6"/><circle class="ponto" cx="986" cy="60" r="6"/>
+        <circle class="carro" id="carro" cx="14" cy="200" r="8"/>
+      </svg>
+      <p class="rota-a" aria-hidden="true">Cascavel, PR</p>
+      <p class="rota-b" aria-hidden="true">Porto Belo, SC</p>
+      </div>
+    </div>
+    <div class="persona">
+      <figure>
+        <div class="foto-sol"><img src="img/aerea-1200.webp" alt="Vista aérea da encosta de Porto Belo, com mata atlântica e a baía ao fundo sob o mormaço" loading="lazy"></div>
+        <figcaption>O terreno deles: uma encosta em Porto Belo, vista do drone.</figcaption>
+      </figure>
+      <div>
+        <p class="persona-nome">Marta e Sérgio</p>
+        <p class="persona-ficha">56 e 59 anos, de Cascavel. Persona fictícia.</p>
+        <p class="persona-texto">Ele toca a indústria de ração da família. Ela cuida da fazenda e dos números. Compraram um lote num condomínio em Porto Belo e querem uma casa onde a família inteira caiba sem ninguém trancado no quarto com o ar ligado.</p>
+        <ul class="desejos">
+          <li><b>Querem</b> a mesa grande na varanda, a casa aberta e os netos no jardim.</li>
+          <li><b>Têm medo</b> de obra que atrasa, de arquiteto que some e de casa bonita na foto que é quente de verdade.</li>
+          <li><b>Decidem</b> juntos, depois de ver obra pronta e conversar com quem já construiu.</li>
+          <li><b>Recebem</b> cada passo na mão: uma medida, um desenho, uma foto toda sexta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12h -->
+<section class="cap simbolo" id="simbolo" data-hora="12" data-tom="claro" aria-labelledby="t-simb">
+  <div class="miolo">
+    <header class="cab-simb">
+      <p class="hora" data-n="12" aria-hidden="true">12<small>h</small></p>
+      <h2 class="titulo" id="t-simb">Um bloco de cobogó que marca as horas.</h2>
+      <p class="lead">O quadrado é o bloco de cobogó. O quarto de círculo vazado é o sol e, ao mesmo tempo, a abertura por onde o vento passa. A linha que atravessa é a sombra, como o ponteiro de um relógio de sol.</p>
+      <span class="nome-cap">O símbolo</span>
+    </header>
+    <div class="simbolo-grade">
+      <div>
+        <div class="relogio-sol" id="relogio-sol">
+          <img class="foto-hora" data-h="7" src="img/mirante-07h-1200.webp" alt="" loading="lazy">
+          <img class="foto-hora" data-h="12" src="img/mirante-12h-1200.webp" alt="" loading="lazy">
+          <img class="foto-hora" data-h="16" src="img/mirante-16h-1200.webp" alt="" loading="lazy">
+          <img class="foto-hora" data-h="18" src="img/mirante-18h-1200.webp" alt="" loading="lazy">
+          <img class="foto-hora" data-h="21" src="img/mirante-21h-1200.webp" alt="" loading="lazy">
+          <svg viewBox="0 0 100 100" role="img" aria-label="O símbolo da Mormaço; pelo vazado aparece a Casa Mirante na hora escolhida"><defs><mask id="mk-grande" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-grande" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="#1D1B17" mask="url(#mk-grande)"/></svg>
+        </div>
+        <div class="controle">
+          <label for="hora">Arraste a hora: o desenho saiu deste relógio de sol.</label>
+          <input type="range" id="hora" min="7" max="21" step="0.25" value="12">
+          <output id="hora-saida" for="hora">12:00</output>
+        </div>
+      </div>
+      <figure class="construcao">
+        <svg viewBox="-8 -18 126 124" role="img" aria-label="Construção do símbolo: quadrado de 100 por 100 sem cantos arredondados; quarto de círculo de raio 78 centrado no canto de baixo à esquerda; ponteiro de 5 de espessura que sai do canto, sempre a 32 graus">
+          <g class="grade" stroke="rgba(29,27,23,.14)" stroke-width=".3"><path pathLength="1" d="M10,0V100M20,0V100M30,0V100M40,0V100M50,0V100M60,0V100M70,0V100M80,0V100M90,0V100M0,10H100M0,20H100M0,30H100M0,40H100M0,50H100M0,60H100M0,70H100M0,80H100M0,90H100"/></g>
+          <use class="c-bloco" href="#sb" width="100" height="100" style="color:#1D1B17"/>
+          <path class="c-arco" pathLength="1" d="M0,22 A78,78 0 0 1 78,100" fill="none" stroke="#E07A3A" stroke-width=".6" stroke-dasharray="2 1.5"/>
+          <line class="c-raio" pathLength="1" x1="0" y1="100" x2="55.2" y2="44.8" stroke="#E07A3A" stroke-width=".5"/>
+          <text class="c-t" x="30.2" y="65.2" transform="rotate(-45 30.2 65.2)">r 78</text>
+          <path class="c-ang" pathLength="1" d="M22,100 A22,22 0 0 0 18.6,88.3" fill="none" stroke="#1D1B17" stroke-width=".6"/>
+          <text class="c-t" x="26" y="96.5">32°</text>
+          <g class="c-cotas" stroke="#1D1B17" stroke-width=".4"><path d="M0,-6H100M0,-8.5V-3.5M100,-8.5V-3.5"/><path d="M106,0V100M103.5,0H108.5M103.5,100H108.5"/></g>
+          <text class="c-t" x="50" y="-9" text-anchor="middle">100</text>
+          <text class="c-t" x="111" y="52" transform="rotate(90 111 52)" text-anchor="middle">100</text>
+        </svg>
+        <ul class="c-notas">
+          <li><b>O bloco</b>Quadrado, nunca com canto redondo.</li>
+          <li><b>O sol</b>Raio 78, a partir do canto.</li>
+          <li><b>O ponteiro</b>5 de espessura, sempre a 32°.</li>
+        </ul>
+      </figure>
+    </div>
+    <div class="modulo">
+      <div class="modulo-2x2" id="modulo" aria-hidden="true">
+        <div class="t" data-k="tl" data-fx="-1" data-fy="1" data-dx="100" data-dy="0"><svg viewBox="0 0 100 100" style="transform:scaleX(-1)"><use href="#sb"/></svg></div>
+        <div class="t" data-k="tr" data-fx="1" data-fy="1" data-dx="0" data-dy="0"><svg viewBox="0 0 100 100"><use href="#sb"/></svg></div>
+        <div class="t" data-k="bl" data-fx="-1" data-fy="-1" data-dx="100" data-dy="-100"><svg viewBox="0 0 100 100" style="transform:scale(-1,-1)"><use href="#sb"/></svg></div>
+        <div class="t" data-k="br" data-fx="1" data-fy="-1" data-dx="0" data-dy="-100"><svg viewBox="0 0 100 100" style="transform:scaleY(-1)"><use href="#sb"/></svg></div>
+      </div>
+      <div>
+        <h3>Quatro blocos fazem um sol inteiro.</h3>
+        <p>Espelhado quatro vezes, o símbolo fecha um círculo, como numa parede de cobogó de verdade. Em cada bloco o ponteiro marca uma hora, 8h, 11h, 16h e 20h: o dia inteiro num módulo de 2 × 2. Repetido, ele vira o padrão da marca, no rodapé do site, no tapume, no verso do cartão e no papel de embrulho.</p>
+      </div>
+    </div>
+  </div>
+  <div class="faixa-cobogo cobogo-padrao" id="faixa-cobogo" aria-hidden="true"></div>
+</section>
+
+<!-- 13h -->
+<section class="cap assinatura" id="assinatura" data-hora="13" data-tom="claro" aria-labelledby="t-ass">
+  <div class="miolo">
+    <header class="cab-ass">
+      <div>
+        <h2 class="titulo" id="t-ass">Três jeitos de assinar, e só três.</h2>
+        <p class="lead">O logotipo é a palavra MORMAÇO em Funnel Display Medium, toda em maiúsculas, com 24% de espaço entre as letras. O Ç é a única marca gráfica da palavra e nunca sai. Ao lado do símbolo, a palavra tem a altura de 40% do bloco.</p>
+        <span class="nome-cap">A assinatura</span>
+      </div>
+      <p class="hora" data-n="13" aria-hidden="true">13<small>h</small></p>
+    </header>
+  </div>
+
+  <div class="ass" id="ass">
+    <div class="ass-palco" id="ass-palco">
+      <img class="ass-foto" id="ass-foto" src="img/mirante-07h-1200.webp" alt="" loading="lazy">
+      <div class="ass-lay ass-ref" data-l="r" aria-hidden="true">
+        <div class="logo"><svg class="s" viewBox="0 0 100 100"><use href="#sb"/></svg><span class="p">MORMAÇO</span><span class="sub">Arquitetura e paisagismo</span></div>
+      </div>
+      <div class="ass-lay ass-vivo" data-l="h">
+        <div class="logo" id="logo-vivo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span><span class="sub">Arquitetura e paisagismo</span></div>
+        <p class="ass-leg"><b>Horizontal</b><span>A principal. Vai em tudo que tem largura: site, placa, papel.</span></p>
+      </div>
+      <div class="ass-lay" data-l="v">
+        <div class="logo logo-v"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span><span class="sub">Arquitetura e paisagismo</span></div>
+        <p class="ass-leg"><b>Vertical</b><span>Com a linha do ofício embaixo. Para capa, perfil e o que for alto.</span></p>
+      </div>
+      <div class="ass-lay" data-l="s">
+        <div class="logo logo-s"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span><span class="sub">Arquitetura e paisagismo</span></div>
+        <p class="ass-leg"><b>Só o símbolo</b><span>Quando a marca já foi dita: avatar, carimbo, a escultura no jardim.</span></p>
+      </div>
+      <div class="ass-lay" data-l="f">
+        <div class="logo logo-f"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span><span class="sub">Arquitetura e paisagismo</span></div>
+        <p class="ass-leg"><b>Sobre foto</b><span>Sempre no céu, na parede ou no chão. Nunca no rosto.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="miolo">
+    <div class="regras">
+      <div>
+        <h3>Área de proteção</h3>
+        <p>Em volta da assinatura fica livre um quarto da altura do símbolo. Nada entra ali: nem texto, nem borda, nem outro logo.</p>
+        <div class="palco-regra"><div class="protecao" id="protecao"><div class="protecao-caixa"></div><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div></div></div>
+      </div>
+      <div>
+        <h3>Tamanho mínimo</h3>
+        <p>Assinatura horizontal: 110 px na tela, 30 mm impressa. Símbolo sozinho: 16 px na tela, 6 mm impresso.</p>
+        <div class="palco-regra"><div class="minimo"><div class="logo" id="logo-min"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida" id="px-min">110 px</span></div></div>
+      </div>
+      <div>
+        <h3>O logo não se mexe</h3>
+        <p>O desenho é sempre o mesmo, com o ponteiro nos 32°, na tela e no papel. No site e no vídeo, quem anda é a hora: o relógio do topo e o arco do sol.</p>
+        <div class="palco-regra gira"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mk-gira" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon id="raio-gira" points="0,100 0,95 76,47 78,51" fill="#fff"/></mask></defs><rect width="100" height="100" fill="#1D1B17" mask="url(#mk-gira)"/></svg></div>
+      </div>
+    </div>
+    <div class="fundos">
+      <div class="fundos-t"><h3>Onde o logo pode ficar</h3><p>Carvão sobre os claros, cal sobre os escuros. Sempre uma cor só, sem meio-tom. Sobre foto, só numa área calma e escura.</p></div>
+      <ul class="fundos-l">
+        <li style="--f:var(--cal);--t:var(--carvao)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Carvão sobre cal<br>13,9:1</span></li><li style="--f:var(--areia);--t:var(--carvao)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Carvão sobre areia<br>11,0:1</span></li><li style="--f:var(--carvao);--t:var(--cal)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Cal sobre carvão<br>13,9:1</span></li><li style="--f:var(--noite);--t:var(--cal)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Cal sobre noite<br>15,1:1</span></li><li style="--f:var(--mata);--t:var(--cal)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Cal sobre mata<br>8,9:1</span></li><li class="f-foto" style="--f:var(--noite);--t:var(--cal)"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><span class="medida">Cal sobre foto<br>só no céu ou na sombra</span></li>
+      </ul>
+    </div>
+    <div class="erros" id="erros">
+      <figure class="erro"><div class="palco-erro"><div class="logo e-estica"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Não estique nem achate.</figcaption></figure>
+      <figure class="erro"><div class="palco-erro"><div class="logo e-gira"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Não gire o bloco nem mexa no ponteiro.</figcaption></figure>
+      <figure class="erro"><div class="palco-erro"><div class="logo e-cor"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Não use cor clara sobre fundo claro.</figcaption></figure>
+      <figure class="erro"><div class="palco-erro"><div class="logo e-efeito"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Sem contorno, sombra ou brilho.</figcaption></figure>
+      <figure class="erro"><div class="palco-erro"><div class="logo e-fonte"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Não troque a letra da palavra.</figcaption></figure>
+      <figure class="erro"><div class="palco-erro p-foto"><img src="img/brava-1200.webp" alt="" loading="lazy"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div><i class="risco"></i></div><figcaption>Não ponha sobre a parte cheia da foto.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 15h -->
+<section class="cap malha" id="malha" data-hora="15" data-tom="claro" aria-labelledby="t-malha">
+  <div class="miolo">
+    <header class="cab-malha">
+      <p class="hora" data-n="15" aria-hidden="true">15<small>h</small></p>
+      <div>
+        <h2 class="titulo" id="t-malha">O bloco é a régua.</h2>
+        <p class="lead">A margem, o símbolo do topo, a trama do fundo e a planta do terreno usam o mesmo quadrado. Quem monta uma peça nova começa contando blocos.</p>
+        <span class="nome-cap">A malha</span>
+      </div>
+    </header>
+    <div class="telas">
+      <figure class="tela tela-d">
+        <div class="tela-q" aria-hidden="true">
+          <img src="img/mirante-16h-1200.webp" alt="" loading="lazy">
+          <i class="tela-veu"></i><i class="tela-malha"></i><i class="tela-marg e"></i><i class="tela-marg d"></i>
+          <div class="tela-topo"><span class="tm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg>MORMAÇO</span><span>16:00</span></div>
+          <b class="tela-nome">Mirante</b>
+          <span class="tela-sub">Uma laje única abriga a casa inteira e se abre para a baía.</span>
+          <span class="tela-cota medida">margem de 5%</span>
+        </div>
+        <figcaption>No computador são doze blocos na largura. A foto ocupa a tela inteira; o nome fica no canto de baixo, à esquerda, onde a foto está vazia.</figcaption>
+      </figure>
+      <figure class="tela tela-c">
+        <div class="tela-q" aria-hidden="true">
+          <img src="img/mirante-16h-1200.webp" alt="" loading="lazy">
+          <i class="tela-veu"></i><i class="tela-malha"></i><i class="tela-marg e"></i><i class="tela-marg d"></i>
+          <div class="tela-topo"><span class="tm"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg>MORMAÇO</span><span>16:00</span></div>
+          <b class="tela-nome">Mirante</b>
+          <span class="tela-sub">Uma laje única abriga a casa inteira.</span>
+          <span class="tela-cota medida">margem de 5%</span>
+        </div>
+        <figcaption>No celular, quatro blocos. A mesma ordem e a mesma margem.</figcaption>
+      </figure>
+    </div>
+    <div class="malha-regras">
+      <div><div class="forma"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x=".6" y=".6" width="118.8" height="68.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8,0 V70 M112,0 V70" stroke="#E07A3A" stroke-width="1.6"/></svg></div><h3>Margem</h3><p>5% da largura, nunca menos de 20 px. Igual dos dois lados.</p></div>
+      <div><div class="forma"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x=".6" y=".6" width="118.8" height="68.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="36" width="52" height="24" fill="currentColor"/><path d="M76,53 H112 M76,59.4 H102" stroke="currentColor" stroke-width="1.2"/></svg></div><h3>Uma frase por tela</h3><p>Título grande à esquerda, apoio pequeno à direita, os dois alinhados pela base.</p></div>
+      <div><div class="forma"><svg viewBox="0 0 120 70" aria-hidden="true"><rect x=".6" y=".6" width="118.8" height="68.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="0" y="35" width="120" height="35" fill="currentColor"/></svg></div><h3>Metade vazia</h3><p>Em qualquer peça, pelo menos metade da área fica sem nada. O vazio é o beiral da página.</p></div>
+      <div><div class="forma f-cantos"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><i></i></div><h3>Canto vivo</h3><p>Foto, bloco e campo têm canto reto. Pílula só no que se aperta. A única curva é o quarto de círculo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16h -->
+<section class="cap cor areia" id="cor" data-hora="16" data-tom="areia" aria-labelledby="t-cor">
+  <div class="miolo">
+    <header class="cab-cor">
+      <p class="hora" data-n="16" aria-hidden="true">16<small>h</small></p>
+      <div>
+        <h2 class="titulo" id="t-cor">As cores são as horas da casa.</h2>
+        <p class="lead">Seis cores tiradas da própria casa: a parede caiada, a areia da varanda, a sombra da laje, a noite, o jardim e o sol das 18h. Role e as brises fecham: a largura de cada uma é quanto aquela cor aparece numa peça da marca.</p>
+        <span class="nome-cap">A cor</span>
+      </div>
+    </header>
+  </div>
+  <div class="miolo">
+    <div class="brises-palco" id="brises-palco" role="img" aria-label="Proporção das cores numa peça: cal 40%, areia 20%, carvão 18%, noite 9%, mata 8% e sol 5%">
+      <img src="img/mirante-16h-1200.webp" alt="" loading="lazy">
+      <div class="brises" aria-hidden="true">
+        <div class="brise" style="flex:40"><div class="brise-face" style="background:#EFE6D6;color:#1D1B17"><b>Cal</b><span class="medida">40%</span></div></div>
+        <div class="brise" style="flex:20"><div class="brise-face" style="background:#DDCDB4;color:#1D1B17"><b>Areia</b><span class="medida">20%</span></div></div>
+        <div class="brise" style="flex:18"><div class="brise-face" style="background:#1D1B17;color:#EFE6D6"><b>Carvão</b><span class="medida">18%</span></div></div>
+        <div class="brise" style="flex:9"><div class="brise-face" style="background:#12130F;color:#EFE6D6"><b>Noite</b><span class="medida">9%</span></div></div>
+        <div class="brise" style="flex:8"><div class="brise-face" style="background:#33402D;color:#EFE6D6"><b>Mata</b><span class="medida">8%</span></div></div>
+        <div class="brise" style="flex:5"><div class="brise-face" style="background:#E07A3A;color:#12130F"><b>Sol</b><span class="medida">5%</span></div></div>
+      </div>
+    </div>
+    <ul class="cores">
+      <li><i class="amostra" style="background:#EFE6D6;box-shadow:inset 0 0 0 1px rgba(29,27,23,.15)"></i><h3>Cal<span>A parede caiada ao meio-dia</span></h3><p class="medida">#EFE6D6<br>RGB 239 230 214<br>CMYK 0 4 10 6</p><p>O fundo principal: papel, site, cartão. É onde a casa descansa.</p></li>
+      <li><i class="amostra" style="background:#DDCDB4;box-shadow:inset 0 0 0 1px rgba(29,27,23,.15)"></i><h3>Areia<span>O piso da varanda às 16h</span></h3><p class="medida">#DDCDB4<br>RGB 221 205 180<br>CMYK 0 7 19 13</p><p>Fundo de apoio, para separar uma seção da outra sem mudar de clima.</p></li>
+      <li><i class="amostra" style="background:#1D1B17"></i><h3>Carvão<span>A sombra da laje</span></h3><p class="medida">#1D1B17<br>RGB 29 27 23<br>CMYK 0 7 21 89</p><p>O texto, o logo e os fundos escuros. Substitui o preto em tudo.</p></li>
+      <li><i class="amostra" style="background:#12130F"></i><h3>Noite<span>A casa acesa às 21h</span></h3><p class="medida">#12130F<br>RGB 18 19 15<br>CMYK 5 0 21 93</p><p>Fundo de foto noturna, vídeo e rodapé.</p></li>
+      <li><i class="amostra" style="background:#33402D"></i><h3>Mata<span>A sombra do jardim</span></h3><p class="medida">#33402D<br>RGB 51 64 45<br>CMYK 20 0 30 75</p><p>Placas de obra, uniforme e papelaria do paisagismo.</p></li>
+      <li><i class="amostra" style="background:#E07A3A"></i><h3>Sol<span>O sol das 18h</span></h3><p class="medida">#E07A3A<br>RGB 224 122 58<br>CMYK 0 46 74 12</p><p>Só para o que importa: um botão, uma hora, um traço. Nunca texto pequeno sobre cal.</p></li>
+    </ul>
+    <p class="cmyk-nota">CMYK calculado a partir do RGB; na gráfica, tirar prova antes de rodar.</p>
+    <div class="contrastes" id="contrastes" aria-label="Pares de cor e contraste">
+      <div class="par" style="background:#EFE6D6;color:#1D1B17"><strong data-v="13.9">13,9:1</strong><span>Carvão sobre cal. Todo texto.</span></div>
+      <div class="par" style="background:#12130F;color:#EFE6D6"><strong data-v="15.1">15,1:1</strong><span>Cal sobre noite. Todo texto.</span></div>
+      <div class="par" style="background:#33402D;color:#EFE6D6"><strong data-v="8.9">8,9:1</strong><span>Cal sobre mata. Todo texto.</span></div>
+      <div class="par" style="background:#1D1B17;color:#E07A3A"><strong data-v="5.7">5,7:1</strong><span>Sol sobre carvão. Destaques e botões.</span></div>
+      <div class="par" style="background:#EFE6D6;color:#1D1B17;box-shadow:inset 0 0 0 1px rgba(29,27,23,.2)"><strong data-v="2.4" style="color:#E07A3A">2,4:1</strong><span>Sol sobre cal. Só formas, nunca texto.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17h -->
+<section class="cap letra areia" id="letra" data-hora="17" data-tom="areia" aria-labelledby="t-letra">
+  <div class="miolo">
+    <header class="cab-letra">
+      <div>
+        <h2 class="titulo" id="t-letra">Uma letra para a casa e outra para a conversa.</h2>
+        <span class="nome-cap">A letra</span>
+      </div>
+      <p class="hora" data-n="17" aria-hidden="true">17<small>h</small></p>
+    </header>
+    <p class="respira" id="respira">A casa que respira.</p>
+    <div class="familias">
+      <div class="familia">
+        <div><h3>Funnel Display</h3><p class="uso">A voz da casa. Frases e títulos em Light (300), grandes e com as letras juntas (−3,5%). Medium (500) só no logotipo.</p></div>
+        <p class="amostra-f" id="amostra-f" aria-hidden="true">Aa Ç</p>
+      </div>
+      <div class="familia">
+        <div><h3>Instrument Sans</h3><p class="uso">A voz da conversa. Texto corrido, legendas longas e formulários, em Regular (400) e Semibold (600).</p></div>
+        <p class="amostra-i">A gente vai à obra toda semana. Vocês recebem fotos e um resumo <b>toda sexta</b>, mesmo morando a 600 km.</p>
+      </div>
+      <div class="familia">
+        <div><h3>Números e medidas</h3><p class="uso">Não existe terceira letra. Horas, áreas, distâncias e códigos de cor saem em Instrument Sans Medium (500), com algarismos da mesma largura para alinhar em coluna. Nunca em frase.</p></div>
+        <p class="amostra-m" id="amostra-m">16:00 · brise de cumaru<br>27°06′S 48°36′W<br>beiral oeste 2,4 m</p>
+      </div>
+    </div>
+    <div class="escala">
+      <h3>A escala</h3>
+      <ol class="degraus">
+        <li><i class="cota-v"></i><span style="font-family:var(--display);font-weight:300;font-size:clamp(56px,7vw,120px);line-height:.86;letter-spacing:-.04em">Sombra</span><span class="det">Frase. Funnel 300, de 56 a 210 px, entrelinha 0,86.</span></li>
+        <li><i class="cota-v"></i><span style="font-family:var(--display);font-weight:300;font-size:clamp(32px,3.4vw,56px);line-height:.95;letter-spacing:-.03em">Do terreno à chave</span><span class="det">Título. Funnel 300, de 32 a 92 px, entrelinha 0,95.</span></li>
+        <li><i class="cota-v"></i><span style="font-size:17px">O vento do mar sobe a encosta e atravessa a sala.</span><span class="det">Texto. Instrument 400, 17 px, entrelinha 1,55.</span></li>
+        <li><i class="cota-v"></i><span class="medida">18:00 · vento sudeste</span><span class="det">Medida. Instrument 500, 13 px, algarismos tabulares.</span></li>
+      </ol>
+      <p class="regra-enfase">Sem itálico e sem negrito para gritar: a ênfase vem do tamanho e do espaço em volta.</p>
+    </div>
+  </div>
+</section>
+
+<div class="crepusculo" id="crepusculo" aria-hidden="true">
+  <div class="crep-palco">
+    <div class="crep-sol" id="crep-sol"></div>
+    <div class="crep-horizonte"></div>
+    <p class="crep-texto">18h. O sol desce atrás da baía e a marca escurece com ele.</p>
+  </div>
+</div>
+
+<!-- 18h -->
+<section class="cap voz escuro" id="voz" data-hora="18" data-tom="escuro" aria-labelledby="t-voz">
+  <div class="miolo">
+    <header class="cab-voz">
+      <div>
+        <h2 class="titulo" id="t-voz">Fala como quem mostra a casa ao pôr do sol.</h2>
+        <p class="lead">Sensorial e contida. Frases curtas sobre luz, vento, sombra e família, e sempre um dado técnico por trás. A Mormaço descreve o que a pessoa vai sentir e mostra a medida que faz isso acontecer.</p>
+        <span class="nome-cap">A voz</span>
+      </div>
+      <p class="hora" data-n="18" aria-hidden="true">18<small>h</small></p>
+    </header>
+    <ul class="principios">
+      <li><b>Uma sensação, uma medida.</b><span>Toda frase sobre luz, vento ou sombra tem um número por trás.</span></li>
+      <li><b>Frase curta.</b><span>Ponto final antes de virar discurso. Duas frases valem mais que uma longa.</span></li>
+      <li><b>Nós e vocês.</b><span>Fala com o casal, no plural, como quem está na obra. Nada de "prezado cliente".</span></li>
+      <li><b>Sem adjetivo de luxo.</b><span>O alto padrão aparece no cumaru e no beiral, não na palavra.</span></li>
+    </ul>
+    <div class="pares" id="pares">
+      <div class="par-voz"><p class="nao"><span class="sr">Assim não: </span><span>Ambientes sofisticados com conforto térmico de alto padrão.</span></p><p class="sim"><span class="sr">Assim: </span>O sol a pino bate na laje de 2,4 m. A sala fica inteira na sombra.</p></div>
+      <div class="par-voz"><p class="nao"><span class="sr">Assim não: </span><span>Acompanhamento exclusivo e personalizado em todas as etapas do seu sonho.</span></p><p class="sim"><span class="sr">Assim: </span>A gente vai à obra toda semana. Vocês recebem fotos toda sexta.</p></div>
+      <div class="par-voz"><p class="nao"><span class="sr">Assim não: </span><span>Projetos sustentáveis que unem natureza e design de forma única.</span></p><p class="sim"><span class="sr">Assim: </span>Árvore no lugar certo faz mais que um ar-condicionado.</p></div>
+    </div>
+    <div class="palavras">
+      <div><h3>Palavras da casa</h3><ul><li>sombra</li><li>vento</li><li>beiral</li><li>brise</li><li>cobogó</li><li>laje</li><li>varanda</li><li>jardim</li><li>chão</li><li>cumaru</li><li>pedra</li><li>linho</li><li>o sol das 16h</li></ul></div>
+      <div><h3>Palavras que a Mormaço não usa</h3><ul class="proibidas" id="proibidas"><li><span>luxo</span></li><li><span>exclusivo</span></li><li><span>sofisticado</span></li><li><span>premium</span></li><li><span>sonho</span></li><li><span>aconchegante</span></li><li><span>diferenciado</span></li><li><span>projeto personalizado</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19h -->
+<section class="cap luz noite" id="luz" data-hora="19" data-tom="noite" aria-labelledby="t-luz">
+  <div class="miolo">
+    <header class="cab-luz">
+      <p class="hora" data-n="19" aria-hidden="true">19<small>h</small></p>
+      <div>
+        <h2 class="titulo" id="t-luz">Toda foto diz que horas são.</h2>
+        <p class="lead">A fotografia da Mormaço é a mesma casa vista em horas diferentes. Quem olha sabe de onde vem o sol, onde cai a sombra e se é manhã ou noite. Passe o cursor pela foto para mudar a hora.</p>
+        <span class="nome-cap">A luz</span>
+      </div>
+    </header>
+    <div class="passa-hora" id="passa-hora">
+      <img data-h="7" src="img/mirante-07h-1200.webp" alt="Casa Mirante às 7h, luz fria de manhã sob o céu velado" loading="lazy">
+      <img data-h="12" src="img/mirante-12h-1200.webp" alt="Casa Mirante ao meio-dia, a sombra da laje no chão" loading="lazy">
+      <img data-h="16" src="img/mirante-16h-1200.webp" alt="Casa Mirante às 16h, luz peneirada pelas brises" loading="lazy">
+      <img data-h="18" src="img/mirante-18h-1200.webp" alt="Casa Mirante às 18h, o sol baixo sobre a baía" loading="lazy">
+      <img data-h="21" src="img/mirante-21h-1200.webp" alt="Casa Mirante às 21h, acesa por dentro" loading="lazy">
+      <div class="regua" aria-hidden="true"></div>
+      <i class="cursor-h" id="cursor-h" aria-hidden="true"></i>
+    </div>
+    <p class="passa-leg"><span id="passa-txt">07h. A varanda leste, antes do calor.</span><output id="passa-h">07:00</output></p>
+    <div class="luz-regras">
+      <p>A luz é natural e tem hora marcada: manhã, tarde baixa, pôr do sol e noite com a casa acesa. O meio-dia só aparece quando o assunto é a sombra.</p>
+      <p>A casa é vista do jardim, de baixo ou de longe. O verde sempre entra no quadro, e o céu fica velado, como ele é aqui no verão.</p>
+      <p>Pessoas, só em retrato preto e branco, documental, sem pose de catálogo. Na foto de casa, ficam de costas ou longe.</p>
+      <p>Nada sobre o rosto. Sem HDR, sem céu azul saturado, sem filtro dourado: o calor vem da hora, não do filtro.</p>
+    </div>
+    <div class="materia">
+      <figure><div class="foto-sol"><img src="img/cobogo-sombra-1200.webp" alt="A sombra de uma parede de cobogó desenhada no piso de cimento" loading="lazy"></div><figcaption>A matéria de perto: a sombra do cobogó no piso às 15h.</figcaption></figure>
+      <figure><div class="foto-sol"><img src="img/brise-detalhe-1200.webp" alt="Detalhe das brises de cumaru com a luz passando entre elas" loading="lazy"></div><figcaption>A brise de cumaru, já cinza do sal.</figcaption></figure>
+      <figure><div class="foto-sol"><img src="img/maquete-maos-1200.webp" alt="Mãos segurando a maquete de estudo da casa contra a luz" loading="lazy"></div><figcaption>A maquete de sol, na mão.</figcaption></figure>
+    </div>
+    <div class="retratos">
+      <figure><div class="foto-sol"><img src="img/livia-700.webp" alt="Retrato em preto e branco da arquiteta Lívia Sartori" loading="lazy"></div><figcaption>Lívia Sartori, arquiteta. Luz de janela.</figcaption></figure>
+      <figure><div class="foto-sol"><img src="img/caetano-700.webp" alt="Retrato em preto e branco do paisagista Caetano Prates" loading="lazy"></div><figcaption>Caetano Prates, paisagista. No viveiro.</figcaption></figure>
+      <figure><div class="foto-sol"><img src="img/obra-registro-900.webp" alt="Registro documental da obra da Casa Mirante" loading="lazy"></div><figcaption>A obra entra no registro do jeito que está, toda sexta.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 20h -->
+<section class="cap movimento noite" id="movimento" data-hora="20" data-tom="noite" aria-labelledby="t-mov">
+  <div class="miolo">
+    <header class="cab-mov">
+      <div>
+        <h2 class="titulo" id="t-mov">Quem anda é a hora, não o logo.</h2>
+        <p class="lead">No site e no vídeo, a rolagem é o relógio: o dia passa e a marca fica parada. Nada toca sozinho, nada quica, nada pisca.</p>
+        <span class="nome-cap">O movimento</span>
+      </div>
+      <p class="hora" data-n="20" aria-hidden="true">20<small>h</small></p>
+    </header>
+    <div class="gestos-mov">
+      <figure class="gesto">
+        <div class="gesto-palco" id="g-abre"><img src="img/brava-1200.webp" alt="Casa Brava, pátio com piscina e jardim" loading="lazy"></div>
+        <figcaption><b>A foto abre do canto.</b>Um quarto de círculo que cresce a partir do canto de baixo, à esquerda. É o sol do símbolo.</figcaption>
+      </figure>
+      <figure class="gesto">
+        <div class="gesto-palco g-hora" id="g-hora" aria-hidden="true">
+          <svg viewBox="0 0 200 110"><path class="arco-g" d="M10,100 A90,90 0 0 1 190,100"/><path class="chao-g" d="M0,100 H200"/><circle id="g-sol" cx="139.1" cy="18.9" r="6" fill="#E07A3A"/></svg>
+          <span class="g-relogio" id="g-relogio">16:00</span>
+        </div>
+        <figcaption><b>A hora anda com a rolagem.</b>O relógio do topo e o sol no arco leem a posição da página. Parou de rolar, parou o dia.</figcaption>
+      </figure>
+      <figure class="gesto">
+        <div class="gesto-palco g-enche">
+          <label><input type="radio" name="g-prazo" checked><span>Este ano</span></label>
+          <label><input type="radio" name="g-prazo"><span>Próximo ano</span></label>
+        </div>
+        <figcaption><b>A escolha enche do canto.</b>A opção marcada se pinta de cal a partir do mesmo canto. Toque na outra para ver.</figcaption>
+      </figure>
+    </div>
+    <div class="regua">
+      <div>
+        <h3>Cada gesto tem o seu tempo</h3>
+        <p>Todos usam a mesma curva: saem rápido e pousam devagar, como uma veneziana que fecha. As barras ao lado andam no tempo real de cada um.</p>
+        <p class="medida curva-nome">cubic-bezier(.16, 1, .3, 1)</p>
+        <button type="button" class="mov" id="regua-de-novo">Ver de novo</button>
+      </div>
+      <div>
+        <ul class="regua-t" id="regua-t">
+          <li><span class="rt"><span>Cor e opacidade</span><span class="medida">0,3 s</span></span><span class="tr"><i data-d="0.3" style="--w:20.0%"></i></span></li><li><span class="rt"><span>Faixa do topo e véus</span><span class="medida">0,6 s</span></span><span class="tr"><i data-d="0.6" style="--w:40.0%"></i></span></li><li><span class="rt"><span>Opção que enche</span><span class="medida">0,7 s</span></span><span class="tr"><i data-d="0.7" style="--w:46.7%"></i></span></li><li><span class="rt"><span>Títulos, palavra a palavra</span><span class="medida">1,1 s</span></span><span class="tr"><i data-d="1.1" style="--w:73.3%"></i></span></li><li><span class="rt"><span>Foto que abre do canto</span><span class="medida">1,2 s</span></span><span class="tr"><i data-d="1.2" style="--w:80.0%"></i></span></li>
+        </ul>
+        <div class="regua-eixo medida" aria-hidden="true"><span>0</span><span>0,5 s</span><span>1 s</span><span>1,5 s</span></div>
+      </div>
+    </div>
+    <div class="par-mov">
+      <div><h3>O que anda</h3><ul><li>a hora do topo</li><li>o sol no arco</li><li>a abertura das fotos</li><li>as palavras dos títulos</li><li>a mancha de sol na trama</li></ul></div>
+      <div class="nunca"><h3>O que nunca anda</h3><ul><li>o bloco e o ponteiro do símbolo</li><li>o logotipo</li><li>o texto de leitura</li><li>qualquer coisa em ciclo, sozinha</li></ul></div>
+    </div>
+    <p class="nota-mov">Para quem prefere a página parada, o botão “Parar movimento” fica no topo e a escolha fica guardada no aparelho.</p>
+  </div>
+</section>
+
+<!-- 21h -->
+<section class="cap uso noite" id="uso" data-hora="21" data-tom="noite" aria-labelledby="t-uso">
+  <div class="miolo">
+    <header class="cab-uso">
+      <div>
+        <h2 class="titulo" id="t-uso">Na obra, no bolso e na tela.</h2>
+        <p class="lead">As peças seguem as mesmas regras: muito espaço vazio, uma frase, uma medida e o símbolo no canto.</p>
+        <span class="nome-cap">Em uso</span>
+      </div>
+      <p class="hora" data-n="21" aria-hidden="true">21<small>h</small></p>
+    </header>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Placa de obra</h3><span class="medida">2 × 1 m · chapa pintada em mata</span></div>
+      <div class="placa-palco">
+        <div class="placa" id="placa">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg>
+          <p class="frase">Aqui a casa vai respirar.</p>
+          <div class="rodape"><span>Casa Mirante · Porto Belo</span><span>Arquitetura Lívia Sartori · Paisagismo Caetano Prates</span><span>mormaco.arq.br</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dupla">
+      <div class="peca">
+        <div class="peca-t"><h3>Cartão de visita</h3><span class="medida">90 × 50 mm</span></div>
+        <div class="cartao-palco">
+          <div class="cartao" id="cartao">
+            <div class="frente"><div class="logo"><svg class="s" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span class="p">MORMAÇO</span></div></div>
+            <div class="verso"><div><b>Lívia Sartori</b><span>Arquiteta, sócia</span></div><p class="medida" style="font-size:.95em">(47) 3000-0000<br>livia@mormaco.arq.br<br>Itajaí · SC</p></div>
+          </div>
+        </div>
+        <p class="cartao-nota">Frente em carvão, verso em cal, papel de algodão de 600 g, sem verniz.</p>
+      </div>
+      <div class="peca">
+        <div class="peca-t"><h3>Instagram</h3><span class="medida">@mormaco.arq</span></div>
+        <div class="perfil">
+          <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></div>
+          <div><b>Mormaço Arquitetura</b><p>Casas que respiram no litoral norte de SC. Arquitetura e paisagismo.</p></div>
+        </div>
+        <div class="grade-ig" id="grade-ig">
+          <div><img src="img/mirante-16h-1200.webp" alt="" loading="lazy"></div>
+          <div class="post-frase">O beiral oeste tem 2,4 m. É o que o sol das 16h pede.</div>
+          <div><img src="img/cobogo-sombra-1200.webp" alt="" loading="lazy"></div>
+          <div><img src="img/maquete-maos-1200.webp" alt="" loading="lazy"></div>
+          <div><img src="img/obra-terreno-900.webp" alt="" loading="lazy"></div>
+          <div class="post-frase" style="background:var(--mata);color:var(--cal)">Às 18h o vento sobe a encosta e atravessa a sala.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Papelaria</h3><span class="medida">A4 · envelope 220 × 110 mm · papel de algodão</span></div>
+      <div class="mesa mesa-3" aria-hidden="true">
+        <div class="folha a4 timbrado"><div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><div class="corpo"><span>Itajaí, 14 de março de 2027</span><span>Marta e Sérgio,</span><span>segue o estudo da casa de vocês em Porto Belo. A laje ficou com 2,4 m de beiral na face oeste, que é o que o sol das 16h pede.</span><span>Lívia e Caetano</span></div><div class="pe"><span>Mormaço Arquitetura</span><span>mormaco.arq.br</span></div></div></div>
+        <div class="folha a4 proposta"><div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><div><b>Casa<br>Mirante</b><span>Estudo preliminar · março de 2027</span></div></div></div>
+        <div class="folha envelope"><div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span>Rua do Cobogó, 78 · Itajaí · SC</span></div></div>
+      </div>
+      <p class="cartao-nota">Papel timbrado, capa de proposta e envelope. O símbolo fica no canto de cima, à esquerda; o resto é vazio.</p>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Prancha de projeto</h3><span class="medida">A1 · carimbo no canto de baixo, à direita</span></div>
+      <div class="prancha" aria-hidden="true"><div>
+        <svg class="desenho" viewBox="0 0 400 300">
+          <polygon points="40,250 70,40 360,60 340,270"/>
+          <rect class="cheio" x="120" y="120" width="150" height="56"/><rect class="cheio" x="230" y="176" width="40" height="44" opacity=".8"/>
+          <rect x="104" y="108" width="182" height="80" stroke-dasharray="4 4"/>
+          <circle class="verde" cx="300" cy="110" r="22"/><circle class="verde" cx="96" cy="200" r="16"/><circle class="verde" cx="188" cy="84" r="12"/>
+          <path d="M40,286 A170,170 0 0 1 360,286" stroke-dasharray="3 6"/>
+          <path d="M104,100 H120 M104,96 V104 M120,96 V104"/><text x="100" y="92">2,4 m</text>
+          <path d="M370,40 V10 M364,20 L370,10 L376,20"/><text x="366" y="54">N</text>
+          <text x="150" y="152" style="fill:#EFE6D6">sala e varanda</text><text x="62" y="282">sol de inverno</text>
+        </svg>
+        <div class="carimbo">
+          <div class="c-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span>MORMAÇO</span></div>
+          <div><span>Obra</span><b>Casa Mirante · Porto Belo</b></div>
+          <div><span>Desenho</span><b>Implantação e sombra das 16h</b></div>
+          <div><span>Escala</span><b>1:100</b></div>
+          <div><span>Folha</span><b>03 de 12 · revisão B</b></div>
+          <div><span>Responsáveis</span><b>Lívia Sartori · Caetano Prates</b></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Tapume</h3><span class="medida">módulos de 2,2 × 1,1 m · padrão e frase alternados</span></div>
+      <div class="tapume" aria-hidden="true"><div>
+        <i class="tp cobogo-padrao"></i>
+        <div class="tf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><b>Aqui a casa vai respirar.</b><span>mormaco.arq.br</span></div>
+        <i class="tp cobogo-padrao"></i>
+        <div class="tf"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><b>Fresca antes de ligar o ar.</b><span>Casa Mirante · 2027</span></div>
+      </div></div>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Post, story e capa de Reels</h3><span class="medida">1080 × 1350 · 1080 × 1920 · texto dentro da área segura</span></div>
+      <div class="redes">
+        <figure class="quadro q-post"><div><img src="img/cobogo-sombra-1200.webp" alt="A sombra de uma parede de cobogó no piso" loading="lazy"><i class="veu-q"></i><p class="q-frase">Às 15h o sol desenha o piso.</p></div><figcaption>Post. Foto inteira, uma frase no canto de baixo. Quem assina é o perfil.</figcaption></figure>
+        <figure class="quadro q-story"><div><i class="q-seg a"></i><i class="q-seg b"></i><p class="q-hora">16<small>h</small></p><p class="q-frase">As brises giram e peneiram o sol de oeste.</p><svg class="q-simb" viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></div><figcaption>Story. A hora grande e uma frase. Nada nas faixas de cima e de baixo.</figcaption></figure>
+        <figure class="quadro q-reels"><div><img src="img/mirante-18h-1200.webp" alt="A Casa Mirante no fim de tarde" loading="lazy"><i class="veu-q"></i><i class="q-seg a"></i><i class="q-seg b"></i><p class="q-frase">Um dia na Casa Mirante</p></div><figcaption>Capa de Reels. O título cabe no recorte do feed, entre as linhas.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="dupla">
+      <div class="peca">
+        <div class="peca-t"><h3>Assinatura de e-mail</h3><span class="medida">só texto e o símbolo de 24 px</span></div>
+        <div class="email"><b>Lívia Sartori</b><span>Arquiteta e sócia</span><span>(47) 3000-0000 · livia@mormaco.arq.br</span><div class="e-marca"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg><span>MORMAÇO</span></div></div>
+      </div>
+      <div class="peca">
+        <div class="peca-t"><h3>Ícone</h3><span class="medida">16 · 32 · 64 px · perfil</span></div>
+        <div class="icones" aria-hidden="true">
+          <figure><span class="ic" style="width:16px;height:16px"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></span><span class="medida">16</span></figure>
+          <figure><span class="ic" style="width:32px;height:32px"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></span><span class="medida">32</span></figure>
+          <figure><span class="ic" style="width:64px;height:64px"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></span><span class="medida">64</span></figure>
+          <figure><span class="ic perfil" style="width:104px;height:104px"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sb"/></svg></span><span class="medida">perfil</span></figure>
+        </div>
+        <p class="cartao-nota">Na aba do navegador e no perfil, só o bloco. A palavra não entra abaixo de 110 px.</p>
+      </div>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Padrão</h3><span class="medida">papel de embrulho · verso do cartão · tapume</span></div>
+      <div class="padrao cobogo-padrao" id="padrao" aria-hidden="true"></div>
+    </div>
+
+    <div class="escultura">
+      <div class="foto-sol"><img src="img/simbolo-escultura-1200.webp" alt="O símbolo da Mormaço como uma escultura de concreto num jardim tropical, com a luz passando pela abertura em quarto de círculo" loading="lazy"></div>
+      <p>O símbolo em concreto, no jardim da Casa Brava. O sol passa pelo vazado e a sombra marca a hora no gramado.</p>
+    </div>
+
+    <div class="peca">
+      <div class="peca-t"><h3>Arquivos da marca</h3><span class="medida">pasta arquivos/ · SVG, PDF, PNG e CSS</span></div>
+      <ul class="pacote">
+        <li><div class="pc-v" style="--f:var(--cal)"><img src="arquivos/mormaco-logo-horizontal-carvao.svg" alt="Logo horizontal da Mormaço em carvão, com a palavra em curvas" loading="lazy"></div><b>Logo horizontal</b><span class="medida">SVG e PDF em curvas, PNG de 2400 px<br>carvão e cal</span></li>
+        <li><div class="pc-v" style="--f:var(--mata)"><img src="arquivos/mormaco-logo-vertical-cal.svg" alt="Logo vertical da Mormaço em cal, com a linha Arquitetura e paisagismo, em curvas" loading="lazy"></div><b>Logo vertical</b><span class="medida">SVG e PDF em curvas, PNG de 1600 px<br>carvão e cal</span></li>
+        <li><div class="pc-v" style="--f:var(--areia)"><img src="arquivos/mormaco-simbolo-carvao.svg" alt="O símbolo da Mormaço, só o bloco" loading="lazy"></div><b>Símbolo</b><span class="medida">SVG e PDF em vetor, PNG de 1200 px<br>carvão e cal</span></li>
+        <li><div class="pc-v" style="--f:var(--carvao)"><img src="arquivos/mormaco-padrao-cobogo-cal.svg" alt="Um módulo do padrão de cobogó" loading="lazy"></div><b>Padrão</b><span class="medida">SVG do módulo, repete sem emenda<br>carvão e cal</span></li>
+      </ul>
+      <p class="cartao-nota">Na mesma pasta: mormaco-tokens.css (cores, letras, medidas e a curva do movimento), DESIGN.md (as regras do site, para quem for construir uma página nova) e LEIA-ME.txt. Todos já trazem a área de proteção. Nos logos em SVG e PDF as letras estão em curvas: abrem igual em qualquer programa, sem a fonte instalada.</p>
+    </div>
+  </div>
+
+  <div class="acesa" id="acesa">
+    <div class="acesa-palco">
+      <img id="acesa-foto" src="img/mirante-21h-1200.webp" alt="A Casa Mirante às 21h, acesa por dentro, com o jardim no escuro" loading="lazy">
+      <div class="acesa-texto">
+        <p>Às 21h a casa acende por dentro.</p>
+        <a href="https://victorsquisati.github.io/mormaco/">Ver a marca em movimento no site →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="cobogo cobogo-padrao" aria-hidden="true"></div>
+<footer class="rodape-fim">
+  <div class="miolo">
+    <p>Manual da marca Mormaço Arquitetura, edição 3, dezembro de 2026.</p>
+    <p>Projeto conceito da Squisati Design. Marca, pessoas, casas, contatos e endereços fictícios; imagens geradas por IA.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const temGsap = !!(window.gsap && window.ScrollTrigger);
+  /* o movimento do manual é comandado pela rolagem, então vale mesmo com "reduzir movimento" ligado no sistema,
+     como no site (só os ciclos automáticos param, no CSS). Quem quer tudo parado usa o botão do topo, que fica guardado. */
+  let parado = location.hash === "#parado";
+  try { if (localStorage.getItem("mormaco-movimento") === "parado") parado = true; } catch (e) {}
+  const estatico = parado || !temGsap;
+  const botMov = document.getElementById("mov");
+  if (botMov) {
+    botMov.textContent = estatico ? "Ligar movimento" : "Parar movimento";
+    botMov.addEventListener("click", () => {
+      try { localStorage.setItem("mormaco-movimento", estatico ? "ligado" : "parado"); } catch (e) {}
+      if (estatico) { history.replaceState(null, "", location.pathname + location.search); location.reload(); }
+      else { location.hash = "parado"; location.reload(); }
+    });
+  }
+  if (estatico) document.documentElement.classList.add("estatico");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* texto dos desenhos em tamanho de leitura: --u diz quantas unidades do desenho valem 1 px na tela */
+  const medeU = (d) => { const vb = d.viewBox.baseVal, r = d.getBoundingClientRect(); if (r.width && r.height && vb.width) d.style.setProperty("--u", Math.max(vb.width / r.width, vb.height / r.height).toFixed(4)); };
+  const desenhos = $$(".construcao svg, .corte-palco > svg");
+  desenhos.forEach(medeU);
+  if (window.ResizeObserver) { const olho = new ResizeObserver((es) => es.forEach((e) => medeU(e.target))); desenhos.forEach((d) => olho.observe(d)); }
+  const lim = (v, a, b) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  /* o ponteiro do símbolo: -30° às 7h, +30° às 21h */
+  const rotDe = (h) => -30 + (lim(h, 7, 21) - 7) / 14 * 60;
+  const fmt = (h) => { let hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; } return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
+
+  /* o padrão: quatro símbolos espelhados fazem um sol inteiro */
+  /* cada bloco do módulo marca uma hora (8h, 11h, 16h, 20h): os quatro ponteiros não formam um X */
+  const HM = { tl: 8, tr: 11, br: 16, bl: 20 };
+  const padrao = (cor) => {
+    /* desenhado inteiro (um furo redondo + quatro ponteiros) para não deixar emenda entre os blocos */
+    const raio = (t, k) => `<g transform='${t}'><polygon points='0,100 0,95 76,47 78,51' fill='${cor}' transform='rotate(${rotDe(HM[k]).toFixed(1)} 0 100)'/></g>`;
+    return `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path fill-rule='evenodd' fill='${cor}' d='M0,0H200V200H0Z M100,22A78,78 0 1 0 100,178A78,78 0 1 0 100,22Z'/>`
+      + raio("translate(100 0) scale(-1 1)", "tl") + raio("translate(100 0)", "tr") + raio("translate(100 200) scale(-1 -1)", "bl") + raio("translate(100 200) scale(1 -1)", "br") + `</svg>")`;
+  };
+  /* o módulo 2 × 2 desenhado com as mesmas quatro horas */
+  const raiosMod = [];
+  $$("#modulo .t").forEach((t) => {
+    const k = t.dataset.k, id = "mt-" + k;
+    $("svg", t).innerHTML = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path d="M0,100 L0,22 A78,78 0 0 1 78,100 Z" fill="#000"/><polygon points="0,100 0,95 76,47 78,51" fill="#fff" transform="rotate(${rotDe(HM[k]).toFixed(2)} 0 100)"/></mask></defs><rect width="100" height="100" fill="currentColor" mask="url(#${id})"/>`;
+    raiosMod.push({ el: $("polygon", t), h: HM[k] });
+  });
+  $$(".cobogo-padrao").forEach((el) => { el.style.backgroundImage = padrao("%23EFE6D6"); el.style.backgroundSize = el.id === "faixa-cobogo" ? "180px 180px" : "120px 120px"; });
+
+  /* ---------- o sol global: a hora vem da posição na página ---------- */
+  const topo = $("#topo"), relogio = $("#relogio"), raioT = $("#raio-topo");
+  const navA = $$(".topo nav a");
+  const caps = $$("[data-hora]");
+  const horasEl = $$(".hora");
+  const capa = $("#capa");
+  let marcos = [];
+  const mede = () => { marcos = caps.map((c) => ({ y: c.getBoundingClientRect().top + scrollY, h: +c.dataset.hora, tom: c.dataset.tom, id: c.id })); };
+  const sombraHora = (h) => {
+    /* manhã: sombra longa para a direita; meio-dia: curta; tarde: longa para a esquerda */
+    const d = h - 12.5;
+    const sk = lim(-d * 9, -62, 62), sy = -lim(.16 + Math.abs(d) * .085, .16, .95);
+    horasEl.forEach((el) => { el.style.setProperty("--sk", sk.toFixed(1) + "deg"); el.style.setProperty("--sy", sy.toFixed(3)); });
+  };
+  const atualiza = () => {
+    const y = scrollY + innerHeight * .45;
+    let h = 6, ativo = -1;
+    for (let i = 0; i < marcos.length; i++) {
+      const a = marcos[i].y, b = marcos[i + 1] ? marcos[i + 1].y : document.documentElement.scrollHeight;
+      if (y >= a) { const fim = marcos[i + 1] ? marcos[i + 1].h : 22; h = marcos[i].h + (fim - marcos[i].h) * Math.min(1, (y - a) / (b - a)); if (marcos[i].id && marcos[i].id !== "capa" && marcos[i].id !== "tabua") ativo = marcos[i].id; }
+    }
+    h = Math.min(h, 22);
+    relogio.textContent = fmt(h);
+    /* o logo do topo fica parado, no desenho da marca; quem anda é a hora */
+    topo.style.setProperty("--dia", lim((h - 6) / 16, 0, 1).toFixed(4));
+    sombraHora(h);
+    navA.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + ativo));
+    const yt = scrollY + 40;
+    let tom = "capa";
+    const fimCapa = capa.offsetTop + capa.offsetHeight;
+    if (yt >= fimCapa - 2) { tom = "claro"; marcos.forEach((m) => { if (m.tom !== "capa" && yt >= m.y) tom = m.tom; }); }
+    const crep = $("#crepusculo"); if (yt >= crep.offsetTop && yt < crep.offsetTop + crep.offsetHeight) tom = yt < crep.offsetTop + crep.offsetHeight * .5 ? "areia" : "escuro";
+    if (topo.dataset.tom !== tom) topo.dataset.tom = tom;
+  };
+  mede(); atualiza();
+  let pedido = false;
+  addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(() => { pedido = false; atualiza(); }); } }, { passive: true });
+  addEventListener("resize", () => { mede(); atualiza(); });
+  addEventListener("load", () => { mede(); atualiza(); });
+
+  /* ---------- o mostrador do sumário ---------- */
+  const angDe = (h) => (165 - (h - 7) / 14 * 150) * Math.PI / 180;
+  const tiques = $("#tiques");
+  let tq = "";
+  for (let h = 7; h <= 21; h += .5) { const a = angDe(h), r1 = Number.isInteger(h) ? 86 : 89; tq += `<line class="tique" x1="${(Math.cos(a) * r1).toFixed(2)}" y1="${(-Math.sin(a) * r1 * 1).toFixed(2)}" x2="${(Math.cos(a) * 92).toFixed(2)}" y2="${(-Math.sin(a) * 92).toFixed(2)}"/>`; }
+  tiques.innerHTML = tq;
+  const lis = $$("#horas li");
+  lis.forEach((li) => { const a = angDe(+li.dataset.h); li.style.setProperty("--x", Math.cos(a).toFixed(4)); li.style.setProperty("--y", Math.sin(a).toFixed(4)); });
+  const gnomon = $("#gnomon"), tabNome = $("#tabua-nome");
+  const nomes = { 7: ["A ideia", "Uma casa fresca antes de ligar o ar."], 9: ["Para quem", "Famílias que constroem longe da obra."], 12: ["O símbolo", "Um bloco de cobogó que marca as horas."], 13: ["A assinatura", "Três jeitos de assinar, e só três."], 15: ["A malha", "O bloco é a régua."], 16: ["A cor", "As cores são as horas da casa."], 17: ["A letra", "Uma para a casa e outra para a conversa."], 18: ["A voz", "Fala como quem mostra a casa ao pôr do sol."], 19: ["A luz", "Toda foto diz que horas são."], 20: ["O movimento", "Quem anda é a hora, não o logo."], 21: ["Em uso", "Na obra, no bolso e na tela."] };
+  let nomeAtual = null;
+  const poeMostrador = (h) => {
+    gnomon.style.transform = `rotate(${(-angDe(h) * 180 / Math.PI).toFixed(2)}deg)`;
+    let perto = lis[0], dmin = 99;
+    lis.forEach((li) => { const d = Math.abs(+li.dataset.h - h); if (d < dmin) { dmin = d; perto = li; } });
+    lis.forEach((li) => li.classList.toggle("aqui", li === perto));
+    const k = +perto.dataset.h;
+    if (k !== nomeAtual) { nomeAtual = k; tabNome.innerHTML = `<b>${nomes[k][0]}</b><span>${nomes[k][1]}</span>`; if (!estatico) gsap.fromTo(tabNome.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .5, ease: "expo.out", stagger: .05 }); }
+  };
+  if (estatico) gnomon.style.transform = `rotate(${(-angDe(12) * 180 / Math.PI).toFixed(2)}deg)`;
+
+  /* ---------- o relógio de sol do símbolo ---------- */
+  const faixa = $("#hora"), saida = $("#hora-saida"), raioG = $("#raio-grande");
+  const fotos = $$("#relogio-sol .foto-hora");
+  const HS = fotos.map((f) => +f.dataset.h);
+  const cruza = (imgs, hs, h) => {
+    let i = hs.length - 2;
+    for (let k = 0; k < hs.length - 1; k++) if (h <= hs[k + 1]) { i = k; break; }
+    const t = lim((h - hs[i]) / (hs[i + 1] - hs[i]), 0, 1);
+    imgs.forEach((f, k) => { f.style.opacity = k < i ? 0 : k === i ? 1 : k === i + 1 ? t : 0; });
+  };
+  let tocou = false;
+  const poeHora = (h) => { raioG.setAttribute("transform", `rotate(${rotDe(h).toFixed(2)} 0 100)`); saida.textContent = fmt(h); cruza(fotos, HS, h); };
+  faixa.addEventListener("input", () => { tocou = true; poeHora(+faixa.value); });
+  poeHora(+faixa.value);
+
+  /* ---------- a foto que muda de hora com o cursor ---------- */
+  const ph = $("#passa-hora"), phImgs = $$("img", ph), phHs = phImgs.map((i) => +i.dataset.h);
+  const phTxt = $("#passa-txt"), phOut = $("#passa-h"), phCur = $("#cursor-h");
+  const phFrases = { 7: "07h. A varanda leste, antes do calor.", 12: "12h. O sol a pino e a sombra da laje.", 16: "16h. A luz baixa peneirada pelas brises.", 18: "18h. O sol desce sobre a baía.", 21: "21h. A casa acesa por dentro." };
+  [7, 12, 16, 18, 21].forEach((h) => { const m = document.createElement("span"); m.className = "marca-h"; m.setAttribute("aria-hidden", "true"); m.style.left = ((h - 7) / 14 * 92 + 4) + "%"; m.textContent = String(h).padStart(2, "0") + "h"; ph.appendChild(m); });
+  const poePh = (h) => {
+    cruza(phImgs, phHs, h); phOut.textContent = fmt(h); phCur.style.transform = `translateX(${((h - 7) / 14 * .92 + .04) * ph.clientWidth}px)`;
+    let k = 7; [7, 12, 16, 18, 21].forEach((x) => { if (h >= x - .9) k = x; }); phTxt.textContent = phFrases[k];
+  };
+  let phMexeu = false;
+  ph.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; phMexeu = true; const r = ph.getBoundingClientRect(); poePh(7 + 14 * lim(((e.clientX - r.left) / r.width - .04) / .92, 0, 1)); });
+  poePh(estatico ? 16 : 7);
+
+  /* ---------- o corte da casa: o sol desce, o vento passa, a árvore cresce ---------- */
+  const raiosG = $("#raios"), cunha = $("#cunha"), luzChao = $("#luz-chao"), sombraArv = $("#sombra-arv"), corteHora = $("#corte-hora");
+  const BX = 844, BY = 206, CHAO = 376;
+  let raioEls = [];
+  for (let i = 0; i < 6; i++) { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("class", "raio"); raiosG.appendChild(l); raioEls.push(l); }
+  const altDe = (h) => h <= 16 ? mix(80, 54, (h - 12) / 4) : mix(54, 36, lim((h - 16) / 2, 0, 1));
+  const poeCorte = (h, arv) => {
+    const a = altDe(h) * Math.PI / 180, tg = Math.tan(a);
+    const xb = BX - (CHAO - BY) / tg; /* onde a luz rasante do beiral toca o chão */
+    const xl = Math.max(xb, 720);
+    raioEls.forEach((l, i) => {
+      const xh = xb + i * 58, L = 900;
+      l.setAttribute("x1", (xh + L * Math.cos(a)).toFixed(1)); l.setAttribute("y1", (CHAO - L * Math.sin(a)).toFixed(1));
+      l.setAttribute("x2", xh.toFixed(1)); l.setAttribute("y2", CHAO);
+      l.setAttribute("opacity", (1 - arv * .75).toFixed(2));
+    });
+    cunha.setAttribute("points", `${BX},${BY} ${xb.toFixed(1)},${CHAO} 1000,${CHAO} 1000,${(BY - (1000 - BX) * tg).toFixed(1)}`);
+    cunha.style.opacity = (.1 * (1 - arv * .7)).toFixed(3);
+    luzChao.setAttribute("x", xl.toFixed(1)); luzChao.setAttribute("width", Math.max(0, 1000 - xl).toFixed(1));
+    luzChao.style.opacity = (1 - arv * .8).toFixed(2);
+    sombraArv.setAttribute("cx", (935 - 150 / tg).toFixed(1)); sombraArv.setAttribute("rx", (60 + 60 / tg).toFixed(1)); sombraArv.setAttribute("opacity", (arv * .9).toFixed(2));
+    corteHora.textContent = fmt(h);
+  };
+  poeCorte(estatico ? 16 : 12, estatico ? 1 : 0);
+
+  /* ---------- capa: o bloco ocupa a tela; o sol vazado abre com o scroll ---------- */
+  const bloco = $("#bloco"), sol = $("#mc-sol"), raioC = $("#mc-raio");
+  let pCapa = 0;
+  const desenhaCapa = () => {
+    const W = bloco.clientWidth, H = bloco.clientHeight;
+    if (!W || !H) return;
+    bloco.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    bloco.setAttribute("preserveAspectRatio", "none");
+    const S = W > H ? Math.min(W * .62, H * .94) : Math.min(W * 1.02, H * .62);
+    const r0 = .78 * S, rMax = Math.hypot(W, H) * 1.04;
+    const e = pCapa * pCapa * (3 - 2 * pCapa);
+    const r = r0 + (rMax - r0) * e;
+    sol.setAttribute("cx", 0); sol.setAttribute("cy", H); sol.setAttribute("r", r.toFixed(1));
+    const th = (32.2 - 22 * e) * Math.PI / 180;
+    const t = .05 * S, L = r * 1.02;
+    const d = [Math.cos(th), -Math.sin(th)], n = [Math.sin(th), Math.cos(th)];
+    const p0 = [-n[0] * t / 2, H - n[1] * t / 2], p1 = [n[0] * t / 2, H + n[1] * t / 2];
+    const p2 = [p1[0] + d[0] * L, p1[1] + d[1] * L], p3 = [p0[0] + d[0] * L, p0[1] + d[1] * L];
+    raioC.setAttribute("points", [p0, p1, p2, p3].map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "));
+    raioC.setAttribute("fill-opacity", Math.max(0, 1 - e * 1.6).toFixed(3));
+  };
+  desenhaCapa();
+  addEventListener("resize", desenhaCapa);
+
+  if (estatico) { poeMostrador(12); $$("#erros .erro").forEach((e) => e.classList.add("errado")); return; }
+
+  /* ================= movimento ================= */
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const alvo = document.querySelector(a.getAttribute("href")); if (!alvo) return;
+      e.preventDefault(); lenis.scrollTo(alvo, { offset: 0, duration: 1.6 });
+    });
+  }
+  const sai = "expo.out";
+  const todo = (trigger, extra = {}) => ({ trigger, start: "top top", end: "bottom bottom", scrub: true, ...extra });
+
+  /* capa */
+  ScrollTrigger.create({ trigger: ".capa", start: "top top", end: "bottom bottom", onUpdate(self) {
+    pCapa = self.progress; desenhaCapa();
+    gsap.set(".capa-texto, .capa-dica", { opacity: Math.max(0, 1 - pCapa / .3) });
+    const f = lim((pCapa - .6) / .25, 0, 1);
+    gsap.set(".capa-fim", { opacity: f, y: (1 - f) * 30 });
+    gsap.set(".capa-veu", { opacity: f });
+  } });
+  gsap.fromTo(".capa-foto", { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: todo(".capa") });
+  gsap.from(".capa-texto > *", { y: 40, opacity: 0, duration: 1.4, ease: sai, stagger: .12, delay: .15 });
+
+  /* mostrador */
+  ScrollTrigger.create({ trigger: "#tabua", start: "top top", end: "bottom bottom", onUpdate(self) { poeMostrador(7 + 14 * self.progress); } });
+  poeMostrador(7);
+  gsap.from(".mostrador .arco", { opacity: 0, duration: 1.2, scrollTrigger: { trigger: "#tabua", start: "top 70%", once: true } });
+
+  /* títulos: palavra a palavra, uma vez */
+  $$(".titulo").forEach((h) => {
+    const txt = h.textContent.trim();
+    h.setAttribute("aria-label", txt);
+    h.innerHTML = txt.split(/\s+/).map((w) => `<span class="p" aria-hidden="true">${w}</span>`).join(" ");
+    gsap.from(h.querySelectorAll(".p"), { yPercent: 60, opacity: 0, duration: 1.1, ease: sai, stagger: .05, scrollTrigger: { trigger: h, start: "top 86%", once: true } });
+  });
+  /* a hora entra subindo do chão, a sombra vem junto */
+  horasEl.forEach((el) => gsap.from(el, { yPercent: 30, opacity: 0, duration: 1.4, ease: sai, scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
+
+  /* 15h: a malha aparece sobre a tela */
+  gsap.from(".tela-malha, .tela-marg, .tela-cota", { opacity: 0, duration: 1.4, ease: sai, stagger: .08, scrollTrigger: { trigger: ".telas", start: "top 70%", once: true } });
+  /* 20h: os gestos do movimento */
+  gsap.fromTo("#g-abre img", { clipPath: "circle(0% at 0% 100%)" }, { clipPath: "circle(150% at 0% 100%)", ease: "none", scrollTrigger: { trigger: "#g-abre", start: "top 88%", end: "top 30%", scrub: .6 } });
+  const gSol = $("#g-sol"), gRel = $("#g-relogio");
+  ScrollTrigger.create({ trigger: "#g-hora", start: "top 95%", end: "bottom 15%", onUpdate(self) { const a = Math.PI * (1 - self.progress); gSol.setAttribute("cx", (100 + 90 * Math.cos(a)).toFixed(1)); gSol.setAttribute("cy", (100 - 90 * Math.sin(a)).toFixed(1)); gRel.textContent = fmt(7 + 14 * self.progress); } });
+  const barras = $$("#regua-t .tr i");
+  const tocaRegua = () => barras.forEach((b) => gsap.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: +b.dataset.d, ease: "expo.out", overwrite: true }));
+  gsap.set(barras, { scaleX: 0 });
+  ScrollTrigger.create({ trigger: "#regua-t", start: "top 80%", once: true, onEnter: tocaRegua });
+  const botRegua = $("#regua-de-novo"); if (botRegua) botRegua.addEventListener("click", tocaRegua);
+
+  /* 07h: o verbete grifa a palavra */
+  gsap.fromTo(".verbete-d em", { "--risco": "0%" }, { "--risco": "100%", duration: 1, ease: sai, scrollTrigger: { trigger: ".verbete-d", start: "top 70%", once: true } });
+  gsap.from(".verbete-p", { clipPath: "inset(0 100% 0 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".verbete", start: "top 80%", once: true } });
+
+  /* 07h: o corte */
+  const passos = $$("#passos .passo");
+  const corteEl = $("#corte");
+  const cota = $("#cota path"), cotaT = $("#cota-t");
+  const vento = $("#vento"), arvore = $("#arvore"), copa = $("#copa");
+  const cl = cota.getTotalLength();
+  cota.style.strokeDasharray = cl;
+  const poePasso = (i) => passos.forEach((p, k) => { const on = k === i; gsap.to(p, { opacity: on ? 1 : 0, y: on ? 0 : (k < i ? -20 : 20), duration: .6, ease: sai, overwrite: true }); p.setAttribute("aria-hidden", on ? "false" : "true"); });
+  passos.forEach((p, k) => gsap.set(p, { opacity: k ? 0 : 1, y: k ? 20 : 0 }));
+  let passoAt = 0;
+  ScrollTrigger.create({ trigger: corteEl, start: "top top", end: "bottom bottom", onUpdate(self) {
+    const p = self.progress;
+    let h, arv = 0;
+    if (p < .42) h = mix(12, 16, lim(p / .38, 0, 1));
+    else if (p < .7) h = mix(16, 16.6, (p - .42) / .28);
+    else { h = mix(16.6, 17.6, (p - .7) / .3); arv = lim((p - .72) / .16, 0, 1); }
+    poeCorte(h, arv);
+    const pc = lim((p - .12) / .22, 0, 1);
+    cota.style.strokeDashoffset = (cl * (1 - pc)).toFixed(1); cotaT.style.opacity = pc;
+    const v = p < .42 ? 0 : p < .5 ? (p - .42) / .08 : p < .72 ? 1 : Math.max(.25, 1 - (p - .72) / .1);
+    vento.setAttribute("opacity", v.toFixed(2)); corteEl.classList.toggle("ventando", v > .05);
+    arvore.setAttribute("opacity", Math.min(1, arv * 1.4).toFixed(2)); copa.setAttribute("r", (62 * (.4 + .6 * arv)).toFixed(1));
+    const i = p < .42 ? 0 : p < .7 ? 1 : 2;
+    if (i !== passoAt) { passoAt = i; poePasso(i); }
+  } });
+
+  gsap.from(".e-nao p", { y: 40, opacity: 0, duration: 1.2, ease: sai, stagger: .15, scrollTrigger: { trigger: ".e-nao", start: "top 80%", once: true } });
+
+  /* 09h: 600 km */
+  const caminho = $("#caminho"), carro = $("#carro"), km = $("#km");
+  const cLen = caminho.getTotalLength();
+  caminho.style.strokeDasharray = cLen;
+  ScrollTrigger.create({ trigger: "#rota", start: "top 82%", end: "bottom 35%", scrub: .6, onUpdate(self) {
+    const t = self.progress, e = 1 - Math.pow(1 - t, 3);
+    caminho.style.strokeDashoffset = (cLen * (1 - e)).toFixed(1);
+    const pt = caminho.getPointAtLength(cLen * e); carro.setAttribute("cx", pt.x.toFixed(1)); carro.setAttribute("cy", pt.y.toFixed(1));
+    km.textContent = Math.round(600 * e);
+  } });
+
+  /* fotos que abrem como o sol do símbolo: um quarto de círculo a partir do canto */
+  $$(".foto-sol").forEach((f) => {
+    gsap.fromTo(f, { clipPath: "circle(0% at 0% 100%)" }, { clipPath: "circle(150% at 0% 100%)", duration: 1.8, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 82%", once: true } });
+    const img = $("img", f);
+    if (img) gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+  gsap.from(".desejos li", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "expo.inOut", stagger: .12, scrollTrigger: { trigger: ".desejos", start: "top 80%", once: true } });
+
+  /* 12h: o relógio de sol anda com a página até alguém mexer */
+  ScrollTrigger.create({ trigger: "#relogio-sol", start: "top 85%", end: "bottom 15%", onUpdate(self) { if (tocou) return; const h = 7 + 14 * self.progress; faixa.value = h; poeHora(h); } });
+  /* o desenho de construção se desenha */
+  const cons = $(".construcao svg");
+  const tlC = gsap.timeline({ scrollTrigger: { trigger: cons, start: "top 75%", once: true } });
+  tlC.fromTo($(".grade path", cons), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut" })
+     .from($(".c-bloco", cons), { opacity: 0, duration: .6 }, "-=.5")
+     .fromTo([$(".c-arco", cons), $(".c-raio", cons), $(".c-ang", cons)], { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut", stagger: .12 }, "-=.3")
+     .from($$(".c-t, .c-cotas", cons), { opacity: 0, duration: .4, stagger: .04 }, "-=.5")
+     .from($$(".construcao .c-notas > li"), { opacity: 0, y: 10, duration: .5, stagger: .08, ease: sai }, "-=.3");
+  /* os quatro blocos saem do mesmo lugar e espelham até fechar o sol */
+  $$("#modulo .t").forEach((t, i) => {
+    gsap.fromTo(t, { xPercent: +t.dataset.dx, yPercent: +t.dataset.dy, scaleX: +t.dataset.fx, scaleY: +t.dataset.fy, opacity: i === 1 ? 1 : .0 },
+      { xPercent: 0, yPercent: 0, scaleX: 1, scaleY: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: "#modulo", start: "top 80%", end: "center 45%", scrub: .8 } });
+  });
+  ScrollTrigger.create({ trigger: "#modulo", start: "top 80%", end: "center 45%", scrub: .8, onUpdate(self) {
+    raiosMod.forEach((r) => r.el.setAttribute("transform", `rotate(${mix(0, rotDe(r.h), self.progress).toFixed(2)} 0 100)`));
+  } });
+  /* a faixa: um bloco enorme vira parede de cobogó */
+  gsap.fromTo("#faixa-cobogo", { backgroundSize: "1400px 1400px" }, { backgroundSize: "120px 120px", ease: "none", scrollTrigger: { trigger: "#faixa-cobogo", start: "top bottom", end: "bottom 30%", scrub: true } });
+
+  /* 13h: uma assinatura só que muda de forma */
+  const palco = $("#ass-palco"), vivo = $("#logo-vivo");
+  const pegaL = (l) => $(`.ass-lay[data-l=${l}] .logo`, palco);
+  const parte = (logo, c) => $("." + c, logo);
+  const rc = (el) => el.getBoundingClientRect();
+  const ref = pegaL("r");
+  const delta = (c, l) => () => { const a = rc(parte(ref, c)), b = rc(parte(pegaL(l), c)); return { x: (b.left + b.width / 2) - (a.left + a.width / 2), y: (b.top + b.height / 2) - (a.top + a.height / 2), s: a.width ? b.width / a.width : 1 }; };
+  const leg = (l) => $(`.ass-lay[data-l=${l}] .ass-leg`, palco);
+  const vivoS = parte(vivo, "s"), vivoP = parte(vivo, "p"), vivoSub = parte(vivo, "sub");
+  const passo = (tl, l, cor, fundo, pos) => {
+    const ds = delta("s", l), dp = delta("p", l), dsub = delta("sub", l);
+    tl.to(vivoS, { x: () => ds().x, y: () => ds().y, scale: () => ds().s, duration: 1, ease: "power3.inOut" }, pos)
+      .to(vivoP, { x: () => l === "s" ? ds().x : dp().x, y: () => l === "s" ? ds().y : dp().y, scale: () => l === "s" ? .4 : dp().s, opacity: l === "s" ? 0 : 1, duration: 1, ease: "power3.inOut" }, pos)
+      .to(vivoSub, { x: () => l === "v" ? dsub().x : dp().x, y: () => l === "v" ? dsub().y : dp().y, opacity: l === "v" ? 1 : 0, duration: l === "v" ? 1 : .4, ease: "power3.inOut" }, pos)
+      .to(vivo, { color: cor, duration: 1 }, pos)
+      .to(palco, { backgroundColor: fundo, duration: 1 }, pos);
+  };
+  const tlA = gsap.timeline({ scrollTrigger: { trigger: "#ass", start: "top top", end: "bottom bottom", scrub: .7, invalidateOnRefresh: true } });
+  tlA.to({}, { duration: .5 });
+  passo(tlA, "v", "#EFE6D6", "#1D1B17", .5);
+  tlA.to(leg("h"), { opacity: 0, duration: .3 }, .5).to(leg("v"), { opacity: 1, duration: .4 }, 1.1);
+  tlA.to({}, { duration: .5 });
+  passo(tlA, "s", "#EFE6D6", "#33402D", 2);
+  tlA.to(leg("v"), { opacity: 0, duration: .3 }, 2).to(leg("s"), { opacity: 1, duration: .4 }, 2.6);
+  tlA.to({}, { duration: .5 });
+  passo(tlA, "f", "#EFE6D6", "#33402D", 3.5);
+  tlA.to("#ass-foto", { opacity: 1, duration: 1, ease: "power2.inOut" }, 3.5);
+  tlA.to(leg("s"), { opacity: 0, duration: .3 }, 3.5).to(leg("f"), { opacity: 1, duration: .4 }, 4.1);
+  tlA.to({}, { duration: .6 });
+
+  /* área de proteção abre; tamanho mínimo encolhe até parar */
+  const prot = $("#protecao");
+  gsap.fromTo(prot, { "--pr": "0px" }, { "--pr": () => (parte(prot, "s").getBoundingClientRect().height * .25) + "px", ease: "none", scrollTrigger: { trigger: prot, start: "top 85%", end: "top 45%", scrub: .5, invalidateOnRefresh: true } });
+  const lmin = $("#logo-min"), pxMin = $("#px-min");
+  const larg0 = () => lmin.getBoundingClientRect().width;
+  let base = 0;
+  ScrollTrigger.create({ trigger: lmin, start: "top 85%", end: "top 40%", scrub: .5, onRefresh() { gsap.set(lmin, { scale: 1 }); base = larg0(); }, onUpdate(self) {
+    const alvo = 110, ini = Math.min(340, lmin.closest(".palco-regra").clientWidth - 30);
+    const w = mix(ini, alvo, 1 - Math.pow(1 - self.progress, 2));
+    gsap.set(lmin, { scale: base ? w / base : 1 }); pxMin.textContent = Math.round(w) + " px";
+  } });
+  /* os erros: começam certos e entortam na frente de quem lê */
+  ScrollTrigger.create({ trigger: "#erros", start: "top 70%", once: true, onEnter() { $$("#erros .erro").forEach((e, i) => setTimeout(() => e.classList.add("errado"), i * 140)); } });
+
+  /* 16h: as brises giram e fecham sobre a casa */
+  const faces = $$("#brises-palco .brise-face");
+  faces.forEach((f, i) => {
+    gsap.fromTo(f, { rotateY: -86, "--sh": .55 }, { rotateY: 0, "--sh": 0, ease: "none",
+      scrollTrigger: { trigger: "#brises-palco", start: `top ${78 - i * 3}%`, end: `center ${58 - i * 3}%`, scrub: .6 } });
+  });
+  gsap.from(".cores .amostra", { scaleX: 0, duration: 1.2, ease: sai, stagger: .08, scrollTrigger: { trigger: ".cores", start: "top 80%", once: true } });
+  $$("#contrastes strong").forEach((s) => {
+    const v = +s.dataset.v, o = { n: 1 };
+    gsap.to(o, { n: v, duration: 1.6, ease: sai, scrollTrigger: { trigger: "#contrastes", start: "top 85%", once: true }, onUpdate() { s.textContent = o.n.toFixed(1).replace(".", ",") + ":1"; } });
+  });
+
+  /* 17h: a frase respira; a amostra engorda com o scroll; a mono alarga */
+  const resp = $("#respira"), ar = { w: 300 };
+  const tResp = gsap.to(ar, { w: 520, duration: 3.2, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true, onUpdate() { resp.style.setProperty("--w", ar.w.toFixed(0)); } });
+  ScrollTrigger.create({ trigger: resp, start: "top bottom", end: "bottom top", onToggle(self) { self.isActive ? tResp.play() : tResp.pause(); } });
+  gsap.fromTo("#amostra-f", { "--fw": 300 }, { "--fw": 760, ease: "none", scrollTrigger: { trigger: "#amostra-f", start: "top 90%", end: "bottom 30%", scrub: .5 } });
+  gsap.from(".degraus .cota-v", { scaleY: 0, duration: 1, ease: sai, stagger: .12, scrollTrigger: { trigger: ".degraus", start: "top 80%", once: true } });
+
+  /* o pôr do sol */
+  gsap.fromTo("#crep-sol", { top: "12%" }, { top: "72%", ease: "none", scrollTrigger: todo("#crepusculo") });
+  gsap.from(".crep-texto", { opacity: 0, y: 30, ease: "none", scrollTrigger: { trigger: "#crepusculo", start: "top 10%", end: "40% top", scrub: true } });
+
+  /* 18h: o "assim não" é riscado e o "assim" aparece */
+  $$("#pares .par-voz").forEach((p) => {
+    const nao = $(".nao span:last-child", p), sim = $(".sim", p);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: "top 78%", end: "top 40%", scrub: .6 } });
+    tl.fromTo(nao, { "--r": "0%" }, { "--r": "100%", ease: "none", duration: 1 })
+      .fromTo(p.querySelector(".nao"), { opacity: 1 }, { opacity: .45, duration: .4 }, .7)
+      .fromTo(sim, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .6, ease: "power2.out" }, .6);
+  });
+  gsap.fromTo("#proibidas li span", { "--r": "0%" }, { "--r": "100%", duration: .5, ease: "power2.inOut", stagger: .14, scrollTrigger: { trigger: "#proibidas", start: "top 80%", once: true } });
+  gsap.from(".principios li", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "expo.inOut", stagger: .1, scrollTrigger: { trigger: ".principios", start: "top 80%", once: true } });
+
+  /* 19h: no celular a hora da foto anda com a página; no computador, com o cursor */
+  ScrollTrigger.create({ trigger: ph, start: "top 80%", end: "bottom 30%", onUpdate(self) { if (phMexeu) return; poePh(7 + 14 * self.progress); } });
+  gsap.from(".luz-regras p", { y: 30, opacity: 0, duration: 1, ease: sai, stagger: .1, scrollTrigger: { trigger: ".luz-regras", start: "top 82%", once: true } });
+
+  /* 21h: a placa levanta, o cartão vira, o feed sobe, a casa acende */
+  gsap.fromTo("#placa", { rotateX: 62, opacity: .3 }, { rotateX: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: "#placa", start: "top 95%", end: "top 40%", scrub: .6 } });
+  gsap.fromTo("#cartao", { rotateY: 0 }, { rotateY: 180, ease: "power1.inOut", scrollTrigger: { trigger: "#cartao", start: "top 75%", end: "bottom 25%", scrub: .6 } });
+  gsap.from("#grade-ig > *", { y: 50, opacity: 0, duration: 1, ease: sai, stagger: .07, scrollTrigger: { trigger: "#grade-ig", start: "top 85%", once: true } });
+  gsap.fromTo("#padrao", { clipPath: "circle(0% at 0% 100%)" }, { clipPath: "circle(150% at 0% 100%)", ease: "none", scrollTrigger: { trigger: "#padrao", start: "top 85%", end: "center 45%", scrub: .6 } });
+  gsap.fromTo("#padrao", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px -240px", ease: "none", scrollTrigger: { trigger: "#padrao", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.fromTo("#acesa-foto", { filter: "brightness(.22) saturate(.5)" }, { filter: "brightness(1) saturate(1)", ease: "none", scrollTrigger: { trigger: "#acesa", start: "top 30%", end: "bottom bottom", scrub: true } });
+  gsap.from(".acesa-texto > *", { y: 30, opacity: 0, duration: 1.2, ease: sai, stagger: .12, scrollTrigger: { trigger: "#acesa", start: "40% top", once: true } });
+
+  const refaz = () => { ScrollTrigger.refresh(); mede(); atualiza(); };
+  addEventListener("load", refaz);
+  if (document.fonts) document.fonts.ready.then(refaz);
+})();
+</script>

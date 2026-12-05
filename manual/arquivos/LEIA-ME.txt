@@ -1,0 +1,39 @@
+MORMAÇO ARQUITETURA · arquivos da marca
+Projeto conceito da Squisati Design. Marca, pessoas, casas e contatos fictícios.
+
+O QUE TEM AQUI
+  mormaco-logo-horizontal-carvao.svg   logo horizontal em vetor, com a palavra em curvas (não precisa da fonte)
+  mormaco-logo-horizontal-cal.svg
+  mormaco-logo-horizontal-carvao.pdf   o mesmo logo em PDF, para a gráfica
+  mormaco-logo-horizontal-cal.pdf
+  mormaco-logo-horizontal-carvao.png   logo horizontal para fundo claro (cal, areia)
+  mormaco-logo-horizontal-cal.png      logo horizontal para fundo escuro (carvão, noite, mata, foto escura)
+  mormaco-logo-vertical-carvao.svg     logo vertical em vetor, com "Arquitetura e paisagismo", tudo em curvas
+  mormaco-logo-vertical-cal.svg
+  mormaco-logo-vertical-carvao.pdf     o mesmo logo em PDF, para a gráfica
+  mormaco-logo-vertical-cal.pdf
+  mormaco-logo-vertical-carvao.png     logo vertical em imagem
+  mormaco-logo-vertical-cal.png
+  mormaco-simbolo-carvao.png           só o bloco, para perfil, ícone e carimbo
+  mormaco-simbolo-cal.png
+  mormaco-simbolo-carvao.svg           o bloco em vetor (serve para qualquer tamanho e para a gráfica)
+  mormaco-simbolo-cal.svg
+  mormaco-simbolo-carvao.pdf           o bloco em PDF
+  mormaco-simbolo-cal.pdf
+  mormaco-padrao-cobogo-carvao.svg     módulo do padrão; repete sem emenda
+  mormaco-padrao-cobogo-cal.svg
+  mormaco-tokens.css                   cores, letras, medidas e a curva do movimento
+  DESIGN.md                            as regras do site, para quem for construir uma página nova
+
+Os PNG, os logos em SVG e os PDF têm fundo transparente e já vêm com a área de proteção em volta
+(um quarto do bloco). Não recorte essa margem.
+Os arquivos "cal" são para fundo escuro: sobre branco quase não aparecem.
+Os SVG e os PDF estão na cor de tela (RGB). Para impressão, a gráfica converte pelo perfil dela;
+os valores de referência em CMYK estão no mormaco-tokens.css.
+
+REGRAS RÁPIDAS
+  · Carvão sobre os claros, cal sobre os escuros. Uma cor só.
+  · O bloco e o ponteiro não giram nem se mexem. O ponteiro fica sempre a 32 graus.
+  · Tamanho mínimo: 16 px ou 6 mm (bloco); 110 px ou 30 mm (logo com a palavra).
+  · Letras: Funnel Display e Instrument Sans. Nenhuma outra.
+  · O manual completo está na página index.html desta pasta.
